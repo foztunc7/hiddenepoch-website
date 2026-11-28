@@ -773,3 +773,25 @@ footer {
 @media (max-width: 760px) {
   .post-card .card-thumb-sealed { float: none; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 22px 0; }
 }
+
+/* Jump list built by /assets/js/toc.js from each post's h2s */
+.article-body h2 { scroll-margin-top: 96px; }
+.post-toc {
+  margin: 2.4em 0 0;
+  padding: 20px 24px;
+  background: #0a0805;
+  border-left: 3px solid var(--gold);
+}
+.post-toc-label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.post-toc ol { margin: 0; padding-left: 1.4em; }
+.post-toc li { margin: 0.35em 0; font-size: 1.02rem; line-height: 1.45; color: var(--text); }
+.post-toc a { color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(212,175,55,0.3); }
+.post-toc a:hover { color: var(--gold); }
