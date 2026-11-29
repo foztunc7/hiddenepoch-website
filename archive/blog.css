@@ -655,7 +655,10 @@ footer {
 
 @media (max-width: 480px) {
   .article-header .meta { gap: 10px; }
-  .data-strip { grid-template-columns: 1fr 1fr; }
+  .data-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .data-item { padding: 20px 12px; min-width: 0; }
+  .data-item .num { font-size: 1.7rem; overflow-wrap: anywhere; }
+  .data-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* ── FOOTER SHOP ROW (stamped by scripts/stamp_footer_shop.py) ── */
