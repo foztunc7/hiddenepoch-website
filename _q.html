@@ -1,0 +1,8 @@
+<html><body><pre id="o">x</pre><script>
+const p=location.hash.slice(1);const f=document.createElement('iframe');f.style.cssText='width:390px;height:800px;border:0';
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument;const r=['base '+d.documentElement.scrollWidth];
+const all=[...d.body.querySelectorAll('*')];
+for(const e of all){const ds=e.style.display;e.style.display='none';const s=d.documentElement.scrollWidth;e.style.display=ds;if(s<400){r.push(e.tagName+'.'+e.className+'#'+e.id+' ->'+s);if(r.length>8)break}}
+document.getElementById('o').textContent='R '+r.join(' || ');},500);
+f.src=p;document.body.appendChild(f);
+</script></body></html>
