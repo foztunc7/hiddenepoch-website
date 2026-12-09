@@ -15,3 +15,17 @@
   for = "/private/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# Fatih 2026-12-09: the Vault bundle is retired, the Forbidden Library is the one bundle.
+# Old /vault links (YouTube descriptions, past emails, bios) land on the Library.
+[[redirects]]
+  from = "/vault"
+  to = "/forbidden-library/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vault/"
+  to = "/forbidden-library/"
+  status = 301
+  force = true
