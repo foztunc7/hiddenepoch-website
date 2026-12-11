@@ -460,6 +460,47 @@ async function reportGa4Purchase(session, productKey, product) {
   }
 }
 
+/**
+ * Cancel any still-scheduled abandoned-checkout reminders for this buyer
+ * (scheduled by checkout-start.js). Resend's list has no recipient filter, so we
+ * walk recent emails newest-first and stop once past the 50h reminder window.
+ * Best-effort: never blocks fulfillment or triggers a webhook retry.
+ */
+async function cancelCartReminders(email) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey || !email) return;
+  const target = email.trim().toLowerCase();
+  const cutoff = Date.now() - 50 * 3600e3;
+  const headers = { Authorization: `Bearer ${apiKey}` };
+  let after = null;
+  let cancelled = 0;
+  try {
+    for (let page = 0; page < 15; page++) {
+      const url = `https://api.resend.com/emails?limit=100${after ? `&after=${after}` : ""}`;
+      const r = await fetch(url, { headers });
+      if (!r.ok) {
+        console.error(`cart cancel: list ${r.status}`);
+        return;
+      }
+      const { data = [], has_more } = await r.json();
+      for (const e of data) {
+        const to = (e.to || []).map((x) => String(x).toLowerCase());
+        if (e.last_event === "scheduled" && to.includes(target)) {
+          const c = await fetch(`https://api.resend.com/emails/${e.id}/cancel`, { method: "POST", headers });
+          if (c.ok) cancelled++;
+          else console.error(`cart cancel: ${e.id} ${c.status}`);
+        }
+      }
+      const last = data[data.length - 1];
+      if (!has_more || !last || Date.parse(last.created_at) < cutoff) break;
+      after = last.id;
+    }
+    if (cancelled) console.log(`cart cancel: ${cancelled} reminder(s) cancelled`);
+  } catch (err) {
+    console.error("cart cancel failed:", err.message);
+  }
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
@@ -523,8 +564,9 @@ exports.handler = async (event) => {
   try {
     await sendFulfillmentEmail(email, name, product, `stripe-${evt.id}`);
     console.log(`Fulfillment email sent to ${email} for session ${session.id}`);
-    // Best-effort analytics after fulfillment is secured; never throws.
+    // Best-effort analytics and reminder cleanup after fulfillment is secured; never throw.
     await reportGa4Purchase(session, productKey, product);
+    await cancelCartReminders(email);
     return { statusCode: 200, body: "Fulfillment email sent" };
   } catch (err) {
     console.error("Fulfillment email failed:", err.message);
@@ -532,3 +574,4 @@ exports.handler = async (event) => {
     return { statusCode: 500, body: `Fulfillment failed: ${err.message}` };
   }
 };
+exports._internal = { cancelCartReminders };
