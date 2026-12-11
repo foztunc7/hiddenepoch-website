@@ -68,9 +68,12 @@ exports.handler = async (event) => {
     // 2. Send the welcome email.
     const unsub = unsubUrl(email, apiKey);
     const w = TEMPLATES.welcome;
+    // A double submit (two forms, a double tap, a back-button resubmit) sends one welcome a day.
+    const day = new Date().toISOString().slice(0, 10);
+    const idem = crypto.createHash("sha256").update(`${email.toLowerCase()}|${day}`).digest("hex").slice(0, 32);
     const sendRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", "Idempotency-Key": `welcome-${idem}` },
       body: JSON.stringify({
         from: "Jordan at Hidden Epoch <inner-circle@hiddenepoch.com>",
         to: [email],

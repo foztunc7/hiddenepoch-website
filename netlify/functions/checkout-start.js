@@ -54,7 +54,9 @@ function buyUrl(code, email, stage) {
 async function schedule(apiKey, email, productKey, code) {
   const product = PRODUCTS[productKey];
   const day = new Date().toISOString().slice(0, 10);
-  const idBase = crypto.createHash("sha256").update(`${email}|${productKey}|${day}`).digest("hex").slice(0, 32);
+  // The $24 and $27 Library links are one product: one reminder set per person per day, not two.
+  const family = productKey.replace(/_24$/, "");
+  const idBase = crypto.createHash("sha256").update(`${email}|${family}|${day}`).digest("hex").slice(0, 32);
   const now = Date.now();
   const results = [];
   for (const { stage, delayH } of STAGES) {
