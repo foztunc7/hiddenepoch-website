@@ -26,168 +26,17 @@ const crypto = require("crypto");
 // GA4 Measurement Protocol target. Same stream id attribution.js uses client-side.
 const GA4_MEASUREMENT_ID = "G-GEBZWHLQSK";
 
+// Purchase email HTML lives in email_templates.json, rendered by scripts/build_email_templates.py
+// through the one shared design (scripts/email_kit.py). This file only routes and sends.
+const TEMPLATES = require("./email_templates.json");
+
 const PRODUCTS = {
-  watchers: {
-    subject: "Your Watchers Chart is ready (download inside)",
-    headerTitle: "The Watchers Chart",
-    intro:
-      "Your Watchers Chart is ready. The 200 angels who descended in the Book of Enoch, named rank by rank, with the role each one taught humankind and the verse that records it.",
-    boxHeading: "Download your chart",
-    ctaLabel: "Download The Watchers Chart",
-    downloadUrl:
-      "https://hiddenepoch.com/private/watchers/dl-h1dd3n-watchers-v1-2026-private/TheWatchersChart.pdf",
-    meta: "Print-ready PDF · Personal license · DRM-free",
-    crossSell: [
-      {
-        name: "The Hidden Canon",
-        price: "$27.99",
-        url: "https://hiddenepoch.com/canon/",
-        blurb:
-          "90 pages, 14 books the early church cut, hid, or condemned, each with its manuscript ID and the politics behind its removal.",
-      },
-      {
-        name: "The Classified Case Files",
-        price: "$19",
-        url: "https://hiddenepoch.com/case-files/",
-        blurb:
-          "Three full dossiers: the Great Pyramid, Gobekli Tepe, and the Antikythera Mechanism. Every official explanation tested until it cracks.",
-      },
-    ],
-    footerLine:
-      "You're receiving this because you purchased The Watchers Chart at hiddenepoch.com",
-  },
-  canon: {
-    subject: "Your copy of The Hidden Canon (download inside)",
-    headerTitle: "The Hidden Canon",
-    intro:
-      "Your copy of The Hidden Canon is ready. 90 pages, 14 books the early church cut, hid, or condemned, with manuscript IDs and the political reasons each was excluded.",
-    boxHeading: "Download your PDF",
-    ctaLabel: "Download The Hidden Canon",
-    downloadUrl:
-      "https://hiddenepoch.com/private/canon/dl-h1dd3n-canon-v1-2026-private/TheHiddenCanon.pdf",
-    meta: "PDF · 6.5 MB · Personal license · DRM-free",
-    crossSell: [
-      {
-        name: "The Classified Case Files",
-        price: "$19",
-        url: "https://hiddenepoch.com/case-files/",
-        blurb:
-          "Three full dossiers: the Great Pyramid, Gobekli Tepe, and the Antikythera Mechanism. Every official explanation tested until it cracks.",
-      },
-      {
-        name: "The Mystery Map Collection",
-        price: "$9",
-        url: "https://hiddenepoch.com/maps/",
-        blurb:
-          "13 maps that charted coastlines and cities no one had officially reached yet, restored from museum scans and print-ready.",
-      },
-    ],
-    footerLine:
-      "You're receiving this because you purchased The Hidden Canon at hiddenepoch.com",
-  },
-  case_files: {
-    subject: "Your Classified Case Files are ready (downloads inside)",
-    headerTitle: "The Classified Case Files",
-    intro:
-      "Your case files are ready. Three full investigation dossiers, the Great Pyramid, Gobekli Tepe, and the Antikythera Mechanism, with timelines, evidence exhibits, and a committed verdict on every file.",
-    boxHeading: "Open your download page",
-    ctaLabel: "Download your case files",
-    downloadUrl:
-      "https://hiddenepoch.com/private/case-files/dl-h1dd3n-cases-v1-2026-private/",
-    meta: "3 dossiers · Evidence exhibits · PDF · Personal license",
-    crossSell: [
-      {
-        name: "The Hidden Canon",
-        price: "$27.99",
-        url: "https://hiddenepoch.com/canon/",
-        blurb:
-          "90 pages, 14 books the early church cut, hid, or condemned, each with its manuscript ID and the politics behind its removal.",
-      },
-      {
-        name: "The Mystery Map Collection",
-        price: "$9",
-        url: "https://hiddenepoch.com/maps/",
-        blurb:
-          "13 maps that charted coastlines and cities no one had officially reached yet, restored from museum scans and print-ready.",
-      },
-    ],
-    footerLine:
-      "You're receiving this because you purchased The Classified Case Files at hiddenepoch.com",
-  },
-  maps: {
-    subject: "Your Mystery Map Collection is ready (downloads inside)",
-    headerTitle: "The Mystery Map Collection",
-    intro:
-      "Your maps are ready. 13 historical maps restored from museum scans, each in five print-ready formats up to 24 inches, plus the collection briefing with the story behind every chart.",
-    boxHeading: "Open your download page",
-    ctaLabel: "Download your maps",
-    downloadUrl:
-      "https://hiddenepoch.com/private/maps/dl-h1dd3n-maps-v1-2026-private/",
-    meta: "13 maps · 65 print files · Briefing PDF · Personal license",
-    crossSell: [
-      {
-        name: "The Hidden Canon",
-        price: "$27.99",
-        url: "https://hiddenepoch.com/canon/",
-        blurb:
-          "90 pages, 14 books the early church cut, hid, or condemned, each with its manuscript ID and the politics behind its removal.",
-      },
-      {
-        name: "The Classified Case Files",
-        price: "$19",
-        url: "https://hiddenepoch.com/case-files/",
-        blurb:
-          "Three full dossiers: the Great Pyramid, Gobekli Tepe, and the Antikythera Mechanism. Every official explanation tested until it cracks.",
-      },
-    ],
-    footerLine:
-      "You're receiving this because you purchased The Mystery Map Collection at hiddenepoch.com",
-  },
-  vault: {
-    subject: "Your Vault is unlocked (all three downloads inside)",
-    headerTitle: "The Vault",
-    intro:
-      "The Vault is yours. Everything Hidden Epoch has published, in one archive: The Hidden Canon, all three Classified Case Files, and the full Mystery Map Collection. Each download link below is yours to keep.",
-    downloads: [
-      {
-        boxHeading: "The Hidden Canon",
-        ctaLabel: "Download The Hidden Canon",
-        downloadUrl:
-          "https://hiddenepoch.com/private/canon/dl-h1dd3n-canon-v1-2026-private/TheHiddenCanon.pdf",
-        meta: "90-page PDF · 6.5 MB",
-      },
-      {
-        boxHeading: "The Classified Case Files",
-        ctaLabel: "Download your case files",
-        downloadUrl:
-          "https://hiddenepoch.com/private/case-files/dl-h1dd3n-cases-v1-2026-private/",
-        meta: "3 dossiers · Evidence exhibits · PDF",
-      },
-      {
-        boxHeading: "The Mystery Map Collection",
-        ctaLabel: "Download your maps",
-        downloadUrl:
-          "https://hiddenepoch.com/private/maps/dl-h1dd3n-maps-v1-2026-private/",
-        meta: "13 maps · 65 print files · Briefing PDF",
-      },
-    ],
-    footerLine:
-      "You're receiving this because you purchased The Vault at hiddenepoch.com",
-  },
-  forbidden_library: {
-    subject: "The Forbidden Library is yours (everything inside)",
-    headerTitle: "The Forbidden Library",
-    intro:
-      "The Forbidden Library is yours. Every book they removed, every site they sealed, every name they struck, on one shelf: The Hidden Canon, the Classified Case Files, the Mystery Map Collection and the Watchers Chart, with the Reading Order that strings them into a single story. Your private library page below holds every download and never expires.",
-    boxHeading: "Open your library",
-    ctaLabel: "Open The Forbidden Library",
-    downloadUrl:
-      "https://hiddenepoch.com/private/forbidden-library/dl-h1dd3n-library-v1-2026-private/",
-    meta: "5 volumes · PDFs + print files · Personal license · DRM-free",
-    crossSell: [],
-    footerLine:
-      "You're receiving this because you purchased The Forbidden Library at hiddenepoch.com",
-  },
+  watchers: { headerTitle: "The Watchers Chart" },
+  canon: { headerTitle: "The Hidden Canon" },
+  case_files: { headerTitle: "The Classified Case Files" },
+  maps: { headerTitle: "The Mystery Map Collection" },
+  vault: { headerTitle: "The Vault" },
+  forbidden_library: { headerTitle: "The Forbidden Library" },
 };
 
 /**
@@ -253,105 +102,13 @@ function verifyStripeSignature(rawBody, header, secret) {
   });
 }
 
-async function sendFulfillmentEmail(email, customerName, product, idempotencyKey) {
+async function sendFulfillmentEmail(email, productKey, idempotencyKey) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     throw new Error("RESEND_API_KEY missing");
   }
-  const greeting = customerName
-    ? `Thank you, ${customerName}.`
-    : "Thank you for your order.";
-
-  const downloads = product.downloads || [
-    {
-      boxHeading: product.boxHeading,
-      ctaLabel: product.ctaLabel,
-      downloadUrl: product.downloadUrl,
-      meta: product.meta,
-    },
-  ];
-  const boxesHtml = downloads
-    .map(
-      (d) => `
-    <div class="download-box">
-      <h3>${d.boxHeading}</h3>
-      <a href="${d.downloadUrl}">${d.ctaLabel}</a>
-      <p class="meta">${d.meta}</p>
-    </div>`
-    )
-    .join("");
-
-  const crossSellHtml = (product.crossSell || []).length
-    ? `
-    <p class="cross-head">Complete the archive</p>
-    ${product.crossSell
-      .map(
-        (x) => `
-    <div class="cross-item">
-      <p class="cross-name">${x.name} <span>${x.price}</span></p>
-      <p class="cross-blurb">${x.blurb}</p>
-      <a href="${x.url}">See it →</a>
-    </div>`
-      )
-      .join("")}`
-    : "";
-
-  const html = `
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<style>
-  body { margin: 0; padding: 0; background: #000000; font-family: Georgia, serif; }
-  .wrap { max-width: 600px; margin: 0 auto; background: #000000; }
-  .header { background: #000000; border-bottom: 1px solid rgba(212,175,55,0.3); padding: 40px 48px; text-align: center; }
-  .header img { width: 64px; height: 64px; border-radius: 50%; border: 1px solid rgba(212,175,55,0.4); }
-  .header h1 { font-family: Georgia, serif; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 20px 0 0; }
-  .body { padding: 52px 48px; }
-  .body h2 { font-family: Georgia, serif; font-size: 26px; color: #f0ead8; margin: 0 0 20px; line-height: 1.35; font-weight: normal; }
-  .body p { font-size: 16px; color: #c8c2b4; line-height: 1.75; margin: 0 0 20px; }
-  .download-box { background: #0d0a06; border: 1px solid rgba(212,175,55,0.4); padding: 36px; margin: 32px 0; text-align: center; }
-  .download-box h3 { font-family: Georgia, serif; font-size: 20px; color: #f0ead8; margin: 0 0 18px; font-weight: normal; }
-  .download-box a { display: inline-block; background: #D4AF37; color: #000000; font-family: Georgia, serif; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; padding: 16px 36px; text-decoration: none; font-weight: bold; }
-  .download-box .meta { font-size: 12px; color: rgba(200,194,180,0.6); margin: 18px 0 0; font-family: Georgia, serif; letter-spacing: 0.05em; }
-  .cross-head { font-family: Georgia, serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #D4AF37; margin: 44px 0 8px; }
-  .cross-item { border-top: 1px solid rgba(212,175,55,0.15); padding: 22px 0; }
-  .cross-name { font-family: Georgia, serif; font-size: 18px; color: #f0ead8; margin: 0 0 8px; }
-  .cross-name span { color: rgba(200,194,180,0.6); font-size: 14px; }
-  .cross-blurb { font-size: 14px; color: #c8c2b4; line-height: 1.7; margin: 0 0 14px; }
-  .cross-item a { display: inline-block; background: transparent; color: #D4AF37; font-family: Georgia, serif; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; padding: 11px 24px; text-decoration: none; font-weight: bold; border: 1px solid #D4AF37; }
-  .footer { border-top: 1px solid rgba(212,175,55,0.12); padding: 32px 48px; text-align: center; }
-  .footer p { font-size: 12px; color: rgba(200,194,180,0.4); margin: 0 0 8px; }
-  .footer a { color: rgba(212,175,55,0.5); }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="header">
-    <img src="https://hiddenepoch.com/assets/logo.jpeg" alt="Hidden Epoch" />
-    <h1>${product.headerTitle}</h1>
-  </div>
-
-  <div class="body">
-    <h2>${greeting}</h2>
-    <p>${product.intro}</p>
-    ${boxesHtml}
-
-    <p>The download links do not expire. Save the files to your device. If you lose access, reply to this email and we will resend.</p>
-    ${crossSellHtml}
-    <p>The full series of investigations behind this lives at <a href="https://hiddenepoch.com/archive/" style="color:#D4AF37;">hiddenepoch.com/archive</a>.</p>
-  </div>
-
-  <div class="footer">
-    <p>${product.footerLine}</p>
-    <p><a href="https://hiddenepoch.com">hiddenepoch.com</a></p>
-    <p style="margin-top:12px;">© 2026 Hidden Epoch. All rights reserved.</p>
-  </div>
-</div>
-</body>
-</html>`.trim();
-
+  const tpl = TEMPLATES.purchase[productKey];
+  if (!tpl) throw new Error(`no purchase template for ${productKey}`);
   const headers = {
     Authorization: `Bearer ${apiKey}`,
     "Content-Type": "application/json",
@@ -362,7 +119,6 @@ async function sendFulfillmentEmail(email, customerName, product, idempotencyKey
   if (idempotencyKey) {
     headers["Idempotency-Key"] = idempotencyKey;
   }
-
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers,
@@ -370,8 +126,9 @@ async function sendFulfillmentEmail(email, customerName, product, idempotencyKey
       from: "Hidden Epoch <noreply@hiddenepoch.com>",
       to: [email],
       reply_to: "foztunc97@gmail.com",
-      subject: product.subject,
-      html,
+      subject: tpl.subject,
+      html: tpl.html,
+      tags: [{ name: "flow", value: "purchase" }, { name: "product", value: productKey }],
     }),
   });
   if (!r.ok) {
@@ -537,8 +294,6 @@ exports.handler = async (event) => {
   const email =
     (session.customer_details && session.customer_details.email) ||
     session.customer_email;
-  const name =
-    (session.customer_details && session.customer_details.name) || null;
 
   if (!email) {
     console.error("checkout.session.completed missing email:", session.id);
@@ -562,7 +317,7 @@ exports.handler = async (event) => {
   }
 
   try {
-    await sendFulfillmentEmail(email, name, product, `stripe-${evt.id}`);
+    await sendFulfillmentEmail(email, productKey, `stripe-${evt.id}`);
     console.log(`Fulfillment email sent to ${email} for session ${session.id}`);
     // Best-effort analytics and reminder cleanup after fulfillment is secured; never throw.
     await reportGa4Purchase(session, productKey, product);
