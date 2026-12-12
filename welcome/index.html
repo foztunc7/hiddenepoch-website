@@ -314,15 +314,15 @@
         </div>
         <a href="https://buy.stripe.com/dRm5kEbNVdcm5j94uQeZ204" class="btn-gold" id="wl-watchers-cta" data-select-watchers style="font-size:1rem; padding:16px 40px;">Get the Watchers Chart for $3 &rarr;</a>
         <p class="wl-terms">Secure checkout by Stripe. Instant download.</p>
-        <p class="desc" style="margin-top:14px;">Want every name, not just the Watchers? The Hidden Canon restores all fourteen books the Church cut, with the manuscript receipts. <a href="https://buy.stripe.com/7sY28sf076NY26XgdyeZ200" data-select-canon style="color:#d4af37;"><span>$27.99</span> &rarr;</a></p>
       </div>
     </div>
 
+    <!-- 2026-12-12 Funnel Agent: the Canon alone ($27.99) was sold here while the welcome email sells the $27 Library that contains it. One offer, one price (12/09 one-bundle ruling; SendOwl bundle rule: no component above its bundle). Read wl_click_ladder item_id=library 7d vs canon 0. -->
     <div style="text-align:center; margin-top:32px;">
       <p style="font-size:1.15rem; margin-bottom:16px;">
-        Want the whole story? The Hidden Canon is the 90-page volume on the 14 books cut from your Bible, each with the manuscript receipts. <strong>$27.99</strong>. Instant.
+        Your guide names seven books. The Forbidden Library hands you the whole shelf: the Hidden Canon, the Case Files, all 13 Maps, the Watchers Chart and the Reading Order that strings them from Hermon to Nag Hammadi. Five volumes. <s>$59</s> <strong>$27</strong>, one payment.
       </p>
-      <a href="https://buy.stripe.com/7sY28sf076NY26XgdyeZ200" class="btn-gold" id="wl-canon-cta" data-select-canon style="font-size:1rem; padding:14px 36px;">Get the Canon &rarr;</a>
+      <a href="https://buy.stripe.com/dRm14o8BJ7S2eTJ0eAeZ205" class="btn-gold" id="wl-library-cta" data-select-library style="font-size:1rem; padding:14px 36px;">Open the Library, $27 &rarr;</a>
     </div>
   </section>
 
@@ -334,8 +334,8 @@
       <p>Give it two minutes and check your spam folder. If it still isn't there, use the direct download link above, then reply to any Hidden Epoch email and we'll sort it out.</p>
     </div>
     <div class="faq-item">
-      <h4>What's in the Canon?</h4>
-      <p>The 14 books cut from your Bible, restored in one 90-page volume: Enoch, Giants, Jubilees, Jasher, the Gospel of Mary, the Gospel of Judas, and eight more, each with the manuscript history behind it. <a href="/canon/">See the full contents.</a></p>
+      <h4>What's in the Library?</h4>
+      <p>Five volumes. The Hidden Canon: the 14 books cut from your Bible, Enoch, Giants, Jubilees, Jasher, the Gospel of Mary, the Gospel of Judas and eight more, each with its manuscript history. Plus the Classified Case Files, all 13 Mystery Maps, the Watchers Chart and the Reading Order. <a href="/forbidden-library/">See the full shelf.</a></p>
     </div>
     <div class="faq-item">
       <h4>Are refunds available?</h4>
@@ -370,7 +370,7 @@
         campaign: new URLSearchParams(location.search).get('utm_campaign') || 'canon_launch'
       });
     }
-    [['maps_hero', '#wl-maps-hero'], ['watchers', '[data-select-watchers]'],['canon', '[data-select-canon]'], ['maps', '[data-select-maps]']].forEach(function (p) {
+    [['maps_hero', '#wl-maps-hero'], ['watchers', '[data-select-watchers]'],['library', '[data-select-library]'], ['maps', '[data-select-maps]']].forEach(function (p) {
       var cta = document.querySelector(p[1]);
       if (!cta) return;
       cta.addEventListener('click', function () {
