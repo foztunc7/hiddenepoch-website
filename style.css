@@ -613,17 +613,9 @@ img { display: block; max-width: 100%; height: auto; }
   align-items: flex-start;
 }
 .archive-card:first-child { border-top: 1px solid rgba(212,175,55,0.08); }
-.archive-num {
-  font-family: 'Cinzel', serif;
-  font-size: 2.2rem;
-  color: rgba(212,175,55,0.2);
-  font-weight: 700;
-  min-width: 60px;
-  flex-shrink: 0;
-  white-space: nowrap;
-  line-height: 1;
-  padding-top: 4px;
-}
+.archive-thumb { position: relative; flex: 0 0 240px; width: 240px; aspect-ratio: 4/3; border: 1px solid rgba(212,175,55,0.25); border-radius: 4px; overflow: hidden; background: #111; }
+.archive-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.archive-badge { position: absolute; top: 8px; left: 8px; font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; background: var(--gold); color: #0a0a0a; padding: 3px 8px; font-weight: 700; }
 .archive-text h3 {
   font-size: 1.25rem;
   color: var(--white);
@@ -834,7 +826,7 @@ footer {
   .email-form { flex-direction: column; }
   .email-form input { border-right: 1px solid rgba(212,175,55,0.2); border-bottom: none; }
   .archive-card { flex-direction: column; gap: 12px; }
-  .archive-num { font-size: 1.3rem; }
+  .archive-thumb { flex: none; width: 100%; }
   .section-inner { padding: 66px 22px; }
   .section-inner h2 { margin-bottom: 32px; }
   .join { padding: 72px 22px; }
