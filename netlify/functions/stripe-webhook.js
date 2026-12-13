@@ -52,7 +52,7 @@ const PAYMENT_LINKS = {
   plink_1UYc7DISxUGM0xgZivLhdoR3: "watchers",
   plink_1TXoJ8ISxUGM0xgZ2bWsutS3: "canon",
   // $13.99 one-time Canon for the Lost Books broadcast (Fatih 2026-11-17). Same
-  // Canon fulfillment; the regular $27.99 link above stays the evergreen price.
+  // Canon fulfillment; since Sat 2026-12-12 this $13.99 link IS the evergreen Canon price (the $27.99 link above is deactivated: it cost more than the $27 Library that contains it).
   plink_1UcsfMISxUGM0xgZGhbbVqP7: "canon",
   plink_1U2wgsISxUGM0xgZKrLreqch: "case_files",
   plink_1U2wkSISxUGM0xgZsmxZheA5: "maps",

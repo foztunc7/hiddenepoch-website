@@ -33,7 +33,7 @@ const STAGES = [
 const LINKS = {
   dRm14o8BJ7S2eTJ0eAeZ205: "forbidden_library",
   "00wfZi9FN5JUfXN6CYeZ206": "forbidden_library_24",
-  "7sY28sf076NY26XgdyeZ200": "canon",
+  "4gMdRa9FN2xIdPFe5qeZ207": "canon",
   "7sY5kE05d6NYcLBaTeeZ201": "case_files",
   "5kQdRa2dlc8i26XaTeeZ202": "maps",
   dRm5kEbNVdcm5j94uQeZ204: "watchers",
