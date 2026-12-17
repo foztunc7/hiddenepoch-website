@@ -43,6 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -146,6 +147,48 @@
       </figure>
 
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The lord with no name of his own</h2><p>Start with the name, because the name is the first confession. Adonis is not a Greek word. It is the Semitic <em>adon</em>, which means lord, the same reverent title the Hebrew Bible uses for God when it refuses to pronounce the holy name and says Adonai instead. The Greeks took a Levantine dying god, heard his worshippers crying out to their lord, mistook the title for a name, and kept it. We already met his eastern original earlier in this series: Tammuz of Sumer and Babylon, the shepherd-god whose death the women of Jerusalem wept inside the Temple itself in Ezekiel chapter 8. Adonis is how the Greek-speaking world received that same figure. So be honest up front: this is not a brand-new god, it is the dying lord of the Near East crossing into the classical world, and that crossing is the point. The template did not stay in one language. It traveled, and everywhere it landed it kept the same shape.</p><h2>Born from a tree, killed by a beast</h2><p>Ovid wrote the fullest account in the tenth book of his Metamorphoses, finished around the year 8, a generation before any Gospel existed. Kill the fake version first. Adonis was not virgin-born. He was the child of Myrrha, a princess cursed into desire for her own father, and when the gods took pity on her shame they turned her into the myrrh tree, so that the infant was delivered from the splitting bark of the tree that wept fragrant resin. That is not a virgin birth and nobody should sell it as one. But hold onto the detail anyway, because it is stranger than the counterfeit: a divine child born out of the myrrh tree, the same myrrh that one Gospel has carried to a different divine child in a manger, and the same myrrh carried to his grave. Nobody copied that on purpose. It is simply what was already in the air.</p><p>He grew into a youth so beautiful a goddess loved him. Aphrodite warned him off the hunt; he went anyway, and a wild boar drove its tusk into his groin. He died in her arms as she rushed to him too late. Where his blood soaked the ground, Ovid says, the goddess sprinkled nectar and a blood-red flower sprang up, the anemone, the windflower that the spring wind opens and the same wind scatters. A god who dies young and violently, mourned by the divine, and marked forever by a flower that returns red every spring. The resurrection is written into the botany.</p><div class="pull-quote"><p>They mourn him as dead on the first day, and on the next they say he is alive, and send him up into the air.</p></div><h2>Dead on the first day, alive on the next</h2><p>Here is the beat the whole series circles. Lucian, writing <em>On the Syrian Goddess</em> in the second century but describing the ancient rites of Byblos on the Phoenician coast, says the people there held a great annual mourning for Adonis. They beat their breasts and wailed over the whole city as for a death. And then, in his words, on the day after the lamentation they first declare that he is alive and send him into the air. Mourning, then the announcement that the dead god lives. Lucian also reports the sign the city watched for: every year the river Adonis, running down from the mountains of Lebanon, turns red and carries the color far out into the sea, and the people say it is the blood of Adonis come down again from his wound. A skeptic in his own day told Lucian it was only red soil washed down by the storms, and Lucian repeats that honestly. We will too. The red river is iron-rich earth, not blood. But the believers did not need it to be literal blood any more than they needed the anemone to be literal. They had built an entire liturgy of death and return, and the land itself seemed to keep the calendar with them.</p><h2>The women's festival</h2><p>This was not a fringe cult. In Athens, four and five centuries before Christ, the women kept the Adonia. They planted the famous gardens of Adonis, shallow pots of fast-sprouting seed set out on the rooftops in the summer heat so that the shoots shot up green in days and then withered as fast, a deliberate little theatre of a life that blooms and dies young. Then they carried his image out with wailing and mock funerals. Plutarch records that the Adonia fell during the days the Athenian fleet sailed for its catastrophe in Sicily in 415 BC, and that the streets full of women mourning a dying god struck many as a terrible omen. And the earliest voice of all is Sappho, in the sixth century BC, who already has the call and response: he is dying, Cytherea, delicate Adonis, what are we to do? Beat your breasts, girls, and tear your garments. That is six hundred years before the Gospels, and it is already a congregation answering a cry of a dying young god with ritual grief.</p><h2>The grove on Bethlehem</h2><p>Now the part that is not a parallel at all, but an admission, and it comes from inside the church. Jerome, the man who translated the Bible into the Latin the West would read for a thousand years, wrote a letter around the year 395 to his friend Paulinus. In it he mourns what had been done to the holy places. Bethlehem, he writes, now the most venerable spot on earth, had been overshadowed by a grove of Tammuz, that is, of Adonis, and in the very cave where the infant Christ once cried, the lover of Venus was bewailed. Read that again slowly. A Father of the church states, as a known and bitter fact, that the sacred grove of the weeping dying god stood directly over the cave of the Nativity, and that the pagans had wailed for Adonis on the exact spot. The Roman authorities had planted it there to defile the Christian site. But the detail that defiles cuts both ways, and Jerome felt it, which is why the letter aches. For generations, in the same cave, two dying-and-rising sons were mourned by their devoted, and one of them had been mourned there first.</p><h2>Where the differences run out</h2><p>Name the defence at its strongest, then watch it hold only halfway. Adonis is no clean copy of Christ and the series will never pretend he is. He was not virgin-born. He did not die for anyone's sins; his death is a hunting accident, not a sacrifice. He left no teaching, gathered no disciples, founded no church, and his annual return is the turning of the seasons, Persephone and Aphrodite sharing him between the underworld and the light, not a bodily man walking out of a sealed tomb on a third day. Even his resurrection is contested: the clearest I-declare-him-alive language is Lucian in the second century, and a careful reader should say so rather than overreach. Every one of those is a real difference and not one of them touches the frame. The frame is what the sources prove beyond argument: for a thousand years before the first Easter, from Sumer to Byblos to Athens to a cave in Judea, the Mediterranean world already knew a beautiful young lord who died a violent death, was wept over by women in a fixed annual liturgy, and was proclaimed alive again the morning after the grief. Every convert the early church made in that world had grown up inside that rhythm. The story did not have to be invented. The ear was already tuned.</p>
 
     <p>In the fourth century the church fought to hold Bethlehem as the one unrepeatable place where God became a man and conquered death. Jerome himself tells us that when they got there, the dying god of Byblos had been mourned in that cave first, and that the river in Lebanon still ran red every spring for a lord who died young and rose. The vocabulary of the mourned-and-returning god was not minted in Judea. It was the common tongue of the whole eastern Mediterranean, spoken for a millennium before the angel rolled the stone.</p><p>So the question stands, the way it has stood at every stop on this map. When that world heard of a lord who suffered, was wept over, and lived again, did it hear a revelation, or did it hear its own oldest song with new words? Template, saturation, or coincidence? Follow THE BLUEPRINT as the investigation continues.</p><div class="pull-quote"><p>This is Part 15 of 23 in THE BLUEPRINT, an investigation into the pre-Christian figures who carried the pieces of the Jesus story. <a href="/blueprint/">See every part of the series here</a>.</p><p><a href="/archive/heracles-son-of-god-pyre-ascension-before-the-creed/">&larr; Part 14: Heracles</a></p></div>
@@ -182,50 +225,11 @@
 </section>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF, the texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I</strong>, Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <div class="affiliate-block" style="margin-top: 3em; padding: 28px 32px; background: #0a0805; border-left: 3px solid #D4AF37;">
@@ -263,5 +267,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

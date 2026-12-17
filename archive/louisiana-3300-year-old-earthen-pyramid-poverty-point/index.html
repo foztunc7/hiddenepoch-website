@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Yes. Louisiana has a 3,300-year-old earthen pyramid. It is Mound A at Poverty Point, near the town of Pioneer in West Carroll Parish, and it rises 72 feet over a base of 710 by 660 feet. Radiocarbon dating puts its construction around 1300 B.C., in the age of Ramesses II. The people who raised it were hunter-gatherers, and they carried about 15 million basket loads of earth by hand.</p><p>The textbooks bury the next part. The same dating work says Mound A went up in a matter of months. It took one season. A society of foragers moved a mountain of dirt faster than a modern town builds a parking garage. Then they set it beside a ring of giant curved ridges whose full design can only be read from the sky.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Mound That Rose in One Season</h2><p>In 2013, archaeologists Anthony Ortmann and Tristram Kidder published their study of Mound A in the journal Geoarchaeology. They drilled cores through the mound and read the soil layers one by one. The layers sit directly on top of each other, clean and sealed, with sharp boundaries.</p><p>Earth left open through a Louisiana rainy season shows it. Rain cuts gullies. Grass roots in. Topsoil starts forming. Mound A's layers show none of that wear. Ortmann and Kidder concluded that the whole structure was raised in about 90 days.</p><p>Ninety days for 72 feet of earth. Ninety days for a base wider than two football fields laid end to end. Ninety days for a monument that still stands 3,300 years later through hurricanes, floods and a century of plowing around its foot.</p><h2>Fifteen Million Baskets on Human Backs</h2><p>Mound A holds roughly 238,000 cubic meters of soil. Kidder's team turned that volume into labor and arrived at about 15.5 million basket loads, each one weighing around 50 pounds.</p><p>Every load was dug, lifted and carried up the slope by a human being. The builders had baskets, digging sticks and their own legs. The wheel never reached the Americas before contact. The horse and the ox never pulled a single load here.</p><p>Do the math the way the builders had to live it. Fifteen million loads in 90 days is about 170,000 loads a day. That means thousands of carriers working every daylight hour, fed and organized the whole time, with the soil types sorted and placed in the right order. Layers of different colored earth in Mound A were selected and laid down deliberately.</p><h2>A Design Built for the Sky</h2><p>Around Mound A sit six concentric earthen ridges shaped like a giant letter C, three quarters of a mile across. Each ridge was once several feet high and wide enough to live on. The open side faces Bayou Ma&ccedil;on.</p><p>For more than a century, farmers plowed these ridges and walked over them every day. Nobody saw the pattern. Archaeologist James A. Ford finally recognized it in 1953 while studying aerial photographs taken for the U.S. Army Corps of Engineers. He and Clarence Webb published the site through the American Museum of Natural History in 1956.</p><div class="pull-quote"><p>The people who lived on the ridges never saw the full shape. The only vantage that reveals it is a thousand feet straight up.</p></div><p>Ford also read Mound A itself as a bird with spread wings, its head pointing west. The whole complex reads as a plan, drawn at a scale no one on the ground could check. In 1980, astronomer Kenneth Brecher and archaeologist William Haag argued that sightlines across the site line up with the solstice sunrise and sunset. That makes it a calendar, a map and a monument at once.</p><p>Someone held that plan in their head before the first basket moved. Someone checked it as it rose. On the ground, the ridges are just long, low hills. From above, they are geometry.</p><h2>Who Showed Up to Build It</h2><p>Poverty Point drew raw materials from across half a continent. The receipts sit in the site museum: copper from the Great Lakes, galena from the Missouri and upper Mississippi valleys, and soapstone from the Appalachian foothills of Alabama and Georgia. Novaculite came from the Ouachita Mountains of Arkansas. Some of these stones traveled more than 1,000 miles on foot and by canoe.</p><p>Excavators have also pulled up hundreds of thousands of baked clay balls, called Poverty Point Objects, used as heat stones for cooking in earth ovens. Feeding the workforce was an industry of its own. Fire, fuel, fish, deer, nuts and seed had to flow in daily for months.</p><p>Kidder describes Poverty Point as a gathering place where people from across the Southeast came together. That reading explains the crowd. It leaves the blueprint unexplained. A feast pulls in thousands of people. A feast does not hand them a sky-scale geometric design and the discipline to build a 72-foot mound in a single season.</p><h2>Louisiana Was Building Earthworks for Thousands of Years</h2><p>Poverty Point is the late chapter. Louisiana's mound tradition runs back far deeper. At Watson Brake in Ouachita Parish, archaeologist Joe Saunders documented an oval of eleven mounds dated to around 3500 B.C. and published it in Science in 1997. The Lower Jackson Mound, three miles south of Poverty Point, is older still.</p><table><thead><tr><th>Site</th><th>Location</th><th>Age</th><th>Who built it</th><th>What it shows</th></tr></thead><tbody><tr><td>Lower Jackson Mound</td><td>West Carroll Parish, Louisiana</td><td>c. 3900 B.C.</td><td>Hunter-gatherers</td><td>A mound aligned on the axis Poverty Point later used</td></tr><tr><td>Watson Brake</td><td>Ouachita Parish, Louisiana</td><td>c. 3500 B.C.</td><td>Hunter-gatherers</td><td>Eleven mounds joined by ridges in a planned oval</td></tr><tr><td>Stonehenge sarsen circle</td><td>Wiltshire, England</td><td>c. 2500 B.C.</td><td>Neolithic farmers</td><td>Solstice alignment on a planned ring</td></tr><tr><td>Poverty Point Mound A</td><td>West Carroll Parish, Louisiana</td><td>c. 1300 B.C.</td><td>Hunter-gatherers</td><td>72 feet of earth raised in about 90 days</td></tr></tbody></table><p>Look at that line. The Lower Jackson Mound sits on a north-south axis that runs straight through Poverty Point. The builders of Poverty Point placed their complex on a line drawn by people who lived 2,600 years before them. The knowledge was carried forward across more than a hundred generations without writing.</p><h2>Why Almost Nobody Has Heard of It</h2><p>UNESCO named Poverty Point a World Heritage Site in June 2014, at its 38th session in Doha. That puts it on the same list as Giza, Stonehenge and Machu Picchu. The visitor center on Highway 577 in Pioneer, Louisiana holds the copper, the soapstone vessels and the clay objects pulled from the ridges.</p><p>Ask a hundred Americans to name a pyramid and you will hear Egypt every time. Almost none will say Louisiana. A monument as old as Ramesses II sits in a farming parish, and most American school curricula leave it out of the story.</p><p>That silence keeps one word in place. The label "hunter-gatherer" survives only as long as nobody looks hard at Mound A. Look hard, and the label breaks under fifteen million baskets. You can trace the whole earthwork corridor of the ancient Southeast on our <a href="/maps/">Hidden Epoch maps</a>.</p>
 
     <p>So stack the receipts. A 72-foot mound raised in a single season. Concentric ridges whose shape only shows from the air. A north-south line inherited from builders 2,600 years earlier. Each receipt points to planning, memory and an overhead view that the ground never offered.</p><p>The question the reel asked still stands, and it gets sharper the longer you look. Who stood above Poverty Point and checked the work? And what did they know that took the rest of the world until 1953 and an Army Corps airplane to see? Tell us in the comments who you think drew the plan.</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

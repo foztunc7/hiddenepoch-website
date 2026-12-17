@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The 24 granite boxes of the Serapeum of Saqqara are older than the pharaohs who buried their sacred Apis bulls in them. Each one is cut from a single block of Aswan granite and weighs around 70 tons. Each was hauled almost six hundred miles down the Nile, and its inner walls are finished flat and square to a standard modern stone shops struggle to reach. The Egyptian kings of the Late Period inherited these vaults from an earlier builder and used them as tombs.</p><p>Read that again. The kings that Egyptologists credit with the Serapeum were tenants. They moved into a structure that was already ancient, cut their names into the stone, and left the real architects out of the record entirely.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>A Frenchman Spends the Louvre's Money</h2><p>In 1850 the Louvre sent Auguste Mariette, a 29-year-old junior assistant in its Egyptian department, to Cairo with one job: buy Coptic and Syriac manuscripts. He never bought them. At Saqqara he spotted the head of a sphinx sticking out of the sand. He remembered a line from the Greek geographer Strabo, who described a Serapeum near Memphis with an avenue of sphinxes so deep in sand that only their heads showed.</p><p>Mariette spent the manuscript money on workmen. He followed the buried road of sphinxes into the desert for months, sphinx after sphinx, until it ended at the mouth of a tunnel cut into the bedrock. By November 1851 he was standing inside the Greater Vaults. Several of those sphinxes and the limestone Apis bull statue from the site now sit in the Louvre in Paris, bought with money meant for books.</p><h2>Seventy Tons, Six Hundred Miles</h2><p>The tunnel runs about 400 feet through solid rock, with side chambers cut on both sides. In 24 of those chambers sits a granite box. Most are cut from Aswan granite, the same hard stone used in the King's Chamber at Giza. A box alone weighs around 70 tons. Add the lid and some reach 100 tons. A loaded semi truck tops out near 40.</p><p>Aswan sits almost six hundred miles up the Nile from Saqqara. Each block had to be quarried whole, hollowed, finished, floated downriver and dragged across the desert plateau. Then it had to be pulled down a corridor barely wider than the box itself and lowered into a chamber whose floor sits below the corridor floor.</p><p>Three facts sit together here. The stone is among the hardest in Egypt. The distance is a third of the length of the country. The space to maneuver is almost zero. No Egyptian text records how any of it was done, who did it, or when.</p><h2>The Black Mirror</h2><p>Visitors who shine a flashlight into the boxes see their own reflection. The inner walls are polished to a dark gloss. In 1995 the American engineer and machinist Christopher Dunn brought a precision straightedge and a machinist's square into the tunnel. He laid them against the inner walls and the underside of a lid.</p><p>Dunn reported surfaces flat and corners square to tolerances he compared to modern precision-machined parts. He published the findings in his 2010 book <em>Lost Technologies of Ancient Egypt</em>. The inside corners are the hardest part: a tool has to reach into a closed box and cut two walls and a floor so they meet at a true right angle.</p><div class="pull-quote"><p>Copper chisels and sand do not polish the inside corner of a 70-ton granite box to a mirror. Something else did, and Egypt never wrote down what.</p></div><p>Egyptologists say workers used copper tools, dolerite pounders and quartz sand. Those tools exist. The Unfinished Obelisk at Aswan shows exactly what they leave behind: rough, scalloped trenches you can see from across the quarry. The Serapeum walls show none of that. Two different finishes point to two different toolkits.</p><h2>The Name on the Box</h2><p>The strongest card Egyptologists hold is an inscription. One box carries the name of Amasis II, a pharaoh of the 26th Dynasty, dated to his 23rd year, about 548 BC. Egyptologists use it to date the box and, by extension, all of the Greater Vaults to the reign of Psamtik I and his successors.</p><p>Look at the carving itself. The Amasis text is cut shallow and uneven, a crude band of hieroglyphs scratched onto the outside of a box whose inner walls are machine-flat. The precision and the writing come from two different hands working at two different standards. A name on a box is a label. Putting a label on a crate does not mean you built it.</p><p>Of the 24 boxes, only a handful carry any text at all. The rest are blank. Twenty silent boxes and one crude label is the whole case for Late Period construction.</p><table><thead><tr><th>Question</th><th>What Egyptologists claim</th><th>What the stone shows</th></tr></thead><tbody><tr><td>Who built the boxes?</td><td>Workers of Psamtik I and later kings, from about 612 BC</td><td>No text names a builder; the only names are later labels</td></tr><tr><td>What tools?</td><td>Copper chisels, dolerite pounders, quartz sand</td><td>Mirror-polished inner walls with none of the scalloped marks those tools leave</td></tr><tr><td>How were they moved?</td><td>Sledges, ramps and river barges</td><td>70 to 100 tons lowered into chambers from corridors barely wider than the box</td></tr><tr><td>What were they for?</td><td>Burial of the sacred Apis bulls</td><td>Mariette found them empty, lids shifted, no bull remains inside</td></tr></tbody></table><h2>The Box That Stopped Mid-Cut</h2><p>Near the entrance of the tunnel sits one box that never reached its chamber. Its outer surface is rough. Its lid lies apart from it. It sits in the corridor as if the work stopped on an ordinary day and nobody ever came back to finish.</p><p>A workforce that finished 23 flawless boxes does not walk away from the 24th for no reason. Something ended that project. The record Egypt kept does not mention it, because the people who kept that record were not the people holding the tools.</p><h2>Empty When Mariette Opened Them</h2><p>Mariette found the lids of the Greater Vault boxes pushed aside and the interiors empty. One box was still sealed. He forced it open and found nothing inside. No bull, no bones, no wrappings, no gold.</p><p>That sealed, empty box is the receipt that breaks the bull-tomb story. A bull burial leaves something behind. A box sealed shut with nothing inside was made for a purpose that had nothing to do with bulls. The pharaohs later turned the tunnel into a bull cemetery, and the original purpose went into the dark with the original builders. We track the full Saqqara record in our <a href="/case-files/">Case Files</a>, and the site itself is plotted on our <a href="/maps/">ancient maps</a>.</p>
 
     <p>Twenty-four boxes. Seventy tons each. Mirror-flat inside, square to a fraction of a degree, carried six hundred miles and lowered into rock. One sealed box with nothing in it, and one abandoned in the corridor mid-cut.</p><p>Egypt filled these vaults. Somebody else made them. And if a lost age could cut granite like this at Saqqara, the next question is what else that age left under the sand that Egypt simply moved into and signed. So tell us: what do you think was inside that sealed box before anyone ever thought of a bull?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -262,5 +266,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>In the Infancy Gospel of Thomas, chapter two, five-year-old Jesus shapes twelve sparrows out of wet clay beside a stream on the Sabbath. Then he claps his hands, and the birds fly away alive and chirping. The Quran keeps the same miracle in surah 3:49 and surah 5:110. The oldest surviving copy of the gospel is a sixth-century Syriac manuscript held at the British Library in London. The New Testament never mentions it.</p><p>Two holy books from two faiths remember the clay birds. The Bible on your nightstand goes from a baby in a manger to a twelve-year-old in the Jerusalem temple and says nothing about the years in between. Someone chose that silence, and the paper trail shows who.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>Chapter Two: The Stream, the Sabbath, and Twelve Sparrows</h2><p>The scene opens after a rain. The boy Jesus is five years old, playing at the ford of a brook. He gathers the running water into pools and makes it clean at once with a single word.</p><p>Then he works soft clay out of the mud and shapes twelve sparrows. It is the Sabbath. A man passing by sees the boy working with his hands on the day of rest and runs straight to Joseph.</p><p>Joseph storms down to the stream and demands to know why his son does on the Sabbath what the Law forbids. Jesus answers with his hands. He claps, cries out, and the twelve clay sparrows lift off the bank and fly away chirping. One Greek copy gives the command in full: go, fly, and remember me, you who are alive.</p><p>The watchers stand frozen, then run to tell the elders. A five-year-old turned mud into living birds in public, in front of witnesses, on the holiest day of the week.</p><h2>The Receipts: London, Jerusalem, Lyon</h2><p>The oldest surviving copy of the Infancy Gospel of Thomas is in Syriac. It was copied in the sixth century, and the British Library in London holds it as Additional MS 14484. Monks were copying the clay birds onto vellum more than fourteen hundred years ago.</p><p>The stories are older than the manuscript. Around 180 AD, Irenaeus of Lyon quoted a scene from this same childhood cycle in Against Heresies, book one, chapter twenty. In that scene the boy Jesus humiliates his schoolteacher over the meaning of the letter alpha. A bishop in Gaul was already attacking these stories in the second century, so they were in circulation by then.</p><p>The Greek line runs alongside the Syriac. The Codex Sabaiticus, an eleventh-century Greek manuscript from the Mar Saba monastery library now held by the Greek Orthodox Patriarchate in Jerusalem, preserves the full childhood sequence. That makes three receipts: a Syriac copy in London, a Greek copy in Jerusalem, and a bishop's quote from Lyon. You can read the full text in our <a href="/lost-books">Lost Books collection</a>.</p><h2>Three Faiths, One Miracle</h2><p>The Quran tells the clay birds in Jesus' own voice. Surah 3:49 reads: I make for you out of clay the figure of a bird, then I breathe into it, and it becomes a bird by permission of God. Surah 5:110 repeats it, with God reminding Jesus of the day he did it.</p><p>That text took shape in seventh-century Arabia, hundreds of miles from the Syriac monasteries. Nobody in Mecca needed the Infancy Gospel to know the story. It was already moving across the Near East in the speech of traders, monks, and pilgrims, and it was old enough and strong enough to end up in a new scripture.</p><p>The third witness is the most damning. The Toledot Yeshu, a medieval Jewish counter-gospel written to mock Jesus, also keeps the clay birds. In its version he shapes birds of clay in front of the sages and makes them fly by the power of the Divine Name. A book written to ridicule him still could not leave the miracle out.</p><div class="pull-quote"><p>Christians kept it. Muslims kept it. Even his enemies kept it. Only the canon let it go.</p></div><table><thead><tr><th>Source</th><th>Date of oldest witness</th><th>What the boy does</th><th>Where it lives today</th></tr></thead><tbody><tr><td>Infancy Gospel of Thomas</td><td>Syriac copy, 6th century</td><td>Shapes twelve clay sparrows, claps, they fly</td><td>British Library, London (Add. MS 14484)</td></tr><tr><td>Quran</td><td>7th century</td><td>Shapes a clay bird, breathes into it, it lives</td><td>Surah 3:49 and 5:110</td></tr><tr><td>Toledot Yeshu</td><td>Medieval fragments</td><td>Makes clay birds fly before the sages</td><td>Cairo Genizah fragments</td></tr><tr><td>New Testament</td><td>4th-century codices</td><td>Silence from the manger to age twelve</td><td>Luke 2:40, a single verse</td></tr></tbody></table><h2>The Gap Between the Manger and the Temple</h2><p>Open Luke and look for the childhood. Luke 2:40 covers all of it in one sentence: the child grew, and waxed strong in spirit, filled with wisdom, and the grace of God was upon him. The next verse jumps to Passover in Jerusalem, when he is twelve.</p><p>The other gospels give you even less. Matthew brings the family home from Egypt and cuts straight to John the Baptist. Mark and John open on a grown man. Four books, and the childhood gets one line.</p><p>Defenders of the canon point to John 2:11, which calls the water turned to wine at Cana the beginning of miracles. Read the scene before that verse. At the wedding, Mary turns to her son and tells him the wine has run out, then tells the servants to do whatever he says. A mother does not ask her grown son for a miracle unless she has already seen him do one.</p><p>John also admits his record is incomplete. John 20:30 says Jesus did many other signs that are not written in this book. John 21:25 says that if everything he did were written down, the world could not hold the books. Cana is the first miracle John chose to record. The clay birds came before it.</p><h2>Who Cut the Birds</h2><p>The paper trail leads to Rome. The Decretum Gelasianum, a sixth-century list attributed to Pope Gelasius I, who reigned from 492 to 496, names the books the Church would not receive. Two entries on it are a Gospel under the name of Thomas and a book about the infancy of the Saviour.</p><p>That list dates to the same century in which a Syriac scribe was carefully copying the clay birds. Rome was trying to bury the story while the East was still writing it out, and both of those things happened within a few generations.</p><p>The ban did not stop ordinary believers. Around 1330, an English artist painted infancy miracles into the Holkham Bible Picture Book, now British Library Add. MS 47682. People went on painting what the bishops had cut. The full map of what was kept and what was dropped is in our <a href="/canon/">Canon</a> archive.</p><h2>Clay Plus Breath Equals Creation</h2><p>Now look at what the miracle actually is. Genesis 2:7 says the LORD God formed man of the dust of the ground and breathed into his nostrils the breath of life. Clay, then breath, then life. In the Quran, Jesus does exactly that with the bird.</p><p>In the canon, Jesus heals, feeds, and calms storms. In the clay birds, a five-year-old repeats the opening act of Genesis on a riverbank. A healing repairs a life that already exists. A clay bird is a life that did not exist a moment before.</p><p>He also does it on the Sabbath, the day that marks God resting from creation. On the day of rest, the boy creates again in public, and the first thing anyone does is report him. Every detail of that scene points to one claim, and the editors in Rome understood that claim.</p>
 
     <p>The editors had a reason for cutting the first miracle. The story shows a child holding the power of Genesis in his hands while the adults around him reach for the rulebook. Christians kept that story in Syriac, Muslims kept it in Arabic, and even his enemies kept it in Hebrew. The Bible you were handed has one sentence where it should be.</p><p>The Infancy Gospel of Thomas has more chapters. In them, the boy gives a curse and a child drops dead, raises a playmate who fell from a roof, and stretches a wooden beam to the right length with his bare hands. Most of the eighteen years Luke skips are still unaccounted for, and the clay birds are only the first story from that period to come back. What else did a child who could make life out of mud do, and why did Rome decide you should never read about it? Tell us in the comments which missing year you would open first.</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

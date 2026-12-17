@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>J. Robert Oppenheimer, the physicist who directed the Manhattan Project, quoted the Bhagavad Gita when the first atomic bomb exploded at the Trinity site in New Mexico at 5:29 a.m. on July 16, 1945. The Bhagavad Gita is part of the Mahabharata. The line came to him as the fireball rose. It was verse 11.32: “Now I am become Death, the destroyer of worlds.” He had studied the text in the original Sanskrit at Berkeley. The same epic describes a weapon, the Brahmastra, whose effects read like a field report from Hiroshima.</p><p>Read the Mahabharata's battle books beside the 1945 casualty files and the epic stops sounding like myth. It describes a weapon bright as suns, a strike that kills the unborn, and a poison that takes hair and nails. The man who built the bomb had read all of it in a language spoken before Rome existed, years before he ever stood in that desert.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>5:29 a.m., Jornada del Muerto, New Mexico</h2><p>The device the Los Alamos team called the Gadget detonated on a 100-foot steel tower on the Alamogordo Bombing Range at 5:29 a.m. Mountain War Time on July 16, 1945. It released roughly 21 kilotons of energy, the force of 21,000 tons of TNT.</p><p>Three receipts survive from that morning. The tower vaporized. The desert sand fused into a green glass the crew named trinitite. Test director Kenneth Bainbridge turned to Oppenheimer and said, “Now we are all sons of bitches.”</p><p>Oppenheimer named the site himself. In a 1962 letter to General Leslie Groves, he traced the name to the John Donne Holy Sonnet that opens “Batter my heart, three-person'd God.” A physicist who names a weapons test after a prayer is reading more than physics.</p><h2>The Verse That Came to Him</h2><p>Oppenheimer said a line from the Bhagavad Gita rose in his mind as the fireball climbed: “Now I am become Death, the destroyer of worlds.” It is verse 11.32, and the god Krishna speaks it.</p><p>The Gita is eighteen chapters of the Mahabharata, set on the battlefield of Kurukshetra. The warrior Arjuna freezes before the slaughter. Krishna is driving Arjuna's chariot. He reveals his universal form and tells Arjuna the destruction is already decided.</p><p>Oppenheimer said the line on camera for NBC's 1965 documentary The Decision to Drop the Bomb, eyes down, voice flat. A nearby verse, 11.12, describes the radiance of a thousand suns bursting into the sky at once. The journalist Robert Jungk took that image for the title of his 1956 history of the bomb, Brighter Than a Thousand Suns.</p><h2>He Learned Sanskrit to Read It</h2><p>Oppenheimer began studying Sanskrit at the University of California, Berkeley, in 1933 under the scholar Arthur W. Ryder. He read the Gita in the original.</p><p>The receipts stack in threes again. He called the Gita “the most beautiful philosophical song existing in any known tongue.” He handed copies to friends. He named his Chrysler Garuda, after the eagle that carries the god Vishnu.</p><p>He was a theoretical physicist who would go on to run the most secret weapons program on earth. He also spent his evenings with a war epic more than two thousand years old. He went to the source text the same way he went to the equations.</p><div class="pull-quote"><p>The man who built the bomb had already read about it, in Sanskrit, twelve years before Trinity.</p></div><h2>The Brahmastra and the Strike on the Unborn</h2><p>The Sauptika Parva of the Mahabharata describes the warrior Ashwatthama firing the Brahmashirsha, a weapon of the Brahmastra class, at the end of the Kurukshetra war. Arjuna fires his own in answer. The sage Vyasa steps between the two fires and orders both men to call them back.</p><p>Ashwatthama cannot call his back. He turns it on the wombs of the Pandava women. The unborn heir Parikshit is struck inside his mother Uttara and is born dead until Krishna restores him.</p><p>Vyasa adds a detail no fairy tale needs. He warns that any land where this weapon strikes suffers drought for twelve years. That describes a poisoned zone.</p><p>The Mausala Parva goes further. An iron bolt wipes out the Vrishni and Andhaka clans. The English rendering most quoted since the 1960s gives the aftermath: a column of smoke and flame as bright as ten thousand suns, hair and nails falling from the survivors, birds turning white, and food turning to poison. We track every celestial weapon the epic names in <a href="/lost-books">the lost books</a>.</p><table><thead><tr><th>Effect</th><th>The Mahabharata</th><th>1945</th></tr></thead><tbody><tr><td>The flash</td><td>A column of flame bright as ten thousand suns (Mausala Parva)</td><td>Trinity's fireball lit the mountains around the Jornada del Muerto before sunrise</td></tr><tr><td>The unborn</td><td>The Brahmashirsha strikes Parikshit in Uttara's womb (Sauptika Parva)</td><td>Children exposed in the womb at Hiroshima and Nagasaki were born with severe damage</td></tr><tr><td>Hair and nails</td><td>Survivors lose their hair and nails</td><td>Radiation sickness stripped hair from survivors within weeks</td></tr><tr><td>The land</td><td>Twelve years of drought where the weapon strikes</td><td>Fallout settled downwind of Trinity across southern New Mexico</td></tr><tr><td>The witness</td><td>Krishna: “I am become Time, the destroyer of worlds”</td><td>Oppenheimer: “Now I am become Death, the destroyer of worlds”</td></tr></tbody></table><h2>Mohenjo-daro and the Heat-Fused Stones</h2><p>In 1979 the British-born researcher David Davenport and the Italian writer Ettore Vincenti published 2000 a.C. Distruzione Atomica. They argued that one zone of Mohenjo-daro, the Indus Valley city in Sindh, held heat-fused material, and that the skeletons in its upper layers died in a single event.</p><p>Mohenjo-daro stands on the same subcontinent the Mahabharata describes. Its Priest-King bust is held in the National Museum of Pakistan in Karachi. Its bronze Dancing Girl is in the National Museum in New Delhi. The city emptied around 1900 BC, and its builders never returned. The full file sits in our <a href="/case-files/">case files</a>.</p><h2>“In Modern Times”</h2><p>A story has followed Oppenheimer since the 1960s. A student at the University of Rochester asked him whether Trinity was the first atomic bomb ever detonated. He answered, “Well, yes. In modern times, of course.”</p><p>That answer was never filmed. The blast was. Berlyn Brixner, the chief photographer at Trinity, ran dozens of cameras that morning and caught the fireball frame by frame.</p><p>Put the three pieces together. He knew the book in its own language. He watched the blast from the control bunker six miles south. And when a student asked about the first atomic test, he answered with a qualifier that left a door open.</p>
 
     <p>Twenty years after Trinity, Oppenheimer described that morning on camera, and he reached for scripture to do it. Krishna's words in the Gita describe a destruction that has already been decided and already witnessed. Oppenheimer read them as a student and lived them as a man.</p><p>The epic records the flash, the drought, the dead in the womb and the hair falling out. Trinity reproduced the flash. Within three and a half weeks, Hiroshima and Nagasaki reproduced the rest. The Mahabharata names more than a dozen celestial weapons, and 1945 matched one of them. So who wrote the first account, and what did they watch burn?</p>
@@ -191,50 +234,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -261,5 +265,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

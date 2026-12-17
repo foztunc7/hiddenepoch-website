@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The 5,000-year-old stone propeller in the Cairo Museum is the Disk of Sabu. It is a schist wheel two feet across with three paper-thin curled blades around a hollow central hub. British archaeologist Walter Bryan Emery dug it out of the First Dynasty tomb of an official named Sabu at Saqqara in 1936. It was cut around 3000 BC from a single block of brittle stone in the shape of a turbine rotor, and no second one has ever been catalogued. Nobody can name the machine it drove.</p><p>The date is the problem. Egypt put the spoked chariot wheel to work around 1600 BC. That is fourteen hundred years after a craftsman at Saqqara finished a rotor with a hub sized for an axle. Something in the First Dynasty needed a part that spins, and the record of what it was is gone.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>Tomb S3111: Where Emery Found It</h2><p>The disk came out of mastaba S3111 at North Saqqara, the cemetery on the plateau above Memphis where Egypt's first rulers buried their highest officials. Emery was clearing the First Dynasty tombs there for the Egyptian Antiquities Service, a dig he ran from 1935 into the 1950s. He later held the Edwards Chair of Egyptology at University College London. He knew what a stone bowl looked like better than almost anyone alive.</p><p>Sabu was no minor clerk. His mastaba dates to the reign of King Anedjib, one of the last kings of the First Dynasty, and it was packed with grave goods fit for a man close to the throne. Emery logged the stone vessels, the tools and the furniture. The disk was the one object in the chamber he could only describe by its shape.</p><p>Three receipts anchor the find. The tomb is numbered S3111 in Emery's own excavation records. The year is 1936. The object went straight into the national collection in Cairo, where it still sits under catalogue number JE 71298.</p><h2>The Geometry: Three Blades and a Hub</h2><p>The disk measures about 61 centimeters across and stands only about 10 centimeters tall. It is cut from metasiltstone, the dark grey schist the early dynasties favored for prestige objects. Schist splits along its layers like slate, and that matters for everything that follows.</p><p>Three lobes rise from the outer rim and curl inward toward the center. Each one folds over on itself like a blade bent to catch air or water. Between them the stone drops away into open space, so the disk reads as three vanes around a core.</p><p>At the center stands a hollow cylindrical hub. A hub is the single feature every rotating part on Earth shares. It is where the shaft goes. The edges of the curled lobes are ground down to a few millimeters, thin enough that light changes their color at the lip.</p><h2>Why the Bowl Label Breaks</h2><p>The Egyptian Museum files the Disk of Sabu as a vessel. Egyptologists who write about it call it a decorative bowl, an incense burner or a lamp stand. That is the strongest counter on the table, so take it apart piece by piece.</p><p>A bowl holds liquid. The Sabu disk folds its own walls inward and leaves three open gaps in the body, so anything poured into it runs straight out. A lamp needs a reservoir and a wick channel, and the disk has neither. An incense burner needs a solid floor for coals, and the center of this object is a hollow tube.</p><table><thead><tr><th>Feature</th><th>Cairo catalogue reading</th><th>Hidden Epoch reading</th></tr></thead><tbody><tr><td>Three curled lobes</td><td>Decorative flourish on a bowl</td><td>Vanes shaped to move air or fluid</td></tr><tr><td>Hollow central hub</td><td>Stand for a lamp or vessel</td><td>Socket for a rotating shaft</td></tr><tr><td>Edges ground to millimeters</td><td>Showcase of stone-carving skill</td><td>Weight reduction on a spinning part</td></tr><tr><td>Open gaps between lobes</td><td>Unexplained</td><td>Flow channels between the blades</td></tr><tr><td>Number of known examples</td><td>One, filed as a vessel</td><td>One, the copy of something larger</td></tr></tbody></table><p>Every feature the museum calls decoration is a feature an engineer calls function. Curved vanes, a central socket and thinned blades describe a rotor. The bowl label explains none of them. It only names the material.</p><div class="pull-quote"><p>A bowl does not need a hub built for a shaft. A rotor does.</p></div><h2>Cut From One Block With Copper and Sand</h2><p>The craftsman who made this disk had copper tools, quartz sand as an abrasive and stone drills turned by hand. Every curve was ground, never chiselled, because a chisel blow on schist opens the stone along its layers. The work would have taken months.</p><p>The risk is the receipt. One slip on a lobe ground to a few millimeters and the whole block splits along its grain. Months of labor end in a pile of grey flakes. Nobody takes that risk to produce a bowl that cannot hold water.</p><p>You take that risk when the shape itself is the point. The maker was copying exact proportions from something, and those proportions were worth months of a master's time and the danger of losing the entire piece. Copies like that get made of objects a culture has seen working.</p><h2>The Only One in Egypt</h2><p>The First Dynasty tombs at Saqqara were full of stone vessels. Sabu's chamber held its own stack of them. A few miles away and a few centuries later, excavators pulled roughly 40,000 stone vessels out of the galleries under Djoser's Step Pyramid.</p><p>Out of that entire stone tradition, the Sabu disk stands alone. Egypt's carvers repeated every successful vessel form for centuries. They copied jars, plates and cups by the thousand. This one shape they made once, put it in a tomb and never cut it again.</p><p>A one-off in a culture of copies is a signal. It marks an object that came from outside the normal workshop line, made for one man, from a pattern the workshops never had. The same pattern shows up across the <a href="/forbidden-library/">objects in our library</a>: the hardest pieces to explain are always the ones with no siblings.</p><h2>What Sabu Took With Him</h2><p>Egyptians packed tombs with what the dead would need in the next life. Bread, beer, tools, the instruments of a man's office. Sabu was buried with a rotor.</p><p>That places the disk inside the working life of a First Dynasty official. Whatever it turned belonged to his job, his rank or his king. The <a href="/case-files/">case files</a> on early dynastic Saqqara keep circling the same question. Who were these first officials, and what were they running?</p><p>The mapping lines up too. Saqqara sits on the edge of the Nile floodplain, right where water, wind and the capital at Memphis meet. Our <a href="/maps/">site maps</a> put Sabu's mastaba on the same plateau as the oldest monumental building in the world, at the exact moment Egypt starts moving stone on a scale nobody has fully explained.</p>
 
     <p>Walter Emery held the Disk of Sabu in his hands in 1936. He was the leading expert on First Dynasty stone in the world, and he logged it by its shape because no word in the Egyptologist's vocabulary fit it. Ninety years later the label still reads bowl. The hub still waits for a shaft.</p><p>A rotor implies a machine. A machine implies a power source, a purpose and the people who built them. Egypt kept one stone copy of the part and buried it with a man named Sabu. So where is the rest of it, and who took it apart?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

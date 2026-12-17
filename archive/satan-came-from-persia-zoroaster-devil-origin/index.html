@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The Bible's devil was built in Persia. In the Hebrew Bible, the satan is an accuser in God's own heavenly court who acts only with God's permission. After Cyrus the Great of Persia took Babylon in 539 BC and freed the Jews, Jewish scripture suddenly gains a ruler of evil, a final judgment, a resurrection of the dead and a coming saviour. Every one of those ideas was already standing in the religion of Zoroaster, the faith of the empire that ruled the Jews for two hundred years.</p><p>The proof sits inside the Bible itself. One story, King David's census, is told twice. In the older version, God moves David to sin. In the version written under Persian rule, Satan does. Same king. Same sin. A new villain.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Satan of Job Was a Prosecutor</h2><p>The Hebrew word satan means adversary. In the Book of Job it carries the definite article, ha-satan, the adversary. That is a job title. Job 1:6 places him among the sons of God when they present themselves before the LORD, and he files his charge against Job like a lawyer in open court.</p><p>He needs permission for everything. In Job 1:12 God sets the limit: touch his goods, spare his body. In Job 2:6 God moves the line: touch his body, spare his life. The satan works inside those lines and nowhere else.</p><p>The same officer appears in Zechariah 3:1, standing at the right hand of the angel of the LORD to accuse the high priest Joshua. In Numbers 22:22 the angel of the LORD himself stands in the road "as a satan" against Balaam. The title belonged to God's own staff.</p><h2>Two Centuries Inside the Empire of Ahura Mazda</h2><p>Nebuchadnezzar burned Jerusalem in 587 BC and marched its elite to Babylon. In October 539 BC Cyrus the Great of Persia took Babylon, and the exiles passed into the largest empire the world had yet seen.</p><p>The Bible greets him as a saviour. Isaiah 45:1 reads "Thus saith the LORD to his anointed, to Cyrus." The Hebrew word is mashiach. Messiah. Cyrus is the only foreign king in the Hebrew Bible to carry that title.</p><p>The receipt sits in London. The Cyrus Cylinder, dug from the ruins of Babylon by Hormuzd Rassam in 1879, is on display in the British Museum. Its clay records Cyrus sending deported peoples back to their homes and restoring their sanctuaries. Ezra 1:1-4 records the Jewish copy of the same order: go home and rebuild the house of your God.</p><p>The Jews stayed close to the throne. Nehemiah served as cupbearer to Artaxerxes I in the palace at Susa. Ezra carried Persian royal authority to Jerusalem. The Book of Esther is set entirely inside the Persian court. From 539 BC until Alexander broke Persia in 331 BC, Judaism was written under Persian rule.</p><h2>What Zoroaster Had Already Written</h2><p>Persia's prophet was Zarathustra, the Zoroaster of the Greeks. His seventeen hymns, the Gathas, are the oldest layer of the Avesta, composed in a language so archaic it sits beside the Sanskrit of the Rig Veda.</p><p>The Gathas split the universe in two. Yasna 30 names twin primal spirits, one choosing truth and one choosing the lie. Yasna 45 names the hostile one: Angra Mainyu, the Destructive Spirit. Later Persian scripture made him the full rival of Ahura Mazda, a lord of darkness commanding an army of demons.</p><p>Persia had the ending too. Every soul crosses the Chinvat Bridge to be judged. The dead rise in the final renovation of the world, the Frashokereti. Evil is destroyed forever.</p><p>Persia had the saviour as well. The Saoshyant comes at the end of time, born of a virgin who bathes in Lake Kansaoya, where the seed of Zoroaster lies preserved. Yasht 19 of the Avesta names the lake and the victor who rises from it. The Pahlavi Bundahishn tells the virgin's story in full.</p><p>Darius the Great carved the same war into a mountain. The Behistun Inscription, cut around 520 BC above the road near Kermanshah in western Iran, credits every victory to Ahuramazda and brands every rebel a servant of the Lie. That was the theology of the empire that ruled the Jews.</p><div class="pull-quote"><p>Before Persia, God moves David to sin. After Persia, Satan does. The story stayed the same. The villain changed.</p></div><h2>One Story, Told Twice, With a New Villain</h2><p>The census of King David is the smoking gun. 2 Samuel 24:1 says "the anger of the LORD was kindled against Israel, and he moved David" to number the people.</p><p>1 Chronicles 21:1 retells the same event, written in the Persian era about six centuries after David. It reads "And Satan stood up against Israel, and provoked David to number Israel." The article is gone. Satan is a proper name now, and he acts on his own.</p><table><thead><tr><th>Idea</th><th>Before Persia</th><th>After Persia</th></tr></thead><tbody><tr><td>Satan</td><td>A title, ha-satan, the prosecutor in God's court (Job 1:6, Zechariah 3:1)</td><td>A proper name acting alone (1 Chronicles 21:1), "the prince of this world" (John 12:31)</td></tr><tr><td>David's census</td><td>The LORD moves David (2 Samuel 24:1)</td><td>Satan provokes David (1 Chronicles 21:1)</td></tr><tr><td>Evil spirits</td><td>Sent by God himself, "an evil spirit from the LORD" (1 Samuel 16:14)</td><td>Asmodeus, the Avestan Aeshma-daeva, killing on his own (Tobit 3:8)</td></tr><tr><td>The dead</td><td>All go down to Sheol, the pit (Psalm 88)</td><td>"Many of them that sleep in the dust of the earth shall awake" (Daniel 12:2)</td></tr><tr><td>Cosmic war</td><td>God crushes the chaos beast Leviathan (Psalm 74:14)</td><td>Prince of Light against Angel of Darkness (Community Rule, Qumran)</td></tr><tr><td>Messiah</td><td>A king from David's line</td><td>A Persian king, Cyrus, anointed as mashiach (Isaiah 45:1)</td></tr></tbody></table><h2>The Devil Moves Into Jewish Scripture</h2><p>The Book of Tobit names a demon Asmodeus, who kills seven husbands of the bride Sarah on their wedding nights. His name is the Avestan Aeshma-daeva, the demon of wrath from Zoroastrian scripture. A Persian demon walked into a Jewish book with his Persian name intact. Tobit is one of the books later cut from the Protestant canon, and you can trace its fate in our <a href="/lost-books">lost books</a> archive.</p><p>The Book of Daniel, set in the courts of Babylon and Persia, gives the Hebrew Bible its clearest resurrection. Daniel 12:2 reads "many of them that sleep in the dust of the earth shall awake, some to everlasting life, and some to shame and everlasting contempt." That is the verdict of the Chinvat Bridge written in Hebrew.</p><p>The Dead Sea Scrolls finish the job. The Community Rule from Qumran Cave 1 teaches that God created two spirits, the Prince of Light and the Angel of Darkness, and that every human walks with one of them until the appointed time of judgment. The War Scroll arms the Sons of Light against the Sons of Darkness and their commander Belial. Those scrolls are held by the Israel Museum in Jerusalem, home of the Shrine of the Book.</p><p>Scholars who want a homegrown devil point to Leviathan and the Canaanite sea god Yam. Those are chaos beasts that God smashes in a single blow, and Psalm 74:14 has him break the heads of Leviathan. The devil of Qumran is a twin spirit with an army, a final battle and a day of judgment. Only one religion on earth was teaching that layout in 500 BC, and it belonged to the king the Jews called messiah.</p><h2>The Accuser Gets a Throne</h2><p>By the first century the prosecutor had a kingdom. John 12:31 calls Satan "the prince of this world." 2 Corinthians 4:4 calls him "the god of this world." Revelation 12:9 names him "that old serpent, called the Devil, and Satan, which deceiveth the whole world."</p><p>Look at what Revelation just did. The serpent of Genesis 3 carries no name in Genesis. A Persian-era devil was written backward into Eden, and now he owns the whole story from the first garden to the last war.</p>
 
     <p>Persia left one more fingerprint. The Persian word pairidaeza meant a walled royal garden. It entered Hebrew as pardes in Nehemiah 2:8, entered Greek as paradeisos, and came out the other side as paradise. The heaven Jews and Christians hope for carries a Persian name.</p><p>So the Jews went to Babylon with a prosecutor who needed God's permission to lift a finger. They came home with a lord of darkness, a judgment bridge, a rising of the dead, a saviour born to a virgin and a garden called paradise. Every one of those was already written in the Avesta. Who rewrote the accuser into the devil, and what else did they carry home that you still pray to?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

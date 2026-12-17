@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Space radar found the lost river of Eden under the Arabian sand. Boston University geologist Farouk El-Baz used Space Shuttle radar and Landsat satellite images to trace a buried dry river channel more than 500 miles long. It runs from the gold-bearing Hejaz mountains of western Saudi Arabia east to the head of the Persian Gulf. That route matches the Pishon of Genesis 2, the river that "compasseth the whole land of Havilah, where there is gold." Archaeologist James Sauer matched the channel to the Pishon in print in 1996. The fourth river of Eden sat under the dunes the whole time, and it took a machine in orbit to see it.</p><p>The river is only the first receipt. Genesis put four rivers in one place and told us where the gold was. The radar confirmed the river, the mine confirmed the gold, and the drowned floor of the Persian Gulf is where all four rivers once met. Whatever stood at that meeting point is now under seawater.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>Genesis Gave a Map, and Nobody Could Read It</h2><p>Genesis 2:10 says a river went out of Eden to water the garden and from there split into four heads. It names them: Pishon, Gihon, Hiddekel and Euphrates. The Hiddekel is the Tigris, and the Euphrates keeps its own name to this day. Two of the four have been on every map of Mesopotamia for five thousand years.</p><p>The Pishon was the problem. Genesis 2:11 to 12 says it encircled Havilah, where there is gold, and adds a detail no myth needs: "the gold of that land is good," with bdellium and onyx stone beside it. That is a prospector's note. Someone who wrote it knew the land, knew the river, and knew the ore was high grade.</p><p>For centuries scholars tried to fit the Pishon onto the Indus, the Ganges, the Nile and a dozen smaller streams. Each attempt failed for the same reason. They were looking at rivers that flow. The Pishon had stopped flowing thousands of years before anyone went looking.</p><h2>The Shuttle Saw Through the Sand</h2><p>Dry desert sand is transparent to long-wavelength radar. A beam fired from orbit passes through the loose surface layer and bounces off the harder bedrock and gravel beneath. Old riverbeds light up like veins. NASA's Shuttle Imaging Radar missions of the 1980s and 1990s proved this first over the eastern Sahara, where they exposed buried channels nobody on the ground knew existed.</p><p>Farouk El-Baz knew those images better than anyone. He had trained Apollo astronauts in lunar geology and selected landing sites for the Moon missions. After the 1991 Gulf War, as director of the Center for Remote Sensing at Boston University, he turned the same eye on Arabia. Under the dunes of northern Saudi Arabia and Kuwait he traced a continuous fossil channel, gravel-filled and wide, which he named the Kuwait River.</p><p>Landsat confirmed it from a different angle. The channel's course shows on visible and infrared imagery as a line of gravels and stained sediment running the width of the peninsula. Two instruments, two methods, one river.</p><div class="pull-quote"><p>The Pishon was never lost. It was buried, and the people who wrote Genesis remembered it running.</p></div><h2>The River Runs From the Gold Country</h2><p>El-Baz followed the channel upstream into the Hejaz, the mountain spine along Arabia's Red Sea coast. Its course links to the Wadi al-Rimah and Wadi al-Batin system, which drains east across the peninsula toward Kuwait and the Gulf. When it carried water, it was one of the great rivers of the ancient Near East.</p><p>James Sauer, former president of the American Schools of Oriental Research, saw what El-Baz's map meant. In a 1996 article in Biblical Archaeology Review titled "The River Runs Dry," Sauer identified the Kuwait River as the Pishon. Its headwaters sit in exactly the land Genesis calls Havilah.</p><p>Three receipts line up. The river exists and the radar shows it. It flows from a gold country, the Hejaz. It empties at the head of the Persian Gulf, where the Tigris and Euphrates arrive too. Genesis described that geography before anyone alive could have walked its full length.</p><h2>The Cradle of Gold Is Still Being Mined</h2><p>Deep in the Hejaz sits Mahd adh Dhahab, a name that means "the cradle of gold." Ancient workings at the site, tailings, slag and old shafts, date the mine to roughly 3,000 years ago. Some writers connect it to the gold of Ophir that fed King Solomon's treasury.</p><p>The Saudi state mining company Ma'aden still runs the mine today. Gold, silver, copper and zinc come out of the same ground the ancients worked. "The gold of that land is good" is a statement modern assays keep confirming.</p><p>Bdellium, the aromatic resin of Genesis 2:12, comes from Commiphora trees native to Arabia and the Horn of Africa. Gold, resin and a buried river all sit in one corner of the world. Genesis named all three together.</p><table><thead><tr><th>Detail</th><th>Genesis 2</th><th>What the evidence shows</th></tr></thead><tbody><tr><td>The river</td><td>Pishon, one of four heads from Eden</td><td>Kuwait River, traced by El-Baz with Shuttle radar and Landsat</td></tr><tr><td>The land</td><td>Havilah, encircled by the Pishon</td><td>The Hejaz, western Saudi Arabia, at the channel's headwaters</td></tr><tr><td>The gold</td><td>"The gold of that land is good"</td><td>Mahd adh Dhahab, the cradle of gold, worked for about 3,000 years and still producing</td></tr><tr><td>The resin</td><td>Bdellium and onyx stone</td><td>Commiphora resin trees native to Arabia</td></tr><tr><td>The meeting point</td><td>Four rivers from one source</td><td>Tigris, Euphrates, Karun and the Kuwait River all converge at the head of the Persian Gulf</td></tr></tbody></table><h2>Zarins Put Eden Under the Gulf</h2><p>Juris Zarins, an archaeologist at Southwest Missouri State University who spent years on survey work in Saudi Arabia, laid out the full picture. Smithsonian Magazine carried his theory in May 1987. He placed Eden at the point where the four rivers met: the Tigris, the Euphrates, the Karun flowing out of Iran as the Gihon, and the Wadi al-Batin system as the Pishon.</p><p>That point lies at the head of the Persian Gulf, and in the Ice Age the Gulf was dry land. Sea level sat around 120 meters lower. The basin was a fertile valley fed by four rivers and freshwater springs welling up from the aquifers beneath it, a garden at the bottom of the world.</p><p>Then the ice melted. Between roughly 12,000 and 6,000 years ago the Indian Ocean poured in and drowned the valley mile by mile. Archaeologist Jeffrey Rose set out the human side in Current Anthropology in 2010 with his "Gulf Oasis" model: people lived in that basin, and as the water rose they retreated to its edges. The Ubaid settlements that appear on the Gulf coast around 7,500 years ago turn up fully formed. Those people came from somewhere, and the somewhere is underwater.</p><p>Genesis says humanity was driven out of the garden and the way back was barred. A rising sea does exactly that. For more on the texts that kept this memory alive, see our <a href="/lost-books">Lost Books</a> archive and the <a href="/maps/">ancient world maps</a>.</p>
 
     <p>The record now reads straight through. Genesis named four rivers, a land of gold and a resin. Shuttle radar found the river. Landsat confirmed it. The mine at the headwaters has given up gold for three thousand years. The meeting point of all four rivers lies at the bottom of the Persian Gulf, drowned exactly when the ice age ended.</p><p>Nobody has run a full radar and sonar survey of that seafloor looking for walls. The Gulf is one of the most heavily shipped and drilled bodies of water on Earth, and its floor is mapped for oil, never for ruins. If the river was real and the gold was real, then the garden at the meeting of the rivers was real too. So what did the first survey crew that dropped a sensor into that water actually find down there?</p>
@@ -191,50 +234,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -249,6 +253,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

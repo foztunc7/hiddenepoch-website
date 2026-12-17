@@ -48,6 +48,14 @@ exports.handler = async (event) => {
     console.error(`unsubscribe ${r.status}: ${(await r.text()).slice(0, 200)}`);
     return { statusCode: 502, headers: html, body: page("Something went wrong.", "Try the link again in a minute, or reply to any of our emails with the word unsubscribe.") };
   }
+  if (r.status === 404) {
+    // Not on the list (a cart-reminder recipient): record the opt-out so checkout-start.js stops scheduling for them.
+    await fetch(`https://api.resend.com/audiences/${AUDIENCE_ID}/contacts`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, unsubscribed: true }),
+    }).catch(() => {});
+  }
   console.log(`unsubscribed ${email}`);
   if (event.httpMethod === "POST") return { statusCode: 200, body: "ok" };
   return { statusCode: 200, headers: html, body: page("You're unsubscribed.", "You will not get any more emails from Hidden Epoch. The archive stays open whenever you want it.") };

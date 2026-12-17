@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The three pyramids of Giza are a map of Orion's belt. The two great pyramids stand on one diagonal line, the same way the stars Alnitak and Alnilam do. The third and smallest pyramid is pushed off that line, the same way the faint star Mintaka is. Engineer Robert Bauval published the match in 1994 in <em>The Orion Mystery</em>. When you run the sky backward, it fits the ground perfectly in only one epoch: 10,500 BC.</p><p>That is eight thousand years before Egypt's first pharaoh was meant to have picked up a chisel. Whoever laid out the Giza plateau froze the sky of their own age in limestone. Then they cut channels through the Great Pyramid to point at that sky, so nobody could miss the point.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>Three Stars, Three Pyramids</h2><p>Go outside on a clear winter night, face south and find Orion. Alnitak and Alnilam, the two brightest stars in the belt, sit on a slight diagonal. Mintaka, the dimmest of the three, drifts off the line.</p><p>Now look at an aerial photograph of Giza. The pyramids Cairo credits to Khufu and Khafre share one diagonal. The pyramid credited to Menkaure is much smaller and stepped aside. The three receipts are position, offset and size. The two biggest pyramids stand for the two brightest stars, and the smallest stands for the faintest.</p><p>Bauval was a construction engineer born in Alexandria in 1948. He saw the pattern in 1983, and the book he wrote with Adrian Gilbert put it in front of millions. He went further. The pyramid at Abu Rawash to the north and the one at Zawyet el-Aryan to the south land where two more Orion stars, Saiph and Bellatrix, belong. The plateau is one corner of a star chart that runs for miles along the west bank.</p><h2>The Nile Is the Milky Way</h2><p>In the sky, the pale band of the Milky Way flows past Orion's side. On the ground, the Nile flows past Giza on the same side and at the same distance from the monuments. The river of stars and the river of water run together.</p><p>The Egyptians wrote this down themselves. The Pyramid Texts carved into the burial chamber of King Unas at Saqqara describe the king crossing a Winding Waterway in the sky to reach the stars. To them the Nile was the reflection of a river above. They built on the bank of the earthly river so the king could cross to the heavenly one.</p><h2>The Shafts Were Aimed at the Stars</h2><p>A narrow shaft leaves the south wall of the King's Chamber and climbs through solid masonry at roughly 45 degrees. In the age when Khufu's crews worked inside the monument, that shaft pointed straight at Orion's belt as it crossed the meridian. The northern shaft climbs at about 32 degrees to Thuban in Draco, the pole star of that era.</p><p>The Queen's Chamber has its own pair of shafts. Its southern channel tracks Sirius, the star of Isis. In 1872 engineer Waynman Dixon pushed an iron rod into these shafts and pulled out three objects: a granite ball, a bronze hook and a plank of cedar. The ball and the hook are in the British Museum in London. The cedar turned up in a cigar tin at the University of Aberdeen in 2020, where curator Abeer Eladany found it. Radiocarbon put it between 3341 and 3094 BC, centuries before the king credited with the pyramid was born.</p><p>Then came the robots. In 1993 Rudolf Gantenbrink sent his crawler, Upuaut 2, up the southern Queen's shaft, and it stopped at a limestone door fitted with two copper pins. In 2002 a second robot drilled through that door and found another stone block behind it. The Djedi robot went back in 2011 and filmed red ochre markings on the floor of the hidden space.</p><div class="pull-quote"><p>The ground plan is a photograph of the sky. The shafts are the timestamp.</p></div><h2>Orion Was Osiris</h2><p>The Egyptians called Orion Sah and tied it to Osiris, the king who was murdered, put back together and raised from the dead. Sirius was Isis, his wife, rising behind him in the sky. The most important story in Egyptian religion was written in these stars.</p><p>The Pyramid Texts say it outright: "O King, you are this great star, the companion of Orion, who traverses the sky with Orion." The dead king's soul was meant to rise through the southern shaft, join Osiris in the belt and become a star. The pyramid worked as a launch tube aimed at one point in the night sky.</p><p>Those texts are the oldest religious writing in Egypt, and they read like copies of something older. The priests were reciting a cosmology the monuments already encoded. The map existed before the words written about it.</p><h2>Roll the Sky Back to 10,500 BC</h2><p>Earth's axis wobbles slowly, completing one turn in about 25,920 years. Because of that wobble, Orion's belt rises and sinks against the southern horizon over thousands of years. In 10,500 BC the belt reached the lowest point of its cycle. At that moment the angle of the belt against the meridian matched the angle of the pyramids against the Nile. That year marks the start of the cycle, and the builders pinned it to the ground.</p><p>The Sphinx gives the same date. It faces due east. At dawn on the spring equinox in 10,500 BC, the constellation Leo rose directly ahead of it, a lion facing a lion. In 1991 Boston University geologist Robert Schoch told the Geological Society of America that the Sphinx enclosure is carved with deep vertical channels left by centuries of heavy rain. That is the climate of Egypt's green age, thousands of years before the desert.</p><table><thead><tr><th>Marker</th><th>The sky in 10,500 BC</th><th>The sky today</th></tr></thead><tbody><tr><td>Orion's belt</td><td>At its lowest point on the southern meridian, at the same angle as the Giza diagonal</td><td>Climbing toward its highest point, tilted away from the plateau</td></tr><tr><td>Equinox dawn</td><td>Leo rises directly in front of the Sphinx</td><td>Pisces rises, moving into Aquarius</td></tr><tr><td>Milky Way</td><td>Lies along Orion just as the Nile lies along Giza</td><td>Same band, rotated out of register with the river</td></tr><tr><td>Climate</td><td>Rains heavy enough to cut channels in the Sphinx enclosure</td><td>Desert</td></tr></tbody></table><p>Griffith Observatory astronomer Ed Krupp attacked the map, arguing that it is upside down because Giza only matches Orion if north and south are flipped. Egypt itself breaks that argument. The Nile flows from the south, so Egyptians faced south to orient themselves, and that is why the southern kingdom was called Upper Egypt. A map made by people who put south at the top reads exactly right.</p><p>Krupp's objection actually strengthens the case. The builders oriented their chart by the river, and the river told them which way was up. You can trace the full layout yourself on our <a href="/maps/">Hidden Epoch maps</a>.</p>
 
     <p>So the pieces are on the table. There is a ground plan that matches the sky of 10,500 BC, and there are shafts that match the sky of Khufu's age. There is a cedar plank older than the king, sealed inside his monument. There are two stone doors, one behind the other, with red marks painted in the dark beyond the first. The people who came later found the map, repaired it and aimed their own shafts back at the same three stars.</p><p>That leaves the question the textbooks never ask. Someone stood on that plateau twelve thousand years ago and copied Orion onto the desert at a scale only visible from the sky. Who were they drawing it for, and what is waiting behind the second door?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

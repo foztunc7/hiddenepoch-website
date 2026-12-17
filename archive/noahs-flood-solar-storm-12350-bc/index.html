@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Noah's flood started with the sun. In 12,350 BC the strongest solar storm in Earth's record hit the planet. Its radiocarbon spike is locked in fossil pine trees from the French Alps and matched by beryllium in Greenland ice. Genesis, the Epic of Gilgamesh and Plato's Timaeus all describe a burning sky before the water. The ark was built to shield its passengers from both.</p><p>The numbers are worse. In 2025, physicists at the University of Oulu in Finland calculated that this storm was more than 500 times stronger than the biggest one satellites have ever measured. The scribes who wrote Genesis had no satellites. They had a memory, and they wrote it into the building orders.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Storm Written in the Pines</h2><p>The proof came out of a riverbank. Edouard Bard of the Collège de France and the CEREGE laboratory in Aix-en-Provence led a team that sampled subfossil Scots pine trunks eroding out of the banks of the Drouzet, near Gap in the Hautes-Alpes. These trees were alive at the end of the last Ice Age. One ring in one year holds a sudden jump in carbon-14, the isotope that cosmic radiation hammers into the atmosphere. Bard's team published the spike in 2023 in the Philosophical Transactions of the Royal Society A and dated it to roughly 14,300 years ago, which is 12,350 BC.</p><p>Three sources lock the date in place: the wood from the French Alps, the ice from Greenland, and the beryllium-10 isotope trapped in that ice. Bard checked his tree rings against the Greenland ice cores, and the beryllium jumps at the same moment. Two archives on two continents kept the same record. Something lit up the sky over the whole planet in a single season.</p><h2>Five Hundred Times the Worst We Have Measured</h2><p>The scale is the real story. In 2025, Kseniia Golubenko and Ilya Usoskin at the University of Oulu ran the event through a new chemistry-climate model built for Ice Age conditions. They found the 12,350 BC storm was about 18 percent stronger than the famous storm of 775 AD, which Fusa Miyake first found in Japanese cedar rings in 2012. Against the January 2005 storm, the largest of the satellite era, it was more than 500 times stronger.</p><p>A storm of that class turns the night sky into a curtain of fire. Auroras would have burned red and green all the way down to the tropics. Proton storms this violent tear into the ozone layer and leave the daylight harsher for months. Every human alive in 12,350 BC watched the sky burn and then had to live under it.</p><h2>Pitch Within and Without</h2><p>Now read the construction orders. Genesis 6:14 tells Noah to make an ark of gopher wood and to cover it with pitch, within and without. The Hebrew word is kopher, from the same root as kippur, the covering. Pitch seals a hull against water. Pitch on the inside of a roof seals it against fire, sparks and burning sky.</p><p>The oldest flood story gives the same order. Tablet XI of the Epic of Gilgamesh, held in the British Museum in London, has Utnapishtim pouring bitumen into the kiln and sealing his boat inside and out. The same tablet says that before the water rose, the Anunnaki lifted up their torches and set the land ablaze with their glare. The Mesopotamian scribes recorded fire in the sky first and the flood after it.</p><div class="pull-quote"><p>Every flood text that matters starts the catastrophe in the sky. The water arrives second.</p></div><h2>The Tsohar and the Light of Noon</h2><p>Genesis 6:16 holds the strangest word in the whole flood account. God tells Noah to make a tsohar for the ark. English Bibles print it as window. The same root gives tsohorayim, the Hebrew word for noon, the blazing light of midday. The ark carried something named after the full force of the sun.</p><p>The rabbis saw it. Rashi, writing in eleventh-century Troyes, recorded two readings of tsohar: a window, or a precious stone that shone with its own light inside the ark. Genesis Rabbah preserves the same debate. A glowing stone inside a sealed hull makes sense only if the sky outside was something to hide from. Noah's family lived with their own noon because the real one had become a weapon.</p><h2>Phaethon, Plato and the Fire Before the Flood</h2><p>The Greeks kept the same order of events. In Plato's Timaeus, an Egyptian priest at Sais tells Solon that the Greek story of Phaethon, the sun god's son who lost control of the solar chariot and set the earth on fire, is history dressed as myth. Plato writes that it 'really signifies a declination of the bodies moving in the heavens around the earth, and a great conflagration of things upon the earth.' In the same speech the priest describes the gods purging the earth with a deluge, and the Greeks remembered that deluge as Deucalion's flood. Rubens painted Phaethon's fall around 1605, and the canvas hangs in the National Gallery of Art in Washington.</p><p>Put the texts side by side and the pattern is obvious.</p><table><thead><tr><th>Source</th><th>The line</th><th>Flood-only reading</th><th>Solar reading</th></tr></thead><tbody><tr><td>Genesis 6:14</td><td>Pitch it within and without with pitch</td><td>Waterproofing the hull</td><td>A sealed hull and roof against fire from above</td></tr><tr><td>Genesis 6:16</td><td>Tsohar, root of tsohorayim (noon)</td><td>A window</td><td>A light source inside a sealed shelter</td></tr><tr><td>Gilgamesh, Tablet XI (British Museum)</td><td>The Anunnaki lifted up their torches</td><td>Storm poetry</td><td>The land set ablaze before the water</td></tr><tr><td>Plato, Timaeus 22c</td><td>Phaethon and the great conflagration</td><td>A children's myth</td><td>A change in the heavens, then fire, then flood</td></tr><tr><td>Drouzet pines and Greenland ice</td><td>Carbon-14 and beryllium-10 spike, 12,350 BC</td><td>A climate footnote</td><td>The storm itself, signed in wood and ice</td></tr></tbody></table><p>Scholars of Genesis call the tsohar a window and the pitch waterproofing. That reading collapses once the tree rings are on the table. A window explains neither the noon root nor the rabbis' glowing stone, and waterproofing explains neither the Gilgamesh torches nor the Phaethon fire. The solar reading explains all five rows at once.</p><h2>The Date Sits Inside the Window</h2><p>The timing is the last piece. Between about 14,600 and 14,300 years ago, the ice sheets collapsed in what geologists call Meltwater Pulse 1A. Global sea level rose about twenty metres in a few centuries. Coastlines that people had lived on for generations vanished under the water. The 12,350 BC storm hits at the end of that pulse.</p><p>So the sky burned and then the sea rose, which is the order every one of these texts gives. Plato puts his drowned Atlantis in the same era of world-ending catastrophe. The lost texts behind Genesis carry even more of it, and the full stack is in our <a href="/lost-books">Lost Books</a> collection and the <a href="/case-files/">Case Files</a>. The scribes were writing down an event, and the pines and the ice recorded the same one.</p>
 
     <p>A burning sky, a sealed hull, a stone that glowed like noon, and a sea that rose for centuries. Survivors on three continents wrote the same disaster in the same order. Pine trees in the French Alps and ice in Greenland recorded it independently.</p><p>That leaves the question the tree rings cannot answer. Noah got his pitch, his sealed roof and his light source before the first spark fell. Someone gave him the blueprint for surviving a solar storm 14,000 years before anyone knew what a solar storm was. Who was watching the sun for him?</p>
@@ -191,50 +234,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -249,6 +253,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

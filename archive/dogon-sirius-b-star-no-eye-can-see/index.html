@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The Dogon people of Mali described Sirius B, a star invisible to the naked eye, to the French anthropologists Marcel Griaule and Germaine Dieterlen, who published the account in 1950. The Dogon said the bright star Sirius has a tiny companion that circles it every fifty years and is made of a substance so heavy that all the men on Earth together could not lift it. Sirius B orbits Sirius A every 50.1 years, and it is a white dwarf so dense that a teaspoon of its matter would weigh several tons on Earth.</p><p>The star itself is only half of the mystery. When the Dogon were asked who gave them this knowledge, they named their teachers: the Nommo, amphibious beings who came down from the Sirius system in a vessel of fire and wind. Four thousand miles away, the oldest records of Mesopotamia describe the same visitor.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Cliff Village and the Twenty-Year Interview</h2><p>The Dogon live along the Bandiagara Escarpment in central Mali, a sandstone cliff that runs for about 150 kilometers above the Seno plain. Their villages cling to the rock face, with granaries tucked into ledges and older cliff dwellings left by the Tellem people above them. In the 1930s the nearest observatory was a continent away.</p><p>Marcel Griaule first reached the Dogon in 1931 with the Dakar-Djibouti Mission, a French expedition that crossed Africa from the Atlantic to the Red Sea. Hundreds of Dogon objects collected on that journey now sit in the Musée du quai Branly in Paris. Griaule kept coming back for more than two decades, and Germaine Dieterlen joined the fieldwork later in the decade and worked beside him until his death in 1956.</p><p>Griaule earned what outsiders almost never earn: initiation into the deep knowledge. In 1946 a blind elder named Ogotemmêli spent thirty-three days explaining the Dogon cosmology to him, an account Griaule published in 1948 as <em>Dieu d'eau</em>. In 1950 Griaule and Dieterlen published the Sirius material itself in the <em>Journal de la Société des Africanistes</em> under the title "Un système soudanais de Sirius." Their sources were four senior Dogon priests.</p><h2>What the Elders Said About Po Tolo</h2><p>The Dogon call the companion star <em>po tolo</em>. The po is the fonio grain, <em>Digitaria exilis</em>, the smallest seed the Dogon cultivate. They named the star after the tiniest thing they knew because they described it as tiny.</p><p>They called it the heaviest star in the sky. The priests said it is made of a metal called <em>sagala</em>, brighter than iron and so heavy that all the beings of Earth combined could not raise a single piece of it. That is a direct description of degenerate matter.</p><p>They gave it a fifty-year orbit around Sirius. They drew that orbit for Griaule and Dieterlen as an elongated oval, with Sirius placed away from the center. Every one of those details matches the white dwarf astronomers know today.</p><table><thead><tr><th>Detail</th><th>Dogon account (Griaule and Dieterlen, 1950)</th><th>Modern astronomy</th></tr></thead><tbody><tr><td>Existence</td><td>Sirius has a hidden companion, po tolo</td><td>Sirius B, invisible to the naked eye</td></tr><tr><td>Size</td><td>Named after the smallest seed</td><td>Roughly the diameter of Earth, a stellar dwarf</td></tr><tr><td>Weight</td><td>Made of sagala, a metal no one can lift</td><td>A teaspoon weighs several tons</td></tr><tr><td>Orbit</td><td>Circles Sirius every fifty years</td><td>Orbital period of 50.1 years</td></tr><tr><td>Orbit shape</td><td>An oval, Sirius off-center</td><td>Elliptical, Sirius A at one focus</td></tr></tbody></table><h2>The Dates Break the Traveler Theory</h2><p>The companion took Western science eighty years to find. Friedrich Bessel predicted it in 1844 from a wobble in Sirius's path. Alvan Graham Clark first saw it on January 31, 1862, while testing an 18.5-inch lens at his father's workshop in Cambridgeport, Massachusetts.</p><p>The density came much later. Walter Adams took the spectrum of Sirius B at Mount Wilson Observatory in 1915, and Arthur Eddington worked out what it meant in <em>The Internal Constitution of the Stars</em> in 1926. Matter crushed beyond anything on Earth became a scientific idea only five years before Griaule arrived on the cliffs.</p><p>Carl Sagan argued in <em>Broca's Brain</em> in 1979 that a Western visitor carried the information in. Follow that theory to its end. A traveler reaches a cliff village in the Sahel between 1926 and 1931, carrying the newest astrophysics on the planet, and explains Eddington's degenerate matter in a language with no word for a star's mass. Then the priests weave it into their most sacred ceremony and swear to a French ethnographer that it is ancient. The timeline collapses under its own weight, the way sagala would.</p><div class="pull-quote"><p>The Dogon named the star after the smallest seed they owned and called it the heaviest thing in the sky. Western science needed eighty years and three observatories to say the same sentence.</p></div><h2>A Ceremony Older Than the Telescope</h2><p>The Dogon mark the cycle of po tolo with the Sigui, a ceremony held once every sixty years. It moves from village to village across the escarpment over seven years. The last Sigui began in 1967 at Youga Dogorou and ended in 1973.</p><p>For each Sigui the Dogon carve a new Great Mask, the <em>imina na</em>, and keep the old ones in sheltered caves. In his 1938 study <em>Masques dogons</em>, Griaule described a sequence of these masks in a shelter at Ibi that pushes the ceremony back centuries. A knowledge system measured in sixty-year cycles cannot be invented in a single generation.</p><p>That is the trap for the traveler theory. The Sirius knowledge sits inside the oldest ritual clock the Dogon own. You can read more ritual calendars like it in our <a href="/forbidden-library/">Forbidden Library</a>.</p><h2>Nommo and Oannes: Two Peoples, One Visitor</h2><p>The Dogon say the Nommo descended from the Sirius system in an ark that came down spinning, with a roar of wind and fire. The Nommo were amphibious, more at home in water than on land. They taught the first humans speech, order and the sky.</p><p>Around 290 BC, a Babylonian priest named Berossus wrote the <em>Babyloniaca</em>, a history of Mesopotamia for the Greek king Antiochus I. He recorded that a being named Oannes rose from the Erythraean Sea with the body of a fish and the head of a man. Oannes came ashore each day to teach mankind writing, mathematics, building and law, and returned to the water every night.</p><p>The Assyrians carved these teachers in stone. The fish-cloaked apkallu sages from Nimrud stand today in the British Museum in London, scaled garments draped from head to heel. Two peoples separated by the Sahara describe an amphibious teacher who brought civilization from somewhere else. We track the texts behind Oannes in our <a href="/lost-books">Lost Books</a> collection.</p>
 
     <p>The Dogon knew the size of the star, its weight and the length of its orbit, and they gave the credit to beings from that same star. Berossus wrote down the same teacher two thousand years earlier, rising from the sea with the gift of knowledge. Every receipt in this case points back to one source.</p><p>The Dogon count sixty years between Sigui ceremonies, which puts the next one around 2027. The priests said the Nommo will return. If the elders were right about the invisible star, what else did they tell Griaule that nobody has checked yet?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -262,5 +266,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

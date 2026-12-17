@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Revelation 9:14 says four angels are bound in the great river Euphrates. At the sixth trumpet, a voice from the golden altar orders their release. Scripture ties that release to a single appointed moment, “an hour, and a day, and a month, and a year.” Their mission is to kill a third of mankind, and an army of two hundred million horsemen rides behind them.</p><p>That makes the Euphrates the only river in the Bible with a prison under it and a release date attached. Five chapters later, Revelation 16:12 dries the same river up. Since 2021, Iraq's Ministry of Water Resources has warned of record lows on the Euphrates. The prison is draining in our lifetime.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>What Revelation 9 Says About the Four Angels</h2><p>The passage is Revelation 9:13 to 16. The sixth angel sounds his trumpet. John hears a voice from the four horns of the golden altar that stands before God. That voice gives the trumpet angel one order: “Loose the four angels which are bound in the great river Euphrates.” They are released on the spot. The King James text says they “were prepared for an hour, and a day, and a month, and a year, for to slay the third part of men.”</p><p>Three details in those four verses carry the whole prophecy. The command comes from the altar, where Revelation 8:3 says the prayers of the saints rise with the incense. The angels are bound, the word scripture uses for prisoners and captives. And the moment of their release was set in advance, which means somebody set it.</p><p>John wrote this on Patmos, the rocky Aegean island where Revelation 1:9 says he was held “for the word of God.” One of the oldest surviving copies of this chapter is in the Chester Beatty Library in Dublin. Papyrus 47, copied in the third century, preserves Revelation 9 through 17 on leaves of papyrus. The four angels were already in the text eighteen centuries ago, chained to the same river.</p><h2>The Hour Is a Fixed Appointment</h2><p>Most readers take “an hour, and a day, and a month, and a year” as a stretch of time. The Greek is sharper than that. A single definite article governs all four words: <em>tēn hōran kai hēmeran kai mēna kai eniauton</em>. The hour and day and month and year. It is one appointment, fixed to the hour.</p><p>That grammar turns the verse into a calendar entry. The four angels are waiting for one hour, on one day, in one month, of one year, and the slot was booked before John picked up a pen. Codex Sinaiticus, the fourth-century Bible held at the British Library in London, carries the same wording. Two of the oldest witnesses, in two cities, record the same appointment.</p><p>The army is counted too. Revelation 9:16 numbers the horsemen at <em>dismyriades myriadōn</em>, twice ten thousand times ten thousand, which is two hundred million. John adds, “I heard the number of them.” He was given the figure. In 1970 Hal Lindsey's <em>The Late Great Planet Earth</em> tied that number to China, a nation east of the Euphrates with an army of exactly that size on paper, and millions of readers took the prophecy off the page and put it on the map.</p><div class="pull-quote"><p>The four angels are waiting for one hour, on one day, in one month, of one year. Somebody wrote that appointment down before the river ever started to fall.</p></div><h2>The Binding Started in the Book of Enoch</h2><p>Chained angels are older than Revelation. The Book of Enoch, which Jude 14 quotes by name, records the first arrests. In 1 Enoch 10:4, God orders the archangel Raphael to bind Azazel hand and foot and cast him into darkness. Raphael opens a pit in the desert of Dudael and lays rough, jagged rocks over him.</p><p>Then Michael gets his orders. In 1 Enoch 10:11 to 12, he binds Semjaza and the Watchers who took the daughters of men, and locks them fast in the valleys of the earth for seventy generations, until the day of their judgment. Aramaic fragments of the Enoch books came out of Cave 4 at Qumran after 1952, and the Israel Antiquities Authority holds them in Jerusalem today. The full account is in our <a href="/lost-books">Lost Books</a> collection.</p><p>Enoch puts its prisoners under the ground, under rock, in the dark. Revelation puts four of them under a river. The pattern holds from the oldest text to the last book of the Bible: the dangerous ones are locked beneath the earth until their hour comes.</p><h2>Jude and Second Peter Name the Same Prison</h2><p>Two New Testament letters confirm the Enoch arrests. Jude 6 says the angels “which kept not their first estate” are reserved “in everlasting chains under darkness unto the judgment of the great day.” Second Peter 2:4 says God cast the angels that sinned down to Tartarus and “delivered them into chains of darkness, to be reserved unto judgment.”</p><p>Set those passages beside Revelation 9 and the split jumps out. Jude's angels wait for judgment. The four at the Euphrates carry it out. Enoch, Jude and Peter describe the prisoners. Revelation describes the executioners kept on a chain until the order comes.</p><table><thead><tr><th>Source</th><th>Who is bound</th><th>Where</th><th>Until when</th><th>Purpose on release</th></tr></thead><tbody><tr><td>1 Enoch 10:4</td><td>Azazel</td><td>Under jagged rocks in the desert of Dudael</td><td>The great day of judgment</td><td>Cast into the fire</td></tr><tr><td>1 Enoch 10:12</td><td>Semjaza and the Watchers</td><td>The valleys of the earth</td><td>Seventy generations</td><td>Judgment</td></tr><tr><td>Jude 6</td><td>Angels who left their first estate</td><td>Everlasting chains under darkness</td><td>The judgment of the great day</td><td>Judgment</td></tr><tr><td>2 Peter 2:4</td><td>Angels that sinned</td><td>Tartarus, chains of darkness</td><td>Judgment</td><td>Judgment</td></tr><tr><td>Revelation 9:14</td><td>Four angels</td><td>The great river Euphrates</td><td>The hour, day, month and year</td><td>Kill a third of mankind</td></tr></tbody></table><p>Every other prison in that table is darkness, rock or valley. Only one has a geographic address and a clock. The Euphrates four are the only bound angels in scripture with a river name on the door and a release time on the warrant.</p><h2>Why the Euphrates</h2><p>The river was there from the start. Genesis 2:14 names the Euphrates as the fourth river flowing out of Eden. Genesis 15:18 makes it the far border of the land promised to Abraham. Babylon rose on its banks, and Daniel watched the handwriting on the wall in a palace beside it. Trace its course from the Turkish highlands to the Persian Gulf on our <a href="/maps/">Mystery Maps</a> and you are following the spine of biblical history.</p><p>Four rivers flow out of Eden in Genesis. Four angels sit chained in the last of them in Revelation. The river that marked the edge of paradise at the beginning marks the gate of destruction at the end. Scripture opens and closes on the same water.</p><h2>The Sixth Bowl Dries the River</h2><p>Revelation 16:12 returns to the river. The sixth angel pours out his bowl “upon the great river Euphrates; and the water thereof was dried up, that the way of the kings of the east might be prepared.” Sixth trumpet, sixth bowl, same river. The first loosens the prisoners. The second empties the riverbed they were chained in.</p><p>The drying is on the record. Turkey closed the Atatürk Dam on the upper Euphrates in 1990. Syria's Tabqa Dam has held back the middle river since the 1970s. Iraq's Ministry of Water Resources blames those dams and years of low rain for the falling levels. That explains how the water leaves. Revelation 16:12 named the river, the result and the reason nineteen centuries before the first dam was poured: a dry bed, cleared for an army from the east.</p><p>The engineers built the mechanism. The text wrote the outcome. When a prophecy names one river out of every river on earth and that river starts to fail, the dams are the instrument, and the appointment is still the one John was shown.</p>
 
     <p>Put the pieces in order. Four angels are chained under one river. Their release is fixed to one hour. The book that holds that hour also says the river dries up, and the river is drying now. Every year the water drops, more of that riverbed sees daylight for the first time since Eden.</p><p>So here is the question nobody at the water ministry is asking. If the Euphrates is the lock, and the lock is draining, what is already standing on the riverbed waiting for the voice from the altar? Tell us in the comments what you think comes up out of that river when the last of the water is gone.</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

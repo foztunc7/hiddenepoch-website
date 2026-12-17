@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Sean Kirkpatrick, the Pentagon's first UFO chief, says Pentagon leadership ordered his former office to cut the resolution language out of UFO case files and release those cases to the public as unresolved. That office was the All-domain Anomaly Resolution Office, known as AARO, and Kirkpatrick ran it from July 2022 to December 2023. On Fox News in November 2026, he said those cases had answers. He also said he had briefed several of those answers to Congress before they were cut.</p><p>This changes how every UFO file the Pentagon has released should be read. The man who built the office's case work is saying "unresolved" was assigned by leadership after the analysts had finished. The files the public got were edited down from records that already held conclusions.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>Who Sean Kirkpatrick Is and Why His Word Carries Weight</h2><p>Sean Kirkpatrick is a physicist who spent his career inside the defense intelligence system. Before AARO he was chief scientist at the Defense Intelligence Agency's Missile and Space Intelligence Center at Redstone Arsenal in Huntsville, Alabama, the unit that studies foreign missile and space threats.</p><p>In July 2022 the Pentagon named him the first director of AARO. Its job was to take every military UFO report and run it to ground. He held the post until December 2023.</p><p>His record stacks in threes. On April 19, 2023, he testified before the Senate Armed Services subcommittee on emerging threats. On May 31, 2023, he presented AARO's case work at NASA's public UAP panel. He also gave closed-door briefings to members of Congress on the cases his office had closed. He knows where the answers went because he held them.</p><h2>What He Says the Bosses Ordered</h2><p>On Fox News in November 2026, Kirkpatrick said Pentagon leadership told AARO to remove all of the resolution language and put the cases out as unresolved.</p><p>He says those cases had answers, and that he briefed several of them to Congress himself. The files that reached the public carried a different stamp.</p><p>Follow the sequence. An investigation reaches a finding. The finding goes to lawmakers behind closed doors. Then it is cut from the version the public reads, and the case is relabeled as open.</p><p>The War Department will not comment on any specific file. That refusal is a receipt in its own right. A department with a clean record could answer the charge in one sentence, and it chose silence.</p><h2>The Office Built to Explain, Told to Stop Explaining</h2><p>AARO had one job, and the word is in its name: resolution. Pilots reported objects, sensors logged tracks, and AARO's analysts were there to name what had been seen.</p><div class="pull-quote"><p>The office that existed to explain the sightings was told to stop explaining them.</p></div><p>Cut the resolution language and the office's product disappears. The work still happened and the analysts still reached conclusions. Those conclusions now survive in one place, the classified briefings Congress already received. The public holds the outer shell of each case, and a small group of cleared lawmakers holds what was inside it.</p><p>That makes two records. Cleared insiders get one version, and the taxpayers who fund the office get another. The same split runs through every era of buried findings in our <a href="/case-files/">Case Files</a>.</p><h2>Then vs Now: What AARO Held and What the Public Got</h2><table><thead><tr><th>Point</th><th>What AARO held (Kirkpatrick's account)</th><th>What the public received</th></tr></thead><tbody><tr><td>Case status</td><td>Resolved, with findings</td><td>Stamped unresolved</td></tr><tr><td>Resolution language</td><td>Written into the case files</td><td>Removed on leadership's order</td></tr><tr><td>Congress</td><td>Briefed on several of the answers</td><td>Kept out of the closed briefings</td></tr><tr><td>Pentagon response</td><td>First director on the record on Fox News</td><td>War Department refuses comment on any specific file</td></tr><tr><td>The open question</td><td>What was the answer?</td><td>Was it ever unsolved?</td></tr></tbody></table><h2>The Boring-Answer Defense Breaks on Its Own Logic</h2><p>The strongest pushback writes itself. Kirkpatrick left AARO with a reputation as a skeptic, so the pushback says his answers were balloons, drones, and sensor clutter, and that cutting them hid nothing worth seeing.</p><p>That argument falls apart once you ask what the cut gained anyone. Publishing a balloon answer costs nothing. It closes the case, ends the speculation, and makes the office look competent. Every incentive points toward printing it.</p><p>Leadership did the opposite. It took closed cases and reopened them on paper. An institution only pays that price when the answer itself is costly: a classified platform, a sensor capability, or a program someone wants kept off the record. The other possibility is that the unresolved stamp serves a purpose of its own.</p><p>Either way, the label became a decision, and somebody made it. Kirkpatrick has now said that the decision came from above his office.</p><h2>What Every Unresolved Label Is Worth Now</h2><p>Before Kirkpatrick spoke, an unresolved stamp read as a plain statement: the analysts tried and came up empty.</p><p>Now every one of those stamps raises a second question. Was the case never solved, or was it solved and cut?</p><p>The public has no way to sort one pile from the other, and the War Department refuses to sort them. Only the people who held the original findings can, and the first of them has gone on camera to say the pile was salted. The longer trail of hidden findings is in <a href="/forbidden-library/">the Forbidden Library</a>.</p>
 
     <p>Three facts now sit on the record. The first director of AARO says the cases had answers. He says he briefed those answers to Congress. He says Pentagon leadership ordered them removed before the files went public.</p><p>That reverses the burden. If the answers were boring, why were they removed? If they were something else, which cases on that list are being protected, and who signed the order? Tell us which file you would pull first.</p>
@@ -191,50 +234,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -261,5 +265,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

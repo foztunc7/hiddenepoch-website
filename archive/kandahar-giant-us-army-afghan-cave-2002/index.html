@@ -43,6 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -140,6 +141,48 @@
 
     <p>In 2002 a US special operations team walked into a cave in Kandahar province looking for a patrol that had stopped reporting in, and what came out of that cave left under a heavy-lift helicopter in a cargo net within twenty four hours.</p><p>Joe Rogan gave the story eleven minutes of airtime in 2013. The Department of Defense has never confirmed it. The Department of Defense has never denied it. And the man who pulled the trigger has never shown his face on camera. Those are three different things, and by the end of this article you will understand why the third one matters most.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>Kandahar Province, 2002. A Patrol Goes Silent.</h2><p>The account is specific. A US patrol in the mountains of Kandahar province missed its check-ins, and a special operations unit was sent up the trail to find it. What they found first was gear. Scattered equipment at the mouth of a cave at the base of a mountain, and no bodies to go with it.</p><p>Then something came out of the cave. The shooter puts it at twelve to fifteen feet tall, with red hair, a beard, and six fingers on each hand. It carried a bladed weapon the length of a man. It did not hesitate and it did not retreat. It charged.</p><p>One soldier, a man the team called Dan, was dead before the unit returned fire. The creature ran him through while the rest of the patrol emptied their rifles into it, aimed fire at the face, for a full thirty seconds before it dropped.</p><p>What happened next separates this from campfire talk. The team was ordered to sling the body in a cargo net. A heavy-lift helicopter arrived, took the load, and flew it out of the valley. Inside twenty four hours there was no body, no press release, and no incident report anyone can produce.</p><h2>The Story Reaches a Microphone</h2><p>Joe Rogan played the account on his podcast in 2013 and spent eleven minutes turning it over on air. Rogan does not need giants to fill airtime. He kept circling one detail. Soldiers do not invent a dead teammate.</p><p>In 2016 the researcher L.A. Marzulli tracked down the shooter and put him on camera for his Watchers documentary series, face obscured, voice altered, identified only as Mr. D. The interview reached millions more through Coast to Coast AM. Mr. D has never monetized the story, never written a book, never done a press tour. Men running a grift do the opposite of that.</p><p>Marzulli then found a second man. A helicopter crewman who says he was on the airframe that carried the load out of Kandahar, and who described a cargo net holding something far heavier than a man. Two witnesses, two different jobs, one flight.</p><div class="pull-quote"><p>One soldier was dead before the patrol fired a shot. The thing that killed him took thirty seconds of sustained rifle fire to the face before it went down.</p></div><h2>Six Fingers Is Not a Detail You Invent</h2><p>Focus on the hands, because the hands are the tell. A liar building a monster reaches for claws or fangs. Six fingers on each hand is a detail with a paper trail three thousand years long.</p><p>2 Samuel 21:20 describes a warrior of Gath, Goliath's own city, as a man of great stature with six fingers on every hand and six toes on every foot. Genesis 6:4 puts giants on the earth in the days before the flood and gives them a name. The Nephilim.</p><p>The trail runs past scripture. Six-toed footprints are cut into the sandstone at Pueblo Bonito in Chaco Canyon, New Mexico, carved by Ancestral Puebloans a thousand years ago, and site archaeologists have documented walls built around those prints to mark them. An American soldier in 2002 did not know any of that. He described it anyway.</p><h2>Red Hair Keeps Showing Up in Caves</h2><p>Red hair is the second tell. In 1911 guano miners digging out Lovelock Cave in Nevada broke into a chamber of artifacts and human remains, and the remains that came out of that cave had red hair.</p><p>The Paiute people of Nevada already had a name for them. The Si-Te-Cah, red-haired giants their oral history says lived in caves and were finally trapped and burned inside Lovelock Cave itself. The Humboldt Museum in Winnemucca, Nevada held skulls from the Lovelock excavations in its collection for decades.</p><p>Count the pattern. Nevada caves, red hair, native legend. Kandahar caves, red hair, Pashtun legend. Two cave systems on opposite sides of the planet, two peoples who never met, one identical description.</p><h2>The Pashtun Named It Before America Existed</h2><p>The giant of Afghan legend is called Nimr. Pashtun elders in Kandahar province tell of creatures that live in the mountain caves, twelve feet tall, six fingers on each hand, hair the color of rust. The stories go back centuries before the first American boot touched that soil.</p><p>The terrain backs the stories. The mountains of eastern and southern Afghanistan are honeycombed with cave networks like Tora Bora and Zhawar Kili, systems so deep the US Air Force spent 2001 and 2002 dropping bunker-busting ordnance into them without ever mapping the bottom. Whole chambers in those ranges have never held a human light.</p><p>So the soldiers clearing those caves in 2002 were walking into the one environment on the planet their maps could not help them with, in the exact province where the locals had spent centuries warning about what lived inside.</p><h2>The Pentagon Has No Record. Read That Again.</h2><p>When researchers pressed the Department of Defense on the Kandahar incident, the answer that came back was that no record of such an operation exists. Sit with the wording. Not false. Not fabricated. No record.</p><p>No record is the natural filing status of a classified special operations action from 2002. JSOC cave-clearing missions from that period remain sealed to this day, and flight logs for heavy-lift airframes in theater have never been released. An operation that does not officially exist generates exactly this answer, word for word.</p><p>And there is the soldier. The account says one man died at the mouth of that cave. The casualty rosters from Afghanistan in 2002 list every cause of death exactly as the military chose to report it, and every family was told what the military chose to tell them. Mr. D says the man who died that day is recorded under a cause of death that is not a fifteen-foot blade.</p>
 
     <p>So track the body. A cargo net leaves Kandahar under a heavy-lift helicopter in 2002 and lands somewhere. Loads out of that theater moved through Bagram, and cargo of special interest has one historical destination after that. Wright-Patterson Air Force Base in Dayton, Ohio. The same installation that received the Roswell debris in 1947.</p><p>Rogan asked his question in 2013 and got silence back. So I am asking mine here. Somewhere out there is a team of operators who signed papers and went home, and one family who buried a soldier under a cause of death someone else wrote. If you were in Kandahar province in 2002, the comments are open. The first man through the door already spoke. Who was second?</p>
@@ -176,50 +219,11 @@
 </section>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <div class="affiliate-block" style="margin-top: 3em; padding: 28px 32px; background: #0a0805; border-left: 3px solid #D4AF37;">
@@ -258,5 +262,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

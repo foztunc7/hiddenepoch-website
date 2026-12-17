@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>A banned book called the Life of Adam and Eve says that after the expulsion from Eden, Eve stood in the Tigris River up to her neck for 37 days to repent. On the eighteenth day Satan came to her disguised as a weeping angel of light and told her God had forgiven her. She believed him, climbed out of the water, and was deceived for a second time. The text circulated in Latin, Greek, Armenian, Georgian and Slavonic for over a thousand years, and it never made it into the Bible.</p><p>This is the half of Eve's story that Genesis never tells. Genesis gives her one bite, one curse and an exit door. The Life of Adam and Eve gives her a freezing river, a vow of silence before God, and an enemy who hunted her down a second time. Someone read this story, kept the first fall, and cut the second.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Book That Survived in Five Languages</h2><p>The Life of Adam and Eve exists in several versions. The Latin version is the <em>Vita Adae et Evae</em>. The Greek version is misleadingly titled the <em>Apocalypse of Moses</em>. The Armenian version is the <em>Penitence of Adam</em>, and there are Georgian and Slavonic recensions as well. The core story was written down somewhere between the first century BC and the second century AD, and it comes out of Jewish storytelling about the first family.</p><p>The receipts are on paper. Constantin von Tischendorf printed the Greek text in Leipzig in 1866 in his <em>Apocalypses Apocryphae</em>. Wilhelm Meyer published the Latin <em>Vita</em> in 1878 for the Bavarian Academy of Sciences, working from medieval manuscripts held in Munich. Michael Stone of the Hebrew University of Jerusalem spent decades editing the Armenian version. Monks copied this story in three alphabets for a thousand years. Monks don't spend that much ink and vellum on a story nobody believed.</p><h2>Thirty Seven Days in the Tigris</h2><p>The story picks up where Genesis drops it. Adam and Eve are outside the garden, starving and cold, and the food they find is fit for animals. Adam decides the two of them have to force God's hand through penance. He tells Eve to go to the Tigris and stand on a stone in the river with the water up to her neck for thirty seven days. She is to stay silent, because their lips are unclean from the forbidden fruit.</p><p>Adam takes the harder sentence. He walks to the Jordan and stands in the water for forty days. The Latin text says the river stood still around him and every living thing in it gathered to grieve with him. Eve's river gets no miracle. She stands alone in the Tigris, the water cold enough to hurt, with nobody watching her.</p><h2>The Angel of Light on the Eighteenth Day</h2><p>Eighteen days in, Satan finds her. He is angry, and he takes on the brightness of an angel. He stands on the riverbank and weeps, and he tells Eve that God has heard her, the angels have pleaded for her, and her penance is over. He tells her to come out of the water.</p><p>Eve climbs out. The Latin says her flesh had gone like grass from the cold. Satan leads her to Adam, and the moment Adam sees the figure beside her he understands. He cries out, "Eve, Eve, where is the work of your penitence?" She falls to the ground. The serpent from the garden had beaten her twice.</p><div class="pull-quote"><p>Genesis ends Eve's story at the gate. The banned book follows her into the river and shows the enemy coming back for her.</p></div><h2>Why Satan Hated Them Both</h2><p>Then Adam asks the question Genesis never answers: why does Satan hate them? Satan tells him. When God made Adam in His own image, the archangel Michael ordered every angel to bow down before the new creation. Satan refused. He said he was made first and would never worship something younger and lower than himself. For that refusal he was thrown out of heaven, and he has been hunting the man who replaced him ever since.</p><p>That is a full origin story for the devil, with a motive, a trigger and a grudge. The same refusal to bow before Adam turns up centuries later in the Quran's account of Iblis. Genesis has a talking serpent and no explanation. This book gives the serpent a face and a reason, and that reason was left out of the canon. More texts like it are collected in our <a href="/lost-books">lost books archive</a>.</p><table><thead><tr><th>Question</th><th>Genesis 3</th><th>Life of Adam and Eve</th></tr></thead><tbody><tr><td>What happens to Eve after Eden?</td><td>A curse, then silence</td><td>37 days neck-deep in the Tigris</td></tr><tr><td>How many times is she deceived?</td><td>Once</td><td>Twice, the second time in the river</td></tr><tr><td>What shape does the enemy take?</td><td>A serpent</td><td>A serpent, then a weeping angel of light</td></tr><tr><td>Why does Satan attack humanity?</td><td>No reason given</td><td>He refused to bow before Adam and fell for it</td></tr><tr><td>Does Eve get a road back?</td><td>No</td><td>Penance, prayer and a fight for redemption</td></tr></tbody></table><h2>Paul Knew This Story</h2><p>The usual move is to call this a late Christian legend bolted onto Genesis. Paul's own letters break that. In 2 Corinthians 11:3 he warns the church about being led astray "as the serpent deceived Eve by his cunning." Eleven verses later, in 2 Corinthians 11:14, he writes that "Satan himself masquerades as an angel of light." There is no angel of light anywhere in Genesis. There is one in the Life of Adam and Eve, standing on the bank of the Tigris and weeping.</p><p>Paul put Eve and the angel of light in the same chapter because he was drawing on a tradition his readers already knew. That puts the Tigris story in circulation while the New Testament was still being written. The story was older than the canon that left it out.</p><h2>The Church Put It on a List</h2><p>The Gelasian Decree, attributed to Pope Gelasius I in the late fifth century, lists books Christians were forbidden to accept. One entry reads "Liber qui appellatur Paenitentia Adae," the book called the Penitence of Adam. The decree named it and marked it apocryphal. The monks kept copying it anyway, which is why we still have it.</p><p>Look at what the ban removed. It removed a woman who fought back after the fall, a devil with a motive, and a second deception that makes the first one look like the opening move of a long campaign. What stayed in was the version where Eve eats, gets blamed, and disappears from the story. The full pattern of what was cut is laid out in <a href="/canon/">our canon breakdown</a>.</p>
 
     <p>The Life of Adam and Eve keeps going after the river. Eve leaves Adam and walks west alone, pregnant with Cain. She gives birth far from him. Before she dies she orders her children to carve the family history onto tablets of stone and tablets of clay, so that one set will survive fire and the other will survive flood.</p><p>A mother of humanity ordered a record made that could outlast the end of the world. The Church kept the curse and banned the book that held her warning. So where did Eve's tablets go, and who decided we were never meant to read them?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -262,5 +266,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

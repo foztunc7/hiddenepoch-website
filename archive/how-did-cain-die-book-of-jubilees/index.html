@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Cain died when his own house collapsed on him, in the same year Adam died, according to the Book of Jubilees, chapter 4, verse 31. Jubilees is a Hebrew scripture written in the second century BC. The Ethiopian Orthodox Tewahedo Church still keeps it in its Bible, and more than a dozen copies of it turned up among the Dead Sea Scrolls at Qumran. It says Cain was killed by the stones of his own house because he had killed Abel with a stone. Genesis records no death for Cain at all.</p><p>That one verse closes the story of the world's first murderer. It also names the weapon Genesis leaves out, puts Cain's death in the year of Adam's burial, and cites a law the book says was written on the heavenly tablets. The Bible on your shelf leaves all three out.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>Where Genesis Lets Cain Walk Away</h2><p>Read Genesis 4:8 slowly. "Cain rose up against Abel his brother, and slew him." That is the entire murder. The verse names no weapon and gives no method. The first killing in human history gets eleven words.</p><p>Then Cain gets a mark of protection in verse 15. In verse 16 he walks east of Eden into the land of Nod. In verse 17 he builds a city and names it Enoch after his son. Genesis follows his bloodline down to Lamech and then drops him for good. Adam gets a death notice in Genesis 5:5, nine hundred and thirty years and a funeral line. Cain, the man who brought death into the world, gets no death of his own.</p><p>A book that opens with a murder and never closes the murderer's file has had its ending cut. Jubilees still has it.</p><h2>The Book the Ethiopian Church Kept</h2><p>The Ethiopian Orthodox Tewahedo Church calls it Mets'hafe Kufale, the Book of Division. It sits in their canon beside Genesis and Exodus, and the only complete copies that survive anywhere are in Ge'ez, the church's ancient liturgical language. The German orientalist August Dillmann published the Ge'ez text in 1859. R. H. Charles published the standard English translation at Oxford in 1902.</p><p>The early Christian West knew the book too. Jerome cited it by the name "Little Genesis" in his letter to Fabiola at the end of the fourth century. Epiphanius of Salamis quoted it in the same era. It was read and quoted, and for a time it was trusted. Then it disappeared from every Bible in Europe. Read the full story of how books vanish from scripture in our <a href="/lost-books">Lost Books</a> collection.</p><h2>The Caves of Qumran Held More Than a Dozen Copies</h2><p>In 1947 Bedouin shepherds found the first Dead Sea Scrolls in the cliffs above Qumran. Over the next decade, excavators pulled Hebrew fragments of Jubilees from Caves 1, 2, 3, 4 and 11. They count more than a dozen separate manuscripts, which puts Jubilees in the same range as some books of the Hebrew Bible itself.</p><p>The oldest of them, catalogued as 4Q216, is dated by its handwriting to roughly 125 to 100 BC. The fragments are held today by the Israel Antiquities Authority in Jerusalem. The community at Qumran treated the book as an authority. Their own rulebook, the Damascus Document, cites it by name as "the Book of the Divisions of the Times into their Jubilees and their Weeks" to settle a point of law.</p><div class="pull-quote"><p>For with a stone he had killed Abel, and by a stone was he killed in righteous judgment.</p></div><h2>The Verse: Killed by Its Stones</h2><p>Jubilees 4:29 records Adam's death at nine hundred and thirty years and calls him the first man buried in the earth. Two verses later the book turns to Cain. In the Charles translation, chapter 4, verse 31 reads: "At the close of this jubilee Cain was killed after him in the same year; for his house fell upon him and he died in the midst of his house, and he was killed by its stones; for with a stone he had killed Abel, and by a stone was he killed in righteous judgment."</p><p>Verse 32 shows why the death matters. "For this reason it was ordained on the heavenly tablets: With the instrument with which a man kills his neighbour with the same shall he be killed." Cain's death is the founding case for a law. The first murderer is killed by the weapon he used, inside the house he built, in the year the father he shamed went into the ground.</p><p>So the first murder in Jubilees comes with a weapon, a death date and a ruling. Genesis gives none of the three.</p><h2>The Lamech Arrow Story Breaks Against the Older Text</h2><p>The strongest rival ending comes from rabbinic tradition. Midrash Tanhuma, and later Rashi in eleventh-century France, tell a story in which Cain's blind descendant Lamech goes hunting, mistakes Cain for an animal and shoots him with an arrow. Rabbis who knew the arrow story would have had no reason to keep the house story alive.</p><p>Look at what the arrow legend was written to do. It was built to explain one strange line, Genesis 4:23, where Lamech says he has killed a man. It is commentary on a verse, and it shows up in writing more than a thousand years after Qumran scribes were already copying Jubilees. The house collapse is the older ending, kept by a community that buried its scriptures in sealed jars. The arrow came centuries later to fill a gap that Jubilees never had.</p><table><thead><tr><th>Question</th><th>Genesis 4</th><th>Jubilees 4:31-32</th><th>Rabbinic Lamech legend</th></tr></thead><tbody><tr><td>Weapon used on Abel</td><td>Unnamed</td><td>A stone</td><td>Unnamed</td></tr><tr><td>How Cain dies</td><td>Never recorded</td><td>His house falls on him, killed by its stones</td><td>Shot by blind Lamech with an arrow</td></tr><tr><td>When Cain dies</td><td>Never recorded</td><td>The same year Adam dies</td><td>Seven generations later</td></tr><tr><td>Oldest written copy</td><td>Qumran scrolls</td><td>Qumran scroll 4Q216, around 125 to 100 BC</td><td>Medieval midrash and Rashi</td></tr><tr><td>Law attached</td><td>None</td><td>Heavenly tablets: killed by the instrument you killed with</td><td>None</td></tr></tbody></table><h2>Who Cut the Ending</h2><p>A Latin list of approved and rejected books circulated under the name of Pope Gelasius I in the sixth century. Among the rejected titles it names the "Book of the Daughters of Adam," the Leptogenesis, which is Little Genesis, the same book Jerome had quoted. Once that list spread, the West had its verdict on Jubilees. The book survived in the Ethiopian highlands and in the caves at Qumran. Everywhere else it was lost.</p><p>The Hebrew canon left it out. The Catholic canon left it out, and the Protestant canon followed. Three separate gatekeepers made the same cut, and that same cut took Cain's ending, Abel's murder weapon and the heavenly-tablets law along with it. Track the full chain of who kept what in <a href="/canon/">The Canon</a>, and open the scroll evidence in <a href="/forbidden-library/">The Forbidden Library</a>.</p>
 
     <p>Count what went missing with this one book. The weapon of the first murder went with it, and so did the date of the first murderer's death. So did a law the text says came from the heavenly tablets. A community that copied this book more than a dozen times in the second and first centuries BC treated all of it as scripture. Those same pages were later cut from the Bible that reached you.</p><p>Jubilees has fifty chapters. Cain's death takes up one verse of them. If the gatekeepers cut a law written on the heavenly tablets, think about what else went out of the canon with it.</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -262,5 +266,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The Acts of Andrew, a second-century book the Church later condemned by name, says the apostle Andrew was tied to a cross at Patras in Greece and preached from it for three days to a crowd of about twenty thousand people. When that crowd forced the Roman governor Aegeates to cut him down, Andrew prayed that nobody would touch the ropes. He died on the cross by his own choice.</p><p>That is the death the Church spent centuries trying to bury. A Roman governor tried to silence Andrew with rope. The bishops finished the job with a list.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Book Rome's Bishops Put on a Blacklist</h2><p>The Acts of Andrew was condemned three separate times. In 405 AD Pope Innocent I wrote to Exsuperius, bishop of Toulouse, and named the writings under Andrew's name as books to be rejected, blaming two men he called the philosophers Xenocharides and Leonidas. Around 325 AD Eusebius of Caesarea, in Book 3 of his <em>Church History</em>, put the Acts of Andrew on his list of books no true churchman would ever quote. Then the Decretum Gelasianum, issued under the name of Pope Gelasius I, listed the "Acts in the name of the apostle Andrew" among the apocrypha the faithful had to avoid.</p><p>Nobody condemns a book three times unless people keep reading it. You can trace the rest of the banned shelf in our <a href="/lost-books">lost books archive</a>.</p><h2>Tied With Rope So He Would Die Slowly</h2><p>In the Acts, the proconsul of Achaea is a man named Aegeates, ruling from Patras on the Gulf of Corinth. He orders his soldiers to bind Andrew to the cross by his hands and feet with ropes. The text gives the reason. Nails would kill him too fast. Rope meant days of hanging, thirst and exposure in front of the whole city.</p><p>The sentence was personal. Aegeates' wife, Maximilla, had heard Andrew preach and believed him. She stopped sharing her husband's bed. The governor's own brother, Stratocles, followed Andrew too. Rome ran Patras, and a Roman governor whose household had walked out on him to follow a wandering Galilean had one tool left. He made an example of the man in public.</p><h2>Three Days, Twenty Thousand Witnesses</h2><p>The plan failed on the first morning. Andrew did not die. He preached from the cross, and the text says he kept preaching for three days and three nights without stopping. The crowd under him kept growing. Gregory of Tours puts it at nearly twenty thousand people.</p><p>That crowd turned on the governor. They marched on Aegeates and demanded the release of the righteous man he was killing in the open. A Roman proconsul, backed by the full weight of the empire, gave in to a mob in his own provincial capital. He came to the cross himself to untie Andrew.</p><div class="pull-quote"><p>They tied him up to silence him. He talked for three days. The Church cut the book, not the rope.</p></div><h2>The Prayer That Kept Him on the Wood</h2><p>This is the scene the bishops could not live with. Andrew looks down at the governor coming to free him and refuses. He prays out loud that nobody be allowed to untie him. In the text, the soldiers reach for the ropes and their hands go numb. A blinding light wraps around the cross for about half an hour, and when it fades, Andrew is dead.</p><p>He chose the hour of his own death in front of twenty thousand witnesses and a humiliated Roman governor. Maximilla took the body down and buried it. Aegeates, the Acts says, threw himself from a height and died before his brother could take him to trial. An apostle who beats Rome, outlives his own execution and then walks into death on his own terms is a dangerous story to hand a congregation. That danger is what got the book banned.</p><h2>The "Late Romance" Label Breaks on Its Own Receipts</h2><p>Critics call the Acts of Andrew a late Greek romance, a novel dressed up as history. The paper trail breaks that label three ways. Eusebius was already condemning it by 325 AD, so the book was old, circulating and influential before the first Christian emperor finished building his churches. A Coptic copy, Papyrus Utrecht 1, survives from the fourth century and sits today in the Utrecht University Library in the Netherlands, proof that the story had crossed from Greece into Egypt and been translated. And Gregory of Tours, a Frankish bishop writing in the 590s, copied it into his own Latin book of Andrew's miracles.</p><p>Gregory is the giveaway. He kept the cross, the crowd and the three days. He cut the teaching that made Maximilla leave her husband. The Church believed the story enough to edit it.</p><table><thead><tr><th>Detail</th><th>Acts of Andrew (2nd century)</th><th>The Church-approved retelling</th></tr></thead><tbody><tr><td>How he was fixed to the cross</td><td>Bound with ropes so he would die slowly</td><td>Kept, because nobody could deny it</td></tr><tr><td>Days on the cross</td><td>Three days and nights, preaching the whole time</td><td>Kept by Gregory of Tours</td></tr><tr><td>The crowd</td><td>About 20,000 who forced the governor to back down</td><td>Kept as a miracle story</td></tr><tr><td>Why Maximilla followed him</td><td>She left her husband's bed for Andrew's teaching</td><td>Teaching cut, only the miracles left</td></tr><tr><td>Shape of the cross</td><td>The text never names one</td><td>The X-shaped saltire, added in medieval art</td></tr><tr><td>Status of the full book</td><td>Read from Greece to Egypt</td><td>Banned by name in the Decretum Gelasianum</td></tr></tbody></table><h2>The Church Kept the Bones and Banned the Book</h2><p>Andrew's body never stayed buried either. In 357 AD Emperor Constantius II moved his relics from Patras to Constantinople, to the Church of the Holy Apostles. After the Crusaders sacked Constantinople in 1204, the bones went to Italy, and since 1208 they have rested in the crypt of Amalfi Cathedral. His head went to Rome in 1462, handed to Pope Pius II. In 1964 Pope Paul VI sent it back to Patras, where it sits today in the Basilica of Saint Andrew, a few streets from where the Acts says he hung.</p><p>Rome guarded the skull for five hundred years and kept the only full account of how that skull's owner died off the reading list. More of these relic trails live in <a href="/forbidden-library/">the Forbidden Library</a> and our <a href="/case-files/">case files</a>.</p>
 
     <p>So put the pieces side by side. The bishops venerated the skull, kept the cross, adopted the X as a national flag for Scotland, and built a basilica over the execution site. The one thing they threw out was the book where a man tied up to be silenced out-talked Rome for three days and then refused to be saved.</p><p>You do not ban a story nobody believed. The question nobody in Rome has ever answered is what else was in the full text of the Acts of Andrew, because the copies that survive are pieces, and someone decided which pieces. What do you think they cut first?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -262,5 +266,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

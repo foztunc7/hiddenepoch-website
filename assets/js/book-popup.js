@@ -100,6 +100,7 @@
       if (data.success) {
         btn.textContent = 'Check your inbox';
         note.textContent = 'On its way. Welcome to the Inner Circle.';
+        try { sessionStorage.setItem('he_lead_fired', '1'); } catch (e) {} // /welcome/ skips its own generate_lead (audit C10: it fired twice per signup)
         if (typeof gtag === 'function') gtag('event', 'generate_lead', { method: 'book_popup' });
         window.location.href = '/welcome/' + (window.location.search || '');
       } else {

@@ -46,6 +46,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -146,6 +147,48 @@
       </figure>
 
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Tablets Have a Catalog Number</h2><p>The Atrahasis Epic survives on three clay tablets composed during the Old Babylonian period, dated to approximately 1700 BCE. The most cited witness, tablet K.11624, was excavated by Sir Austen Henry Layard at Kouyunjik in the nineteenth century and now sits in the British Museum collection in London.</p><p>The hero's name on those tablets is Atrahasis. It translates roughly to "exceedingly wise." He is not a footnote. He is the protagonist of the oldest complete flood narrative we have in any human language.</p><p>Genesis, by contrast, was compiled in its current form somewhere between 600 and 500 BCE, during and just after the Babylonian exile. That is a thousand year gap. The Hebrew scribes were not writing in a vacuum. They were writing in Babylon, surrounded by these stories.</p><h2>Every Beat of the Story Matches</h2><p>In the Atrahasis Epic, the god Enki warns Atrahasis of the coming flood by speaking through a reed wall, a workaround to avoid breaking a divine oath of silence. The warning is delivered in secret. The hero is told to build.</p><p>Atrahasis constructs a boat to specific dimensions. He seals the hull with bitumen, the same black tar that still seeps out of the ground in southern Iraq. He brings animals aboard. He survives the deluge. He sends out birds to test for dry land.</p><p>Read Genesis 6 through 8 and check the choreography. Specific dimensions. Pitch on the inside and out. Animals two by two. A raven, then doves. The match is not thematic. It is procedural.</p><h2>The Phrase That Gives It Away</h2><p>After the waters recede, Atrahasis offers a sacrifice on a mountain. The Akkadian text says the gods "gathered like flies" over the smell of the offering. They had been starved during the flood. They swarmed.</p><p>Genesis 8:21 says the Lord smelled the "sweet savor" of Noah's burnt offering and resolved never to curse the ground again. The smell triggers the covenant. Different theology. Identical narrative trigger. The sacrifice scene is the hinge in both texts.</p><p>One culture is polytheistic and brutal about it. The other is monotheistic and sanitized. The skeleton underneath is the same skeleton.</p><div class="pull-quote"><p>The original flood survivor was granted immortality. The scribes who wrote Genesis cut that ending. Noah dies in chapter nine. Atrahasis never does.</p></div><h2>Why the Flood Happened in the First Place</h2><p>Here is where the two stories diverge, and this is the divergence that never makes it into the sermon. In the Atrahasis Epic, the god Enlil sends the flood because humans had become too numerous and too loud. They were disturbing his sleep. The motive is petty and demographic.</p><p>In Genesis, the motive is moral. Humanity is corrupt. Violence fills the earth. God grieves that he made them. The rewrite turns a noise complaint into a theology of sin.</p><p>That edit is doing enormous work. It transforms a story about cranky gods managing overpopulation into a story about divine justice. Same flood. Different reason. The Hebrew scribes were not just copying. They were arguing with the source material.</p><h2>The Detail Genesis Removed</h2><p>In the Atrahasis tradition, the flood survivor is granted immortality at the end of the story. He is taken to live among the gods. He does not die. That ending is preserved intact in the later Epic of Gilgamesh, where the same flood hero appears under the name Utnapishtim and tells Gilgamesh his story from a place beyond death.</p><p>Genesis erases this. Noah disembarks, plants a vineyard, gets drunk, curses his grandson, and dies at 950 years old in Genesis 9:29. He is mortal. He is flawed. He is finite.</p><p>That is a specific editorial choice. The scribes had the immortality ending available to them. The Babylonian version was the dominant cultural script in the region. They knew it. They cut it.</p><h2>Who Benefits From a Mortal Noah</h2><p>An immortal flood survivor is a rival authority. He is a living witness to the prediluvian world, a man who walked with the old gods and remembers what they said. In the Mesopotamian version, Utnapishtim is the keeper of secrets Gilgamesh travels across the world to find.</p><p>A theology built on a single transcendent God cannot tolerate a deathless human running around with firsthand divine knowledge. The competing memory has to be closed off. The witness has to be buried.</p><p>So Noah dies. The line of revelation runs through Moses instead. The flood becomes prologue, not an open door. The edit consolidates authority in a single priestly tradition and shuts down any rival channel to the divine.</p>
 
     <p>The tablets are still in the British Museum. The phrase about the gods gathering like flies is still in the Akkadian. The immortality ending is still in Gilgamesh. None of this is hidden. It is just not taught.</p><p>The question is not whether Genesis borrowed from Atrahasis. That argument is over. The question is what else the scribes cut when they were rewriting the script. Because if they were willing to erase the survivor's immortality, what other ending did they decide we were not allowed to read?</p>
@@ -182,50 +225,11 @@
 </section></div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF, the texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I</strong>, Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <div class="affiliate-block" style="margin-top: 3em; padding: 28px 32px; background: #0a0805; border-left: 3px solid #D4AF37;">
@@ -265,5 +269,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

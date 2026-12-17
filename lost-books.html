@@ -626,6 +626,7 @@
           // DM funnel and reels get credit (this used to only fire a step later on /welcome, and
           // utm_medium was lost). beacon transport so it survives the redirect below.
           var a = (window.HEAttr && HEAttr.get()) || {};
+          try { sessionStorage.setItem('he_lead_fired', '1'); } catch (ev) {} // /welcome/ skips its own generate_lead (audit C10)
           try {
             gtag('event', 'generate_lead', {
               method: 'lost_books',

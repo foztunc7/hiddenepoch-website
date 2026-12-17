@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Rome keeps the cross of the repentant thief who died beside Jesus in the Chapel of the Relics at the Basilica of Santa Croce in Gerusalemme. The book that names him is the Gospel of Nicodemus, also called the Acts of Pilate, and the Church left it out of the Bible. That gospel calls the repentant thief Dysmas and the mocking thief Gestas. The Church kept his wood and dropped his name.</p><p>Look at what that means. One institution has guarded a wooden beam since the days of Empress Helena, built a chapel around it and put it behind glass for pilgrims. The same institution closed its Bible without the only ancient text that tells you whose beam it is.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>Luke Gives Him Five Verses and No Name</h2><p>Open the Gospel of Luke to chapter 23, verses 39 to 43. One criminal mocks Jesus. The other rebukes him and speaks the only line of his life that survives in your Bible: "Lord, remember me when thou comest into thy kingdom." Jesus promises him paradise that same day. Then Luke cuts away, and the man never appears again.</p><p>The other three gospels give him even less. Matthew 27:44 says both thieves reviled Jesus. Mark 15:32 says the same. John 19:18 calls them "two other" and moves on. Four gospels stand at the foot of the cross and none of them records the name of the first man promised paradise.</p><p>Somebody knew that name. A man who hung beside the most watched execution in history had a name, a crime and a family. The canon wiped all three.</p><h2>The Gospel of Nicodemus Names Both Men</h2><p>The Gospel of Nicodemus fills the hole Luke leaves open. In its account of the crucifixion it places Dysmas on the right hand of Jesus and Gestas on the left. It gives Gestas the taunt, "If thou be the Christ, save thyself and us." It gives Dysmas the rebuke and the plea. The same scene Luke tells, with the faces put back in.</p><p>The book reaches further than the cross. It records the trial before Pilate line by line: the Roman standards bowing on their own as Jesus entered, the warning from Pilate's wife about her dream, and the parade of healed witnesses who testified for him. It reads like a court file because that is what it claims to be.</p><p>The early Church cited a Pilate record openly. Justin Martyr, writing in Rome around 155 AD, told the emperor in his First Apology that the facts of the crucifixion could be checked in the Acts of Pontius Pilate. Tertullian, around 197 AD, wrote in his own Apology that Pilate reported everything about Jesus to Tiberius. Two Church Fathers, two generations, one Pilate file pointed at as proof.</p><h2>Dysmas Walks Into Paradise Carrying His Cross</h2><p>The second half of the book, the Descent into Hell, gives Dysmas the ending Luke never wrote. Two men raised from the dead, Karinus and Leucius, the sons of the priest Simeon, write down what they saw below. In paradise, Enoch and Elijah meet a humble man carrying a cross on his shoulder.</p><p>The man tells them he was the thief crucified with Jesus. He says Jesus handed him the sign of the cross and told him to carry it to the angel guarding the gate of paradise. The angel saw the cross and opened the gate. In that book the thief's cross is his passport.</p><div class="pull-quote"><p>In the book they threw out, the thief's cross opens the gate of paradise. In Rome, the same cross sits behind a locked pane of glass.</p></div><p>That is the detail that should stop you. The text the Church refused is the text that explains why anyone would preserve the thief's cross at all. The relic only makes sense inside the story the Bible does not contain.</p><h2>Believers Read It for a Thousand Years</h2><p>The Gospel of Nicodemus was the popular gospel of the Middle Ages. Monks translated it into Old English in the eleventh century. Jacobus de Voragine pulled from it for the Golden Legend around 1260, the most copied book in Europe after the Bible itself. The York and Chester mystery cycles staged its Harrowing of Hell in the streets for whole towns to watch.</p><p>Ordinary Christians knew Dysmas by name for centuries. They prayed to him, named churches after him and acted out his entry into paradise every Easter. The name lived in the people long after the scholars stopped copying the book.</p><p>Then the doors closed. On 8 April 1546 the Council of Trent fixed the Catholic canon by decree, and the Gospel of Nicodemus stood outside it. The Protestant Bibles printed in the same century left it out as well. Rome and the Reformers fought over almost everything, and they agreed on this one silence. You can read the full story of how those lists were drawn in our <a href="/canon/">canon files</a>.</p><h2>The Beam Inside Santa Croce in Gerusalemme</h2><p>The Basilica of Santa Croce in Gerusalemme rises on the site of the Sessorian Palace, the Roman residence of Empress Helena, mother of Constantine. Tradition holds that Helena brought relics back from Jerusalem around 326 AD and spread soil from Calvary under the floor of her chapel. The church carries the name of Jerusalem because it was built to hold a piece of it.</p><p>The Chapel of the Relics, built in the 1930s, keeps the collection together. Behind the glass sit three fragments of the True Cross, a nail, two thorns from the crown and the Titulus Crucis, the board inscribed in Hebrew, Greek and Latin that hung above Jesus. Workers found the Titulus sealed inside the wall of the basilica in 1492, hidden behind a brick marked with its name.</p><p>Beside those relics rests a heavy wooden beam. The basilica presents it as part of the cross of the Good Thief. A Roman church keeps the board from above Jesus and the beam from the man at his right hand, side by side, in one room.</p><table><thead><tr><th>Detail</th><th>Luke 23 (in your Bible)</th><th>Gospel of Nicodemus (left out)</th><th>Santa Croce, Rome</th></tr></thead><tbody><tr><td>The thief's name</td><td>None</td><td>Dysmas</td><td>Shown as "the Good Thief"</td></tr><tr><td>The other thief</td><td>Unnamed criminal</td><td>Gestas, on the left</td><td>No relic shown</td></tr><tr><td>What the thief says</td><td>One plea</td><td>Full rebuke and plea</td><td>Silent</td></tr><tr><td>His cross after death</td><td>Never mentioned</td><td>Carried into paradise as his key</td><td>Kept behind glass</td></tr><tr><td>Pilate's trial</td><td>A short summary</td><td>Recorded scene by scene</td><td>His Titulus kept beside the beam</td></tr></tbody></table><h2>A Feast Day for a Man With No Official Name</h2><p>The Church honors this thief as a saint. The Roman Martyrology commemorates the holy thief on 25 March, the day medieval tradition gave to the crucifixion itself. He is the only man in history canonized by the direct word of Jesus.</p><p>Look at how the Martyrology names him. It calls him the holy thief who confessed Christ on the cross. The name Dismas lives on parish signs, prison chapels and holy cards across the world, and it comes from one source, the book Trent left outside the canon.</p><p>So the Church carries three receipts for this man. It keeps his cross in Rome. It keeps his feast on its calendar. It keeps his name out of its scripture.</p>
 
     <p>Somebody decided which half of the thief you were allowed to have. You got the wood, the feast day and one line in Luke. You lost the name, the conversation on the cross and the gate of paradise swinging open for a man carrying a beam on his shoulder. More of what was cut sits in our <a href="/lost-books">lost books</a> archive.</p><p>And the thief is the smallest thing in that book. The same pages record what the sons of Simeon wrote after they walked out of their graves: who was waiting in the dark when Jesus arrived, what he broke on the way in, and what he said to the ruler of that place. Rome kept the cross. Ask yourself what it did with the testimony of two men who came back from hell.</p>
@@ -191,50 +234,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -261,5 +265,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

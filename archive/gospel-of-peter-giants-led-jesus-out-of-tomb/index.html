@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The Gospel of Peter, a second-century gospel written in the voice of the apostle Simon Peter, describes Jesus leaving the tomb escorted by two giant figures whose heads reach heaven. Jesus stands taller still, his head passing beyond the heavens, and the cross walks out of the tomb behind them and speaks. The scene survives in a Greek codex that French excavators recovered from a grave at Akhmim, Egypt, in the winter of 1886 to 1887. That codex is held in Cairo today.</p><p>It is the only gospel that shows the resurrection itself, with named Roman witnesses standing at the stone. Bishop Serapion of Antioch pulled it from a Syrian congregation around 200 AD. The one copy that resurfaced was buried beside a body, bound into the same small book as the Book of Enoch, the text of the giants.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Gospel That Puts You at the Stone</h2><p>Matthew, Mark, Luke and John all arrive late. Their women reach the tomb at dawn, and they find it already open and already empty. The moment Jesus leaves the tomb happens off the page in all four.</p><p>The Gospel of Peter puts you at the tomb on the night it happens. The elders ask Pilate for soldiers, and Pilate assigns them a centurion the text names: Petronius. They roll a great stone across the entrance, press seven seals into it, and pitch a tent to keep watch.</p><p>Then the sky breaks open. A loud voice sounds in heaven, and two men come down “in a great brightness.” The stone rolls away by itself and moves to one side. The soldiers wake Petronius and the elders, and every one of them watches what comes out.</p><h2>Three Figures Taller Than the Sky</h2><p>Three men walk out of the sepulchre. Two of them hold up the third. The text gives their size exactly: the heads of the two reach to heaven, and the head of the one they lead by the hand rises beyond the heavens.</p><p>Behind them the cross walks out of the tomb. A voice from heaven asks, “Have you preached to those who sleep?” The cross answers, “Yes.” In every other gospel the cross is a wooden beam. In this one it walks and answers a question from heaven.</p><div class="pull-quote"><p>Every gospel the Church kept shows you an empty tomb. The one it banned shows you who walked out, how tall they stood, and what followed them.</p></div><p>The soldiers run to Pilate in the night and tell him everything. Pilate swears them to silence. So in this gospel, the first cover-up of the resurrection happens in the same chapter as the resurrection.</p><h2>Buried in Akhmim Beside the Book of Enoch</h2><p>The French Archaeological Mission in Cairo, under Urbain Bouriant, excavated a Christian cemetery at Akhmim, ancient Panopolis, in the winter of 1886 to 1887. In a grave there, a small parchment codex lay with the body. Bouriant published the text in 1892, and the codex went to the Egyptian Museum in Cairo, catalogued as P.Cair. 10759.</p><p>The first text in that codex is the Gospel of Peter. The second is a fragment of the Apocalypse of Peter, a tour of heaven and hell. The third is the Greek text of 1 Enoch, chapters 1 to 32. That is the Book of the Watchers, the account of fallen angels who fathered giants on the earth. You can read the full story of that book in our <a href="/lost-books">Lost Books</a> collection.</p><p>Enoch describes those giants at three thousand cubits tall. The Gospel of Peter describes two men at the tomb whose heads reach heaven. A man in Akhmim was buried with both accounts in one book, and whoever buried him wanted them to stay together.</p><table><thead><tr><th>Detail at the tomb</th><th>Matthew, Mark, Luke, John</th><th>Gospel of Peter</th></tr></thead><tbody><tr><td>Who sees the stone move</td><td>Matthew's guards collapse; the other three show it already moved</td><td>Soldiers, a named centurion, and the elders watch it roll by itself</td></tr><tr><td>Who comes from heaven</td><td>One angel, one young man, or two men in dazzling clothes</td><td>Two men descending in great brightness after a voice splits the sky</td></tr><tr><td>The exit from the tomb</td><td>Never shown</td><td>Three figures walk out, two supporting one</td></tr><tr><td>Size of the figures</td><td>Never given</td><td>Two with heads reaching heaven, one taller than the heavens</td></tr><tr><td>The cross</td><td>Left on Golgotha</td><td>Follows them out and answers a voice from heaven</td></tr><tr><td>Named Roman witness</td><td>None at the tomb</td><td>The centurion Petronius</td></tr></tbody></table><h2>Why Bishop Serapion Pulled It</h2><p>Eusebius preserves the story in his Church History, book 6, chapter 12. Serapion, bishop of Antioch from about 190 AD, visited the church at Rhossus on the Syrian coast and found the congregation reading the Gospel of Peter. He approved it on the spot. Then he borrowed a copy, read it himself, and wrote a tract called “Concerning the So-Called Gospel of Peter” ordering it out.</p><p>Serapion's charge was docetism, the teaching that Jesus only appeared to have a body and only appeared to suffer. The text he condemned has the nails drawn out of Jesus's hands. It has the earth shaking when his body is laid on the ground. It has Joseph of Arimathea washing that body and wrapping it in linen. A phantom leaves no nails behind and shakes no ground. The charge breaks on the gospel's own page.</p><p>So the reason for the ban sits somewhere else. Of everything in the text, the tomb scene is what no other gospel carries: the giants, the walking cross, and the preaching to the sleeping dead. That is the part Antioch made sure Rhossus stopped hearing.</p><h2>The Copies That Refused to Die</h2><p>Three receipts show this gospel spread wide before the ban. Origen of Alexandria cited it around 240 AD in his Commentary on Matthew. Eusebius named it twice, in book 3, to put it on his list of rejected books, and you only list a book that people are still reading. Papyrus fragments recovered at Oxyrhynchus in Egypt and now held at Oxford, P.Oxy. 2949, carry a matching scene between Pilate and Joseph from the late second or early third century.</p><p>The walking cross shows up again in the Apocalypse of Peter, the second text in the Akhmim codex. In its Ethiopic version, Jesus describes his return “with my cross going before my face.” Two books under Peter's name describe the cross moving by itself.</p><p>The question the cross answers appears in a book the Church kept. The First Epistle of Peter, chapter 3, says Christ went and preached to the spirits in prison who disobeyed “in the days of Noah.” By Jewish tradition, the spirits imprisoned from the days of Noah are the Watchers, the angels who fathered the giants, the same ones described in the third text of the Akhmim codex. Our <a href="/canon/">Canon</a> traces that line verse by verse. The kept epistle names the mission. The banned gospel shows it completed, with a witness who says yes.</p>
 
     <p>Put the pieces in one grave and they lock together. Two figures whose heads reach heaven escort the risen Christ. A voice asks whether he preached to the sleeping dead, the prisoners from Noah's day. The book buried with that scene is the Book of the Watchers, the record of those prisoners and their giant sons. The man buried at Akhmim kept all three in one binding.</p><p>Serapion ended the reading at Rhossus. The Church kept the empty tomb and lost the exit for seventeen centuries. Look again at the two figures leading Jesus out, with their heads in the sky. Were they angels sent down to escort him, or something from the Watchers' line he had just gone below to preach to? Tell me which you think it was.</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Rome kept the statue of Saturn in the Roman Forum bound at the feet with wool ropes all year because the Romans remembered Saturn as a prisoner. He was a power that had to stay chained, except for one controlled week of release at the Saturnalia. The Book of Enoch explains the crime behind the chains. Seven stars broke the command of the Lord and were bound in a burning prison at the edge of heaven for ten thousand years. Rome's ritual is the earthly copy of that sentence.</p><p>The Romans wrote down the binding. The Greeks wrote down the prison. A Hebrew prophet named the star. Then in 1981 a spacecraft photographed something on the planet itself that has held one fixed shape for more than four decades. That makes four records of the same prisoner.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Statue in the Forum Wore Wool Shackles</h2><p>The Temple of Saturn sits at the foot of the Capitoline Hill in the Roman Forum. Tradition dates its dedication to 497 BC, and eight granite columns from its fourth-century rebuild still stand there today. Inside stood the cult statue of the god. Pliny the Elder records in his Natural History, book 15, that the statue was hollow and filled with oil.</p><p>The binding is on the record. Macrobius, writing his Saturnalia in the early fifth century AD, cites the Greek scholar Apollodorus: Saturn was bound through the year with a woolen bond and loosed only on his feast day. A Roman senator-scholar wrote it down as plain fact about the most sacred building in the city.</p><p>Rome built a temple for its oldest god and then tied him to the floor. Worshippers do not shackle a statue they trust. They shackle one they remember.</p><h2>One Week of Release, Then the Ropes Go Back On</h2><p>The Saturnalia opened on December 17 and grew into a seven-day festival. Masters served their slaves at table. Citizens put on the pileus, the felt cap of a freed slave. A mock king was crowned to rule the chaos. For one week the order of Rome turned upside down.</p><p>Then the ropes went back on. The festival worked like parole. The prisoner was let out under watch, the world bent around him for seven days, and the city locked him up again before the year turned.</p><p>The material matters. Wool is soft, so the binding was built to contain him and leave him unharmed. That is how you hold a power you cannot destroy and do not dare release.</p><h2>Enoch Saw the Prison</h2><p>The Book of Enoch, chapters 18 through 21, takes the prophet to the edge of heaven and earth. There he sees seven stars "like great burning mountains," bound in a place of fire. The angel Uriel tells him why. These stars "transgressed the commandment of the Lord" because they did not come forth at their appointed times. Their sentence runs ten thousand years.</p><p>The text is ancient. Aramaic fragments of Enoch came out of Qumran Cave 4 in 1952, copied before the time of Christ. The Scottish explorer James Bruce brought complete Ethiopic manuscripts back from Abyssinia in 1773, and one of them sits in the Bodleian Library at Oxford. The church dropped the book. Ethiopia kept it. We break down the full text in our <a href="/lost-books">Lost Books</a> archive.</p><p>Now read the crime again. Seven stars that refuse their appointed times are the seven wanderers of the ancient sky: the Sun, the Moon, Mercury, Venus, Mars, Jupiter, and Saturn. Saturn is the seventh and the last, the slowest and farthest of them, taking 29.5 years to circle the zodiac. Enoch's prison holds the planets, and Saturn sits at the outer wall.</p><div class="pull-quote"><p>Rome bound him. Enoch jailed him. A hexagon holds him still.</p></div><h2>Kronos in Tartarus, and in a Cave Beyond Britain</h2><p>The Greeks called him Kronos. Hesiod's Theogony, composed around 700 BC, tells how Zeus and the younger gods overthrew the Titans and chained them in Tartarus, as far below the earth as the sky is above it, behind bronze gates set by Poseidon. The god Rome bound in wool, Greece locked in the abyss.</p><p>Plutarch gives a second prison. In his dialogue On the Face in the Moon, written around 100 AD, a traveler describes an island far west of Britain where Kronos lies confined in a deep cave. His chain is sleep, and the giant Briareus stands guard over him. The god survived his own defeat and stayed under watch.</p><p>Three traditions, three prisons, one inmate. Rome used rope, Greece used bronze gates, and Plutarch's island used sleep.</p><table><thead><tr><th>Source</th><th>Date</th><th>Who Is Bound</th><th>The Prison</th><th>Release</th></tr></thead><tbody><tr><td>Macrobius, citing Apollodorus</td><td>c. 430 AD</td><td>Saturn</td><td>Wool ropes on the statue's feet, Roman Forum</td><td>One week a year, at the Saturnalia</td></tr><tr><td>Hesiod, Theogony</td><td>c. 700 BC</td><td>Kronos and the Titans</td><td>Tartarus, behind bronze gates</td><td>Never</td></tr><tr><td>Plutarch, On the Face in the Moon</td><td>c. 100 AD</td><td>Kronos</td><td>Island cave west of Britain, chained by sleep</td><td>Never</td></tr><tr><td>1 Enoch 18 to 21</td><td>3rd century BC or earlier</td><td>Seven stars</td><td>Burning abyss at the edge of heaven</td><td>After ten thousand years</td></tr><tr><td>Amos 5:26</td><td>8th century BC</td><td>Kiyyun, the star god</td><td>Carried in a portable shrine</td><td>Paraded, then returned</td></tr><tr><td>Voyager and Cassini</td><td>1981 to 2017</td><td>Saturn's north pole</td><td>A six-sided jet stream</td><td>Held since 1981</td></tr></tbody></table><h2>Israel Carried the Star in a Box</h2><p>The prophet Amos, preaching in the eighth century BC, condemns Israel in Amos 5:26 for carrying "Sakkuth your king and Kiyyun your star god." Hebrew scholars match Kiyyun to the Akkadian Kayamanu, the Babylonian name for Saturn, meaning "the steady one." Centuries later Stephen quotes the same verse in Acts 7:43 just before his execution, rendering the name as Rephan.</p><p>Israel carried the star god in procession, housed in a portable shrine. Rome loosed its god for one week of festival. Both peoples moved Saturn on a schedule and kept him in a structure built to hold him.</p><p>Rome went further. The aerarium, the state treasury, sat inside the Temple of Saturn. The gold reserves, the bronze tablets of law, and the public accounts of the Republic all lay under the bound god's roof. You keep your vault where the guard is strongest, and that tells you how seriously Rome took its prisoner.</p><h2>The Hexagon on the Pole</h2><p>Now look up. The Voyager flybys of 1980 and 1981 photographed a six-sided storm locked around Saturn's north pole. It is about 30,000 kilometers across, wider than two Earths side by side. Each of its six straight walls runs longer than the diameter of our planet.</p><p>Cassini reached Saturn in 2004 and watched the hexagon for thirteen years before its final plunge into the atmosphere on September 15, 2017. It photographed the shape in color as the season turned it from blue to gold. The walls never broke. Gas giants are made of moving storms, and this one has held its geometry through every year we have watched it.</p><p>The planet named for the bound god wears a geometric cage on its crown. The Romans tied his feet. The sky drew six walls around his head.</p>
 
     <p>Enoch's sentence runs ten thousand years, and the text never says when the clock started. Rome counted the god's days of freedom and cut the ropes on schedule. Somebody, somewhere, was keeping the calendar of a prisoner.</p><p>So ask the question the Romans answered every December. If the ropes came off for one week a year and the whole world turned upside down while they were off, what did they believe walked out of that temple? And when the ten thousand years run out, who loosens the knot this time?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -262,5 +266,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

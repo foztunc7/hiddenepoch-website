@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>A Pentagon intelligence officer swore under oath that non-human beings are here, and the Anunnaki tablets said it first. On July 26, 2023, former Air Force intelligence officer David Grusch told the United States Congress that the government holds recovered craft built by non-human intelligence, along with what he called non-human biologics. Five thousand years earlier, the Sumerians of Nippur and Uruk recorded gods who lived among them, ate at their tables, advised their kings, and then moved below the earth behind sealed gates.</p><p>Read the two records side by side and you stop seeing a myth and a hearing. You see one story told twice. The scribes wrote it in clay. Grusch told it into a microphone. Both describe beings who never left, a small circle allowed inside, and a closed door for everyone else.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>What David Grusch Swore Under Oath</h2><p>Grusch served fourteen years as an Air Force officer and worked at the National Reconnaissance Office and the National Geospatial-Intelligence Agency, both inside the Defense Department. He represented his agency on the Pentagon's UAP Task Force. That is the man who raised his right hand before the House Oversight Subcommittee on National Security, the Border, and Foreign Affairs.</p><p>He told the committee the United States runs a decades-long program to recover and reverse engineer crashed craft. He said the program holds intact and partially intact vehicles. Asked about the pilots, he said biologics came with some of the recoveries, and that the people who handled them called them non-human.</p><p>His complaint had already cleared the Intelligence Community Inspector General, who in 2022 found it credible and urgent. The same month he testified, Senate Majority Leader Chuck Schumer and Senator Mike Rounds filed the UAP Disclosure Act, which wrote the phrase "non-human intelligence" into federal legislation and called for the government to take control of recovered technologies of unknown origin. Three receipts, three institutions, one month.</p><h2>The Mountain House at Nippur Had a Dinner Table</h2><p>Go back to Nippur in southern Iraq, the holy city of Sumer. Its central temple was the Ekur, a name that translates as Mountain House. It was the home of Enlil, lord of the Anunnaki, and kings from Naram-Sin of Akkad to Ur-Nammu of Ur poured fortunes into rebuilding it.</p><p>The temple ran on a menu. Ur III administrative tablets from the livestock center at Puzrish-Dagan log the sheep, oxen and beer sent to Nippur as regular offerings for the gods. At Uruk, a ritual tablet now in the Louvre (AO 6451) lays out four daily meals for the god Anu and his consort Antu, morning and evening, with set portions of bread, meat and wine.</p><p>You keep a kitchen running for someone who eats. Priesthoods across three thousand years of Mesopotamian history staffed, supplied and scheduled meals for residents of the house. A people who invented writing, accounting and the calendar did not keep ledgers for an empty room.</p><div class="pull-quote"><p>You do not set a table for a myth. You set a table for a guest who is still in the house.</p></div><h2>The Uruk Tablet That Pairs Every King With a Sage</h2><p>In the 1959 to 1960 season, German excavators working the Bit Resh temple at Uruk pulled out a clay tablet catalogued as W 20030,7. Scholars call it the Uruk List of Kings and Sages. Its scribe, Anu-belshunu, dated it to 165 BC.</p><p>The tablet pairs each ruler with an advisor who stood beside him. The first king, Ayalu, is paired with Uanna, the fish-cloaked sage the Greeks knew as Oannes, the being who rose from the sea and taught humanity writing, law and building. Seven antediluvian kings get seven apkallu sages. After the Flood the pairing continues, king by king, down to Esarhaddon of Assyria in the seventh century BC.</p><p>That is an unbroken line of non-human counsel running through the whole of recorded kingship. The tablet records a chain of advisors standing behind the throne and never records a departure. The Epic of Erra tells you where they went. Marduk says he sent the sages down to the Apsu, the deep waters beneath the earth, and did not order their return. They were relocated below.</p><h2>Seven Judges Below the Earth</h2><p>The Descent of Inanna survives on tablets excavated at Nippur, many now held at the Penn Museum in Philadelphia. In it, the goddess Inanna passes through seven gates into the underworld. At every gate the gatekeeper Neti strips her of one item of power until she stands bare.</p><p>Waiting at the bottom are the Anunna, the seven judges, seated before Ereshkigal. They fix their eyes on Inanna and pass sentence. These are the same Anunnaki who ran the Mountain House, now holding court underground.</p><p>Look at the architecture of that text. Seven checkpoints. Everything you carry is taken at the door. A seated panel decides who walks back out. The Sumerians described a secured facility under the earth and told you exactly what clearance it took to get in.</p><h2>The Same Floor Plan, Five Thousand Years Apart</h2><p>Grusch told Congress he could name programs, locations and people, but only inside a SCIF, a sensitive compartmented information facility. A sealed room. A short list of cleared names. In March 2024, the Pentagon's AARO office published a report saying it found no verified recovered craft in the records it reviewed. That report proves Grusch's point. His testimony was that the program sits outside the records oversight bodies are allowed to see. An office that only searches the open files will always come back empty from a compartment built to stay off them.</p><table><thead><tr><th>Feature</th><th>Sumerian Record (c. 3000 to 165 BC)</th><th>Grusch Testimony (2023)</th></tr></thead><tbody><tr><td>Who is present</td><td>The Anunnaki, housed in the Ekur at Nippur</td><td>Non-human intelligence, with recovered biologics</td></tr><tr><td>Who has contact</td><td>Kings paired with sages, on the Uruk tablet W 20030,7</td><td>A small circle of cleared program personnel</td></tr><tr><td>Where they are kept</td><td>Below the earth, in the Apsu and the court of Ereshkigal</td><td>Compartmented programs hidden from congressional oversight</td></tr><tr><td>How you get in</td><td>Seven gates, everything stripped at each one</td><td>Need-to-know access, briefings only inside a SCIF</td></tr><tr><td>What the public gets</td><td>Temple ritual and festival processions</td><td>Press releases and the AARO report</td></tr></tbody></table><p>Every row lines up. The scribes and the whistleblower describe the same arrangement: the beings stay, the access shrinks, and the door closes behind the few. For the full dossier on the Anunnaki tablets, open the <a href="/case-files/">Case Files</a>, and for the texts the temples kept to themselves, see <a href="/lost-books">the Lost Books</a>.</p>
 
     <p>The Sumerians never wrote that the Anunnaki went home. They wrote that the gods moved below, behind seven gates, attended by a priesthood that fed them and a line of kings who took their advice. Grusch walked into a congressional hearing room in 2023 and described a hidden program, a cleared few, and beings who never left.</p><p>So here is the question nobody on that committee asked out loud. If the sages were sent down into the deep and never ordered back, and a Pentagon officer now says something non-human is being held in sealed rooms, who exactly has been keeping whom? Tell us in the comments which side of that door you think the guards are on.</p>
@@ -191,50 +234,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -261,5 +265,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

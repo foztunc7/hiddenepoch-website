@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Fifty-two secret texts were sealed in a clay jar and buried under the Jabal al-Tarif cliff near Nag Hammadi, Egypt, after Bishop Athanasius of Alexandria ordered every church in Egypt in 367 AD to accept only twenty-seven books and branded the rest the inventions of heretics. Monks living a few miles away in the Pachomian monasteries hid thirteen leather-bound Coptic books instead of handing them over. The jar stayed shut for sixteen centuries, until a farmer broke it open in December 1945.</p><p>The books survived. The Christ inside them survived too. Today all thirteen codices sit in the Coptic Museum in Cairo. They hold a Jesus who speaks in riddles, finds the kingdom inside you, and needs no bishop to reach you. That is the Jesus the twenty-seven-book Bible was built to leave out.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Easter Letter That Closed the Bible</h2><p>Every year the bishop of Alexandria sent a Festal Letter to the churches of Egypt announcing the date of Easter. In 367 AD, Athanasius used his thirty-ninth letter to do something no bishop had done before. He listed exactly twenty-seven books for the New Testament. It is the same twenty-seven you will find in any church pew today.</p><p>Then he locked the door. "Let no man add to these, neither let him take ought from these." Every other book circulating among Egypt's Christians, he wrote, was an invention of heretics, written whenever they pleased and dressed up with ancient dates to fool the simple.</p><p>Look at the three receipts. A fixed date, Easter 367. A fixed number, twenty-seven. A fixed penalty, the heretic label on everything left over. That letter did more than describe the Bible. It created one, and it made everything outside it illegal to own.</p><h2>The Order Reached the Monasteries on the Nile</h2><p>Athanasius wrote in Greek. The monks of Upper Egypt read Coptic. So the letter was translated. The Bohairic <em>Life of Pachomius</em> records that Theodore, who led the Pachomian monasteries after their founder died, had the Easter letter put into Coptic and set down as a rule for his houses.</p><p>Those houses stood right beside the cliff. Pbow, the headquarters of the Pachomian federation, lay a few miles from Jabal al-Tarif. Chenoboskion, where Pachomius himself was baptized, sat across the same stretch of river. The bishop's order and the buried jar share one valley.</p><p>Every monk in those monasteries now had the same choice. Hand the books over, or make them disappear. Somebody chose the second option, and chose it carefully.</p><div class="pull-quote"><p>You do not seal a jar against the damp to throw something away. You seal it to come back for it.</p></div><h2>Thirteen Books, One Jar, and a Cliff</h2><p>What came out of the jar in 1945 was a library. Thirteen codices, papyrus pages sewn into leather covers, written entirely in Coptic. Together they carry fifty-two separate texts. Three of them are copies of the same book, the <em>Apocryphon of John</em>. A library that keeps three copies of one forbidden text is a library that expects readers.</p><p>The covers give the date away. Their leather was stiffened with scrap papyrus, and that scrap includes dated receipts and letters from the 340s, the latest from 348 AD. The books were bound after 348. The ban landed in 367. The binding, the ban, and the burial all fall inside one generation of monks.</p><p>The jar was buried under a boulder at the foot of the cliff. It sat dry and dark, below caves that were already ancient tombs. That is a hiding place picked by someone who knew the ground and planned to return.</p><table><thead><tr><th></th><th>What Athanasius allowed in 367</th><th>What the Nag Hammadi jar kept</th></tr></thead><tbody><tr><td>Number of books</td><td>Twenty-seven, closed forever</td><td>Fifty-two texts in thirteen codices</td></tr><tr><td>Language</td><td>Greek letter, Coptic copy for the monks</td><td>Coptic on every page</td></tr><tr><td>Who Jesus is</td><td>A Savior known through the bishops</td><td>A "living Jesus" whose secret sayings save whoever understands them</td></tr><tr><td>Where the kingdom is</td><td>Coming at the end of time</td><td>"Inside you, and it is outside you" (Gospel of Thomas, saying 3)</td></tr><tr><td>Fate of the rest</td><td>Branded the invention of heretics</td><td>Sealed in clay and buried for 1,600 years</td></tr></tbody></table><h2>December 1945: The Farmer and the Fertilizer</h2><p>Muhammad Ali al-Samman was digging for <em>sabakh</em>, the nitrate-rich soil Egyptian farmers spread on their fields. His mattock hit the jar under the boulder. He hesitated to break it, afraid of a jinn. He broke it anyway, hoping for gold.</p><p>He found books. By his own later account, his mother fed some loose pages into the bread oven. The rest went out through the antiquities trade in Cairo, where the Coptic Museum seized and bought what it could reach.</p><p>One codex escaped the country entirely. Codex I was smuggled abroad, bought in 1952 for the C.G. Jung Institute in Zurich, and renamed the Jung Codex. It returned to Cairo in stages over the following years. The full library was not published in English until 1977. Thirty-two years passed between the jar breaking and the public reading a single complete page.</p><h2>The Christ the New Bible Had No Room For</h2><p>The <a href="/lost-books">Gospel of Thomas</a> opens the door. It holds 114 sayings of Jesus with no birth, no miracles, and no crucifixion. "Whoever finds the interpretation of these sayings will not taste death." Salvation comes from understanding, and it needs no bishop to hand it out.</p><p>Saying 77 goes further. "Split a piece of wood, and I am there. Lift up the stone, and you will find me there." A Christ found under any stone is a Christ no institution can own. That one line threatens every church built to stand between you and him.</p><p>The Gospel of Philip calls Mary Magdalene the companion of Jesus. The Apocryphon of John retells Genesis with a false god ruling this world. The Gospel of Truth calls ignorance the real fall. Three books, three doors the twenty-seven-book Bible bolted shut.</p><p>Some scholars call the jar a grave deposit, books buried with a dead monk. The jar itself breaks that idea. Grave goods go in a grave. This library went into a sealed vessel under a marked boulder, three copies deep, in the same decade Theodore read the ban aloud to his monks. A man burying his dead does not hide a library. A man defending one does.</p>
 
     <p>One jar came out of that cliff. One farmer, one mattock, one lucky December. The Pachomian federation ran nine monasteries along that stretch of the Nile, and every one of them received the same Coptic copy of the same Easter letter.</p><p>So ask the question the monks were forced to answer in 367. If one house buried its forbidden books under Jabal al-Tarif, where did the other eight put theirs? And who decided that the twenty-seven books in your Bible are the only ones you were ever meant to read?</p>
@@ -191,50 +234,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -261,5 +265,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

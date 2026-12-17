@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The Quran states that a second intelligent race, the jinn, lives on Earth alongside humanity and watches us from a layer of reality we cannot see. Surah 55, verse 15 says the jinn were created from a smokeless flame of fire. Surah 51, verse 56 says they were created to worship, exactly like mankind. Surah 7, verse 27 says they see us from where we cannot see them. Three chapters, one claim: we share this planet with another people.</p><p>The Quran goes far beyond a passing mention. It gives this race a chapter of its own, records their speech word for word, and describes their religion, their politics, their engineering work for a king, and their attempts to eavesdrop on the sky. Fourteen centuries later, a survey out of Johns Hopkins University found thousands of modern people describing the same encounter: intelligent beings, met face to face, behind a veil that drops away under a single molecule.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>Made From Fire, Older Than Adam</h2><p>Surah 55, verses 14 and 15, set the two races side by side in one breath. Mankind was made from clay like pottery. The jinn were made from <em>marijin min nar</em>, a smokeless flame of fire. Two materials, two peoples, one Creator.</p><p>Surah 15, verses 26 and 27, add the timeline. Man was made from sounding clay of altered black mud. The jinn were made <em>before</em>, from <em>nar as-samum</em>, a scorching fire. By the Quran's own order of events, they were here first. Humanity moved into a house that was already occupied.</p><p>Surah 18, verse 50 names the most famous member of that race. Iblis, the being who refused to bow to Adam, "was of the jinn." The first conflict in the human story was a conflict between us and them.</p><h2>Created With Free Will, Judged Like Us</h2><p>Surah 51, verse 56 reads: "I did not create the jinn and mankind except to worship Me." Both races are placed under the same purpose. Purpose means choice. Choice means a day of judgment for them, the same as for us.</p><p>Surah 6, verse 130 makes it explicit. On that day, both are addressed together: "O company of jinn and mankind, did there not come to you messengers from among you?" The jinn receive warnings. The jinn are held accountable. The jinn stand in the same court.</p><p>Surah 55, Ar-Rahman, repeats one refrain thirty-one times: "Which of the favors of your Lord will you two deny?" The "you two" is jinn and men. Verse 33 then issues a challenge to both races at once: "O company of jinn and men, if you are able to pass beyond the regions of the heavens and the earth, then pass." A seventh-century text addressing two intelligent species about leaving the planet. Read that twice.</p><h2>The Chapter Where They Speak</h2><p>Surah 72 is named <em>Al-Jinn</em>. It opens with a group of them listening to the Quran being recited and declaring, "We have heard an amazing recitation." They believe on the spot. A second species converts in real time, and the text logs it.</p><p>Verses 8 and 9 record their own testimony about the sky. They say they used to take up seats in the heavens to listen in, and now anyone who listens finds a flaming projectile lying in wait. The jinn describe a surveillance perimeter around the heavens, and they describe hitting it.</p><div class="pull-quote"><p>"And among us are the righteous, and among us are otherwise. We were of divided ways." The jinn, speaking for themselves, Surah 72, verse 11.</p></div><p>That verse is a self-portrait of a civilization. <em>Tara'iqa qidada</em>, divided paths. They have factions, sects, and moral camps, the same as any human society. Surah 46, verses 29 to 32, Al-Ahqaf, confirms the structure from a second angle: after hearing the recitation, the jinn "turned back to their people as warners." They have a people. They have a home population. They send preachers back to it. For more texts that describe what shares the world with us, start with our <a href="/forbidden-library/">Forbidden Library</a>.</p><h2>The Builders Who Worked for Solomon</h2><p>Surah 34, verses 12 and 13, put the jinn on a construction site. They worked before Solomon by his Lord's permission, making "whatever he willed of elevated chambers, statues, bowls like reservoirs, and cauldrons fixed in place." The Quran credits a second race with monumental labor.</p><p>Surah 27, verse 39 shows their speed. When Solomon asks who will bring him the throne of the Queen of Sheba, an <em>ifrit</em> of the jinn answers that he will deliver it before Solomon rises from his seat. Verse 40 then has a man with knowledge of the Book bring it faster still. Both offers are recorded as real capabilities.</p><p>Surah 34, verse 14 closes the story with a detail that has haunted readers for centuries. Solomon died standing, leaning on his staff, and the jinn kept laboring until a creature of the earth gnawed through the staff and his body fell. They had been working for a dead king the whole time.</p><p>Arabia remembered this before Islam. The sixth-century poet al-Nabigha al-Dhubyani wrote of Solomon commanding the jinn to build Tadmur, the city of Palmyra in Syria, with slabs and columns. In Lebanon, the local tradition at Baalbek credits the jinn with the colossal trilithon blocks, each weighing around 800 tons. The stones are still there. Our <a href="/case-files/">Case Files</a> track who has tried to explain them since.</p><h2>Same Planet, Another Layer: The Ghayb</h2><p>Surah 7, verse 27 delivers the line that defines everything else: "Indeed, he sees you, he and his tribe, from where you do not see them." The word is <em>qabiluhu</em>, his tribe. A people with kin, ranks, and lineages, watching from an angle we cannot turn to face.</p><p>Islamic scholars file the jinn under the <em>ghayb</em>, the unseen. Surah 2, verse 3 lists belief in the ghayb as the first trait of the faithful. The unseen in this framework is a real place, populated, operating on the same Earth, one layer over.</p><p>The text describing all of this was fixed early. The Birmingham Quran folios, held at the Cadbury Research Library at the University of Birmingham, were radiocarbon dated in 2015 to between 568 and 645 CE. The Sana'a manuscripts, found in 1972 inside the walls of the Great Mosque of Sana'a in Yemen, preserve some of the earliest Quranic text known. The Topkapi Palace Museum in Istanbul holds another early codex. Three collections, three countries, one seventh-century text that already named the jinn.</p><h2>Johns Hopkins Found Them Again</h2><p>In 2020, the <em>Journal of Psychopharmacology</em> published a survey led by Alan K. Davis and Roland Griffiths of the Johns Hopkins Center for Psychedelic and Consciousness Research. They gathered 2,561 people who had encountered an entity on DMT. Respondents described the beings as conscious, intelligent, and in most cases benevolent. Among those who called themselves atheists before the experience, more than half dropped the label after it.</p><p>This finding has a precedent. Between 1990 and 1995, psychiatrist Rick Strassman administered roughly 400 doses of DMT to sixty volunteers at the University of New Mexico. Volunteer after volunteer reported beings who seemed to be expecting them, who interacted, who watched. Strassman later wrote <em>DMT and the Soul of Prophecy</em> in 2014, setting those encounters beside the visions of the Hebrew prophets.</p><p>Critics call it brain chemistry. Chemistry describes the door. It says nothing about who is standing on the other side, and thousands of strangers keep describing the same occupants. A molecule that lets a person "see from where you cannot see" is the exact mechanism Surah 7 describes in reverse.</p><table><thead><tr><th>Trait</th><th>The Quran on the jinn</th><th>DMT encounter reports</th></tr></thead><tbody><tr><td>Intelligence</td><td>Speak, reason, and choose a faith (Surah 72:1-2)</td><td>Described as conscious and intelligent (Johns Hopkins, 2020)</td></tr><tr><td>Visibility</td><td>See us from where we cannot see them (Surah 7:27)</td><td>Visible only once ordinary perception is switched off</td></tr><tr><td>Awareness of us</td><td>Watch and interact with humanity</td><td>Beings who seem to be expecting the visitor (Strassman, UNM)</td></tr><tr><td>Moral range</td><td>"Among us are the righteous, and among us are otherwise" (72:11)</td><td>Mostly benevolent, with tricksters and hostile entities reported</td></tr><tr><td>Origin</td><td>Made from smokeless fire, on Earth before Adam (55:15, 15:27)</td><td>Encountered from here, in a room, on this planet</td></tr></tbody></table><p>Two sources separated by fourteen centuries, one claim. A second intelligent population is here, and it did not arrive from space. It was already home.</p>
 
     <p>A seventh-century text said they were here before us. It said they watch us from a blind spot we cannot turn into. It said they are split into factions, some righteous and some otherwise. In 2020, a Johns Hopkins team collected 2,561 accounts from people who crossed into that blind spot and came back describing intelligent beings who were waiting for them.</p><p>If both sources are describing the same population, then the jinn already know which of the two races can see the other. And they have known for a very long time. So here is the question nobody at Birmingham, Sana'a, or Baltimore has answered: if they can see you right now, which of their factions is doing the watching?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

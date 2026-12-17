@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Joe Rogan read the Book of Enoch aloud on The Joe Rogan Experience episode 2379 with Matthew McConaughey, and he said somebody removed it from the Bible for being too crazy. His claim holds up. The Book of Enoch is quoted by name in the New Testament letter of Jude. Tertullian, an early Church father, defended it as scripture. Eleven Aramaic copies were found in Qumran Cave Four. The Ethiopian Orthodox Church still reads it as scripture today. Western church authorities pushed it out in the fourth and fifth centuries, and Augustine of Hippo wrote down the reason.</p><p>That reason is the part nobody repeats. The book was too old. It described two hundred angels who came down to a mountain, bred with human women, and fathered a race of giants that ate the world. A text that old, telling a story that big, had already been quoted by an apostle. So the men building the Western canon had a problem. A book the New Testament quoted had to be gotten out of the Bible.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>What Rogan Read on Episode 2379</h2><p>The episode aired September 16, 2025, with Matthew McConaughey across the table. Rogan walked through the core of the Book of the Watchers, the first thirty six chapters of 1 Enoch. Two hundred angels called the Watchers came down on Mount Hermon and swore an oath together, binding each other to the plan. Their leader is named in the text as Semjaza. They took human wives.</p><p>Their children were the Nephilim. 1 Enoch chapter 7 says the giants consumed everything men produced, and when men could no longer feed them, they turned on people, then on animals, then on each other, and drank the blood. McConaughey answered in four words. <em>That sounds like us.</em></p><p>Then Rogan said the line that sent this clip around the internet. Somebody decided it was too crazy, and removed it from the Bible. He did not cite a council. He did not need to. The receipts are already printed in the Bible on your shelf.</p><h2>The New Testament Already Quotes It</h2><p>Open the letter of Jude, second to last book of the New Testament. Verse fourteen reads: Enoch, the seventh from Adam, prophesied of these. Then Jude quotes him word for word. Behold, the Lord comes with ten thousands of his saints, to execute judgment upon all.</p><p>That sentence is 1 Enoch chapter 1, verse 9. Jude names the author, gives his place in the genealogy, and calls the words prophecy. An apostle quoting a book as prophecy is the highest credential a text can carry in the Christian world.</p><p>Jude also borrows the Watchers story itself. Verse six describes the angels who left their proper dwelling and are now kept in everlasting chains under darkness. Second Peter 2:4 repeats it, calling their prison Tartarus. Both passages only make full sense if you have read Enoch, where the archangel Raphael binds the fallen leader Azazel and casts him into darkness until judgment day.</p><div class="pull-quote"><p>Jude did not quote Enoch as folklore. He called it prophecy. The book was in the apostle's hands before it was cut out of yours.</p></div><h2>The Church Fathers Who Called It Scripture</h2><p>Tertullian of Carthage, writing around 200 AD in <em>On the Apparel of Women</em>, Book 1, chapter 3, defended Enoch head on. He knew some Christians were already rejecting it. His answer was simple. Jude quotes it, so it belongs to the Lord, and anything useful for instruction should be kept.</p><p>The Epistle of Barnabas, read in some early churches alongside the New Testament, cites Enoch directly in chapter four. Irenaeus of Lyon and Clement of Alexandria both repeat the Watchers story as history. For the first two centuries of the Church, Enoch sat inside the conversation, quoted by name.</p><p>Then the tide turned. Hilary of Poitiers and Jerome both set the book aside in the fourth century. Jerome noted Jude's quotation and treated it as the reason some people doubted Jude himself. They were willing to put an apostle's letter under suspicion to keep Enoch out.</p><h2>Eleven Copies in a Cave Above the Dead Sea</h2><p>In 1952, Bedouin and archaeologists pulled thousands of fragments out of Qumran Cave Four, cut into the cliffs above the Dead Sea. Among them, the scholar Józef Milik identified eleven Aramaic manuscripts of Enoch, catalogued as 4Q201 through 4Q212. Milik published them in 1976 as <em>The Books of Enoch: Aramaic Fragments of Qumran Cave 4</em>. The fragments are held by the Israel Antiquities Authority in Jerusalem.</p><p>Eleven copies is a library shelf. The community at Qumran stored Enoch beside Genesis, Isaiah and the Psalms, copied it repeatedly, and wrote in its calendar. Some fragments date to the second century BC, older than every Christian council that ever voted on a canon.</p><table><thead><tr><th>Source</th><th>Date</th><th>What it did with Enoch</th></tr></thead><tbody><tr><td>Qumran Cave Four scrolls</td><td>2nd to 1st century BC</td><td>Kept eleven Aramaic copies beside the books of scripture</td></tr><tr><td>Letter of Jude, verse 14</td><td>1st century AD</td><td>Quoted 1 Enoch 1:9 and called it prophecy</td></tr><tr><td>Tertullian, On the Apparel of Women</td><td>c. 200 AD</td><td>Defended it as scripture because Jude quotes it</td></tr><tr><td>Augustine, City of God 15.23</td><td>c. 420 AD</td><td>Admitted Enoch wrote divine things, excluded it for its age</td></tr><tr><td>Ethiopian Orthodox Tewahedo Church</td><td>4th century AD to today</td><td>Reads it in Ge'ez as part of its Bible</td></tr></tbody></table><h2>Ethiopia Never Let It Go</h2><p>While Europe let the book disappear, the Ethiopian Orthodox Tewahedo Church copied it in Ge'ez, the liturgical language of its churches, and kept it in its canon. It is in their Bible today.</p><p>For more than a thousand years, the West had only fragments and quotations. Then in 1773 the Scottish explorer James Bruce came home from Abyssinia with three complete Ge'ez copies. One went to the Bodleian Library in Oxford. Another went to the royal library in Paris. In 1821, the Oxford professor Richard Laurence published the first English translation from Bruce's manuscript. Europe got its lost book back from the one Christian nation that refused to lose it.</p><p>Greek pieces surfaced too. The Akhmim codex, dug from a monk's grave in Upper Egypt in the 1880s, carries the first thirty two chapters in Greek. The Chester Beatty papyri in Dublin hold its closing chapters. Three languages, three continents, one book that kept coming back.</p><h2>Who Decided It Was Too Crazy</h2><p>Augustine of Hippo put the verdict in writing around 420 AD in <em>City of God</em>, Book 15, chapter 23. He conceded that Enoch, seventh from Adam, wrote some divine things, because Jude says so. Then he ruled the books out of the canon for their excessive antiquity. Too old to be trusted. That is the reason on the record.</p><p>The standard defense is that Enoch was never in the Hebrew canon, so there was nothing to remove. Qumran breaks that line. The Jews who stored the scrolls kept Enoch on the same shelf as Isaiah, and the rabbinic canon that excluded it was closed after Jude had already quoted it. The book was in use, quoted, and copied first. The exclusion came later, by committee.</p><p>And look at what the book carries. Fallen angels with names. Forbidden knowledge handed to humans, Azazel teaching metalwork and weapons, Semjaza teaching enchantments. A hybrid bloodline that the Flood was sent to wipe out. That is a history of the world in which the gods came down and interfered. Rogan read it out loud and a movie star said it sounded like us. You can read the full Watchers text yourself in our <a href="/lost-books">Lost Books collection</a> and the <a href="/canon/">Hidden Canon</a>.</p>
 
     <p>Line it up. An apostle quoted it as prophecy. A Church father defended it as scripture. A desert community copied it eleven times. A whole nation kept it in its Bible for sixteen hundred years. On the other side stands one ruling that it was too old, written by men who already knew Jude had quoted it.</p><p>Rogan asked who decided it was too crazy. The bigger question is what they were afraid you would recognize. If two hundred Watchers really came down on Mount Hermon, then their story never ended with the Flood. Genesis 6:4 says the Nephilim were on the earth in those days, and also after. After. So who carried that bloodline forward, and why did the men who cut Enoch out of the Bible leave that one word in?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#000000" />
   <title>Your Field Guide Is On Its Way | Hidden Epoch</title>
-  <meta name="description" content="Your 7 Hidden Books field guide is on its way. While you wait, open the full Hidden Epoch vault." />
+  <meta name="description" content="Your 7 Hidden Books field guide is on its way." />
   <link rel="canonical" href="https://hiddenepoch.com/welcome/" />
   <link rel="icon" type="image/jpeg" href="/assets/logo-mark.jpg" />
   <link rel="apple-touch-icon" href="/assets/logo-mark.jpg" />
@@ -16,7 +16,7 @@
   <meta property="og:site_name" content="Hidden Epoch" />
   <meta property="og:url" content="https://hiddenepoch.com/welcome/" />
   <meta property="og:title" content="Your Field Guide Is On Its Way" />
-  <meta property="og:description" content="Check your inbox for the 7 Hidden Books field guide. While you wait, open the full vault." />
+  <meta property="og:description" content="Check your inbox for the 7 Hidden Books field guide." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,7 +33,7 @@
 
   <style>
     .wl-hero {
-      padding: 120px 24px 8px;
+      padding: 96px 24px 8px;
       max-width: 760px;
       margin: 0 auto;
       text-align: center;
@@ -175,6 +175,15 @@
       line-height: 1.55;
     }
     .wl-terms a { color: var(--gold-dim); }
+    .wl-bonus {
+      font-family: 'EB Garamond', serif;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.5;
+      margin: 14px 0 0;
+    }
+    .wl-bonus strong { color: var(--gold); }
+    .wl-offer-card[hidden] { display: none !important; }
 
     .wl-faq {
       max-width: 760px;
@@ -253,76 +262,70 @@
     (function(){var b=document.getElementById('nav-toggle'),m=document.getElementById('nav-links');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();
   </script>
 
-  <!-- HERO -->
+  <!-- HERO: downloads first, then ONE offer (email audit 2026-12-16: three offers on this page took 1 order from 217 views). -->
   <section class="wl-hero">
     <div class="wl-check">&#10003;</div>
     <div class="wl-eyebrow">You're in</div>
     <h1>Your field guide is on its way.</h1>
-    <p>The download link lands in your inbox within a minute. Check spam if it hides.</p>
+    <p>The download link lands in your inbox within a minute. Check spam if it hides. Or take both files now.</p>
     <div class="wl-backup">
       <a href="/downloads/7-books-vatican-doesnt-want-you-reading.pdf" id="wl-backup-link" download>Field guide</a> &middot;
       <a href="/downloads/books-cut-from-your-bible-timeline.pdf" id="wl-timeline-link" download>The timeline</a>
-      <p class="wl-backup-note">Direct downloads, in case the email is slow.</p>
     </div>
-    <!-- 2026-11-17 Funnel Agent: hero = Maps $9 (the only hosted product that sells, 1 paid in 30d). $3 Watchers hero drew 0 paid 11/15-11/17. Clicks tracked as maps_hero. Kill rule: 0 Maps checkout sessions in 14 days from ~100 welcome sessions = leak is email delivery, not offer. -->
-    <!-- 2026-12-09 Funnel Agent: ladder 25 views / 1 click in 7d. Bridge rewritten to tie the maps to the guide's own subject (lost books), per the tripwire-relevance rule (Coachful: high opt-ins + low take = offer not related enough to the magnet). Read wl_click_ladder 7d vs 1. -->
-    <p style="margin:22px auto 12px; max-width:30em;">Your guide names the books they cut. In 1569 Mercator drew the North Pole from a book that vanished too. A black mountain. Four rivers. A source nobody can find. His map is in this set.</p>
-    <a href="https://buy.stripe.com/5kQdRa2dlc8i26XaTeeZ202" class="btn-gold" id="wl-maps-hero" style="font-size:1rem; padding:14px 32px;">Get the 13 Maps for $9 &rarr;</a>
-    <p class="wl-terms" style="margin-top:8px;">Our best seller. Instant download. Secure checkout by Stripe.</p>
   </section>
 
-  <!-- OFFER LADDER: MAPS $9 FIRST, $3 WATCHERS, CANON (2026-11-17) -->
-  <section class="wl-offer" id="wl-ladder-rest">
-    <div class="wl-offer-card">
+  <!-- ONE OFFER. 50/50 test (2026-12-16): arm "maps" = Mystery Map Collection $9, arm "canon" = Hidden Canon $9.
+       Arm is picked once per browser (localStorage he_ty_arm) and sent to GA4 as offer_arm on wl_view_single / wl_click_single.
+       No JS = Maps. Both arms carry the 48-hour new-reader bonus (Watchers Chart free), enforced in stripe-webhook.js. -->
+  <section class="wl-offer" id="wl-offer">
+    <div class="wl-offer-card" data-arm="maps">
       <img src="/maps/previews/piri-reis.jpg" alt="The Piri Reis map, one of 13 museum maps in the collection" />
       <div>
-        <div class="wl-offer-tag">Our best seller: 3 of our last 5 orders</div>
-        <h2>The guide names the books. These maps show where it happened.</h2>
+        <div class="wl-offer-tag">The guide names the books. The maps kept the record.</div>
+        <h2>13 maps the councils never got to vote on.</h2>
         <p class="desc">
-          Museum maps whose makers knew things their century should not have known. Each one comes with the briefing that shows why.
+          Mercator drew a black mountain at the North Pole from a book that vanished. Piri Reis drew a southern coast three centuries before anyone sailed it. Museum maps whose makers knew things their century should not have known, each with the briefing that shows why.
         </p>
         <ul class="desc" style="margin:0 0 14px 1.1em; padding:0; line-height:1.55;">
-          <li>Piri Reis: a coastline that matches Antarctica under the ice</li>
-          <li>Mercator: the black mountain at the North Pole, and the vanished book behind it</li>
-          <li>The Twelve Tribes: ten tribes deported in 722 BC, still drawn on the map</li>
-          <li>13 maps, 65 print-ready files up to 24 inches, plus the Map Briefings PDF</li>
+          <li>13 maps, 65 print-ready files up to 24 inches</li>
+          <li>The Map Briefings PDF: what each map knew too early</li>
+          <li>Our best seller: 3 of our last 5 orders</li>
         </ul>
         <div class="wl-price-row">
           <span class="wl-price-now">$9</span>
           <span class="wl-price-launch">One payment. Files in your inbox in minutes.</span>
         </div>
-        <a href="https://buy.stripe.com/5kQdRa2dlc8i26XaTeeZ202" class="btn-gold" id="wl-maps-cta" data-select-maps style="font-size:1rem; padding:16px 40px;">Get the 13 Maps for $9 &rarr;</a>
+        <a href="https://buy.stripe.com/fZu00kcRZ6NYaDt4uQeZ20a" class="btn-gold" id="wl-maps-cta" data-select-offer="maps" style="font-size:1rem; padding:16px 40px;">Get the 13 Maps for $9 &rarr;</a>
+        <p class="wl-bonus"><strong>48-hour reader bonus:</strong> order within 48 hours of joining and the Watchers Chart ($3) comes free in the same email.</p>
         <p class="wl-terms">
           Instant PDF delivery. All sales final on instant digital products. See our <a href="/refund/">refund policy</a> and <a href="/terms/">terms</a>. Secure checkout by Stripe.
         </p>
       </div>
     </div>
-  </section>
 
-  <section class="wl-offer">
-    <div class="wl-offer-card">
-      <img src="/assets/welcome/watchers-chart.jpg" alt="Who Were the Nephilim, the Watchers of Genesis 6, printable chart of the fallen angels named in the Book of Enoch" width="800" height="800" />
+    <div class="wl-offer-card" data-arm="canon" hidden>
+      <img src="/canon/cover-card.jpg" alt="The Hidden Canon, 14 books cut from your Bible" />
       <div>
-        <div class="wl-offer-tag">Just the Watchers? One page, $3</div>
-        <h2>Your guide says two hundred angels came down. This chart names every one.</h2>
+        <div class="wl-offer-tag">The guide names seven. This is all fourteen.</div>
+        <h2>The 14 books they cut from your Bible, in one place.</h2>
         <p class="desc">
-          Azazel taught swords. Kokabel taught the stars. Semjaza led them all. The Watchers Chart lays out the two hundred angels who fell on Mount Hermon, rank by rank, with the forbidden skill each one taught humankind and the verse of Enoch that records it. One page. Print it, pin it, trace the whole descent.
+          Enoch, Jubilees, Thomas, Jasher and ten more, each with its manuscript ID and the council that removed it. 90 pages. The guide names the books. The Canon puts them in your hands.
         </p>
+        <ul class="desc" style="margin:0 0 14px 1.1em; padding:0; line-height:1.55;">
+          <li>Fourteen books, with the reason each one was cut</li>
+          <li>Manuscript IDs, so you can check every claim</li>
+          <li>90 pages, PDF, yours to keep</li>
+        </ul>
         <div class="wl-price-row">
-          <span class="wl-price-now">$3</span>
-          <span class="wl-price-launch">Instant PDF. In your inbox within a minute.</span>
+          <span class="wl-price-now">$9</span>
+          <span class="wl-price-launch">One payment. The PDF in your inbox in minutes.</span>
         </div>
-        <a href="https://buy.stripe.com/dRm5kEbNVdcm5j94uQeZ204" class="btn-gold" id="wl-watchers-cta" data-select-watchers style="font-size:1rem; padding:16px 40px;">Get the Watchers Chart for $3 &rarr;</a>
-        <p class="wl-terms">Secure checkout by Stripe. Instant download.</p>
+        <a href="https://buy.stripe.com/3cIbJ2g4bb4e8vl3qMeZ208" class="btn-gold" id="wl-canon-cta" data-select-offer="canon" style="font-size:1rem; padding:16px 40px;">Get the Hidden Canon for $9 &rarr;</a>
+        <p class="wl-bonus"><strong>48-hour reader bonus:</strong> order within 48 hours of joining and the Watchers Chart ($3) comes free in the same email.</p>
+        <p class="wl-terms">
+          Instant PDF delivery. All sales final on instant digital products. See our <a href="/refund/">refund policy</a> and <a href="/terms/">terms</a>. Secure checkout by Stripe.
+        </p>
       </div>
-    </div>
-
-    <!-- 2026-12-12 Funnel Agent: the Canon alone ($13.99) was sold here while the welcome email sells the $27 Library that contains it. One offer, one price (12/09 one-bundle ruling; SendOwl bundle rule: no component above its bundle). Read wl_click_ladder item_id=library 7d vs canon 0. -->
-    <div style="text-align:center; margin-top:32px;">
-      <p style="font-size:1.15rem; margin-bottom:16px;">
-        Your guide names seven books. The Forbidden Library hands you the whole shelf: the Hidden Canon, the Case Files, all 13 Maps, the Watchers Chart and the Reading Order that strings them from Hermon to Nag Hammadi. Five volumes. <s>$45</s> <strong>$27</strong>, one payment.
-      </p>
-      <a href="https://buy.stripe.com/dRm14o8BJ7S2eTJ0eAeZ205" class="btn-gold" id="wl-library-cta" data-select-library style="font-size:1rem; padding:14px 36px;">Open the Library, $27 &rarr;</a>
     </div>
   </section>
 
@@ -331,11 +334,7 @@
     <h3 class="faq-title">Before you ask</h3>
     <div class="faq-item">
       <h4>The email hasn't arrived.</h4>
-      <p>Give it two minutes and check your spam folder. If it still isn't there, use the direct download link above, then reply to any Hidden Epoch email and we'll sort it out.</p>
-    </div>
-    <div class="faq-item">
-      <h4>What's in the Library?</h4>
-      <p>Five volumes. The Hidden Canon: the 14 books cut from your Bible, Enoch, Giants, Jubilees, Jasher, the Gospel of Mary, the Gospel of Judas and eight more, each with its manuscript history. Plus the Classified Case Files, all 13 Mystery Maps, the Watchers Chart and the Reading Order. <a href="/forbidden-library/">See the full shelf.</a></p>
+      <p>Give it two minutes and check your spam folder. If it still isn't there, use the direct download links above, then reply to any Hidden Epoch email and we'll sort it out.</p>
     </div>
     <div class="faq-item">
       <h4>Are refunds available?</h4>
@@ -360,28 +359,36 @@
   </footer>
 
   <script>
-    var wlVariant = 'ladder';
+    var wlVariant = 'single';
+    // 50/50 offer test: Maps vs Canon at $9. One arm per browser.
+    var wlArm = 'maps';
+    try {
+      wlArm = localStorage.getItem('he_ty_arm');
+      if (wlArm !== 'maps' && wlArm !== 'canon') {
+        wlArm = Math.random() < 0.5 ? 'maps' : 'canon';
+        localStorage.setItem('he_ty_arm', wlArm);
+      }
+    } catch (e) { wlArm = 'maps'; }
+    document.querySelectorAll('.wl-offer-card[data-arm]').forEach(function (c) {
+      c.hidden = c.getAttribute('data-arm') !== wlArm;
+    });
     if (typeof gtag === 'function') {
-      gtag('event', 'wl_view_' + wlVariant, { offer_variant: wlVariant });
-      gtag('event', 'generate_lead', {
+      gtag('event', 'wl_view_' + wlVariant, { offer_variant: wlVariant, offer_arm: wlArm });
+      var leadFired = false;
+      try { leadFired = sessionStorage.getItem('he_lead_fired') === '1'; sessionStorage.removeItem('he_lead_fired'); } catch (e) {}
+      if (!leadFired) gtag('event', 'generate_lead', { // the form page already fired it (audit C10)
         form_location: 'lead_magnet',
         lead_magnet: '7_hidden_books',
         source: new URLSearchParams(location.search).get('utm_source') || 'direct',
         campaign: new URLSearchParams(location.search).get('utm_campaign') || 'canon_launch'
       });
     }
-    [['maps_hero', '#wl-maps-hero'], ['watchers', '[data-select-watchers]'],['library', '[data-select-library]'], ['maps', '[data-select-maps]']].forEach(function (p) {
-      var cta = document.querySelector(p[1]);
-      if (!cta) return;
+    document.querySelectorAll('[data-select-offer]').forEach(function (cta) {
       cta.addEventListener('click', function () {
         if (typeof gtag === 'function') {
-          gtag('event', 'wl_click_' + wlVariant, { item_id: p[0], offer_variant: wlVariant });
-          gtag('event', 'select_item', {
-            item_id: p[0],
-            card_location: 'welcome_page',
-            offer_variant: wlVariant,
-            source: 'lead_magnet'
-          });
+          var item = cta.getAttribute('data-select-offer');
+          gtag('event', 'wl_click_' + wlVariant, { item_id: item, offer_variant: wlVariant, offer_arm: wlArm });
+          gtag('event', 'select_item', { item_id: item, card_location: 'welcome_page', offer_variant: wlVariant, offer_arm: wlArm, source: 'lead_magnet' });
         }
       });
     });

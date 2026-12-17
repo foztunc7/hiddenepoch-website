@@ -46,6 +46,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -146,6 +147,48 @@
       </figure>
 
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Fourth-Century Vote Ethiopia Ignored</h2><p>The canon most Western Christians inherit was hammered out at the Synod of Rome in 382, the Council of Hippo in 393, and the Council of Carthage in 397. Athanasius of Alexandria issued his famous Festal Letter in 367 listing 27 New Testament books and leaving Enoch off. That is the moment the door closed in the Mediterranean world.</p><p>Ethiopia was already Christian by then. King Ezana of Aksum converted around 330 AD under the missionary Frumentius, who was consecrated by Athanasius himself. The Ethiopian church predates the canon it was expected to accept.</p><p>Aksum answered to Alexandria on paper but ran its own scriptorium in practice. When Alexandria trimmed the list, Ethiopian scribes kept copying the older, wider corpus in Ge'ez. Enoch stayed in. Jubilees stayed in. 1, 2, and 3 Meqabyan stayed in. Nobody in Aksum sent a signed acceptance back to Carthage.</p><h2>The Garima Gospels Are the Receipt</h2><p>Two illuminated gospel books are kept at the Abba Garima Monastery near Adwa in the Tigray highlands of northern Ethiopia. Radiocarbon testing conducted by Oxford in 2010, published through the Ethiopian Heritage Fund, dated Garima 2 to between 390 and 570 AD and Garima 1 to between 530 and 660 AD.</p><p>That makes Garima 2 a contender for the oldest surviving illustrated Christian manuscript on Earth. Older than the Book of Kells by roughly 400 years. Older than most of what the Vatican Library holds in its Christian collection.</p><p>The monastery is not a museum. It sits on a mountain, is closed to women, and the manuscripts were kept in a wooden chest and handled by monks for sixteen centuries before conservators saw them. The chain of custody is unbroken and local.</p><h2>Enoch Was Quoted in the New Testament and Then Erased</h2><p>The Epistle of Jude, verses 14 and 15, quotes 1 Enoch directly by name. "Behold, the Lord cometh with ten thousands of his saints." That is Enoch 1:9. A canonical New Testament book quotes a book that most Christians no longer own.</p><div class="pull-quote"><p>Europe lost Enoch so completely that when James Bruce carried three Ge'ez copies out of Gondar in 1773, Western scholars had not seen the full text in over a thousand years.</p></div><p>Tertullian defended Enoch as scripture around 200 AD. Origen cited it. Then Augustine, writing City of God around 420 AD, argued it was too ancient to be trusted and the Latin West quietly dropped it. Ethiopia kept reading the same passages Jude quoted, uninterrupted, for the next 1,353 years.</p><h2>What Jubilees and Meqabyan Actually Contain</h2><p>Jubilees retells Genesis and Exodus with a solar calendar of 364 days, names for the wives of the patriarchs, and an angelic hierarchy that Genesis leaves out. Fragments in Hebrew were found at Qumran in Caves 1, 2, 3, 4, and 11, proving Jubilees was scripture-adjacent for Second Temple Jews before it was scripture-adjacent for anyone else.</p><p>1 Meqabyan is not the Maccabees you may have read in a Catholic Bible. It is an entirely separate Ethiopian text about a king named Meqabis of Moab, unrelated to the Hasmonean revolt. Western scholars did not translate it into English in full until the twentieth century.</p><p>The Broader Canon of the Ethiopian Orthodox Church also includes Sirach, the Shepherd of Hermas, and the Ethiopic Book of the Covenant. The numbers vary because Ethiopian tradition counts differently depending on whether you use the "narrower" or "broader" canon, but 81 is the figure the church itself publishes.</p><h2>The Rock-Hewn Churches That Protected the Library</h2><p>At Lalibela, eleven churches were carved downward into solid volcanic tuff during the reign of King Gebre Meskel Lalibela in the late twelfth and early thirteenth centuries. Bete Medhane Alem is the largest monolithic church in the world. Bete Giyorgis is cut in the shape of a cross, forty feet down into the ground.</p><p>These were not chapels. They were vaults. When Ahmad ibn Ibrahim al-Ghazi launched his jihad against Christian Ethiopia between 1529 and 1543, burning monasteries and libraries across the highlands, the rock churches and the manuscripts hidden inside them survived what wood and mud brick did not.</p><p>The Garima manuscripts survived that war. They survived the Italian occupation under Mussolini from 1936 to 1941. They survived the Derg regime. They are still on the mountain.</p><h2>Cush, Aksum, and the African Root of the Story</h2><p>The Hebrew Bible names Cush as the oldest son of Ham, grandson of Noah, and Josephus writes in Antiquities of the Jews 1.6 that the descendants of Cush "are even at this day, both by themselves and by all men in Asia, called Cushites." Classical writers used Aethiopia and Cush interchangeably for the kingdoms south of Egypt.</p><p>Moses married a Cushite woman in Numbers 12:1, and Miriam and Aaron were struck for objecting. The Queen of Sheba, whom Ethiopian tradition calls Makeda, is said in the Kebra Nagast to have borne Solomon a son named Menelik I, founder of the Solomonic dynasty that ruled Ethiopia until Haile Selassie was deposed in 1974.</p><p>The Kebra Nagast, compiled in Ge'ez in the fourteenth century, also claims Menelik brought the Ark of the Covenant to Aksum, where the Church of Our Lady Mary of Zion still claims to keep it under guard by a single monk who never leaves the compound.</p>
 
     <p>The question is not why Ethiopia preserved fifteen books that everyone else discarded. Ethiopia had the older tradition, the older manuscripts, and no reason to trust a synod held two thousand miles away in a language its priests did not speak.</p><p>The question is what the councils at Rome, Hippo, and Carthage saw in Enoch and Jubilees that made cutting them worth the argument. Watchers descending from heaven. A 364-day calendar that does not match the liturgical year Rome imposed. Angelic names Rome did not authorize. A version of Genesis with more detail than the version we kept.</p><p>Ethiopia has been reading the uncut version in stone churches every week for sixteen centuries. What do the monks at Abba Garima know that your pastor does not?</p>
@@ -182,50 +225,11 @@
 </section></div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF, the texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I</strong>, Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <div class="affiliate-block" style="margin-top: 3em; padding: 28px 32px; background: #0a0805; border-left: 3px solid #D4AF37;">
@@ -264,5 +268,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The Acts of John, a second-century book about the apostle John, records that John ordered the bedbugs in his bed at a deserted roadside inn to leave for the night, and at dawn his disciples opened the door and found a vast crowd of them waiting at the threshold until John called them back. The Church that kept the Gospel of John condemned this book as heretical at the Second Council of Nicaea in 787.</p><p>The bedbugs are only the start. The same book gave the Church its most famous image of John, the chalice with a serpent rising out of it. They kept the miracle they could paint on altars. The bedbugs went into the fire with the rest of the book, and so did what John said the bedbugs proved.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Book That Tells It</h2><p>The Acts of John was written in the second century, in the generation after the apostles died. Church writers tied it to a man named Leucius Charinus, who presents himself as one of John's traveling companions. It is one of the oldest stories about John outside the New Testament, and it reads like an eyewitness diary.</p><p>The book was still being read hundreds of years later. Around 447, Pope Leo I wrote against the apocryphal acts that circulated under the apostles' names. In the ninth century, Photius, Patriarch of Constantinople, read the Leucian Acts and summarized them in his Bibliotheca, codex 114. Three centuries of Church leaders knew this book by name. It kept moving through the hands of believers anyway.</p><p>The text survived in scattered Greek manuscripts, and the bedbug chapter came through intact. Scholars number it chapters 60 and 61. You can read more of what was cut from the canon in our <a href="/lost-books">lost books collection</a>.</p><h2>Midnight at the Empty Inn</h2><p>John is traveling back to Ephesus with his disciples. On the first day of the journey they stop at a deserted inn. The innkeeper is gone. There is one bed in the place.</p><p>The disciples spread their cloaks on the bed for John and take the floor themselves. Around midnight, John cannot sleep. The bed is crawling with bedbugs, and they will not let him rest.</p><p>So John speaks to them, in front of everyone. His words, as the book records them: "I say to you, O bugs, behave yourselves, one and all, and leave your home for this night and remain quiet in one place, and keep your distance from the servants of God."</p><p>The disciples laugh. John says nothing more. He rolls over and sleeps through the rest of the night undisturbed.</p><h2>The Crowd at the Threshold</h2><p>At dawn, three men wake before John. The reel names them as Byrrhus and Andronicus, plus the narrator himself, the man writing it all down. They get up and go to the door of the room.</p><p>They open it. Standing at the threshold is a vast crowd of bedbugs, gathered in one place, exactly where John told them to wait. They had held that position all night.</p><p>The disciples wake John so he can see it. John sits up, looks at the bugs, and gives a second command: "Since you have behaved yourselves and obeyed my rebuke, go back to your place." The bugs move. They climb the frame of the bed, cross into the wood and disappear.</p><p>A man speaks, an insect swarm listens, and it obeys him twice. That is the miracle exactly as the book records it.</p><h2>What John Said It Meant</h2><p>John does not leave it there. He turns to his disciples and tells them what they have just seen, and this is the line that matters.</p><div class="pull-quote"><p>"This creature heard the voice of a man and kept to itself and was quiet and did not trespass. But we, who hear the voice and commandments of God, disobey and are light-minded. And for how long?"</p></div><p>Read that again. John is saying that obedience to a spoken word is built into creation, and that bedbugs are better at it than believers. He is saying the voice of a man who walks with God carries real authority over the natural world, available right now, at an inn, at midnight, over something as small as an insect.</p><p>That is a dangerous teaching for an institution. A believer who takes it seriously has no need for a mediator to make the world obey. The voice itself does the work.</p><h2>Burned at Nicaea, Mined for Miracles</h2><p>In 787, the bishops gathered at the Second Council of Nicaea read passages from the Acts of John aloud, condemned the book as heretical and ruled that it was fit for the fire. Nobody was to copy it again. Their official target was the book's portrait of Jesus, a Christ who changes shape and whose body is sometimes solid and sometimes immaterial.</p><p>Yet the Church never let go of the John these stories built. The most famous John miracle in Christian art is the poisoned cup. A pagan priest of Ephesus named Aristodemus hands John a cup of poison, John blesses it, the poison leaves the cup as a serpent, and John drinks it unharmed. That is why statues and paintings across Europe show John holding a chalice with a snake rising from it.</p><p>That poison story comes out of the same Leucian tradition the council burned. It passed into the Latin collections of apostle legends and onto altarpieces and cathedral walls. The council condemned the source and kept the image.</p><table><thead><tr><th>Story from the Acts of John tradition</th><th>What it teaches</th><th>What the Church did with it</th></tr></thead><tbody><tr><td>The poisoned cup at Ephesus</td><td>God protects John from harm</td><td>Kept. Became John's official symbol, the chalice and serpent, painted across Europe.</td></tr><tr><td>The bedbugs at the inn</td><td>A man's spoken word commands creation</td><td>Buried. Condemned with the whole book in 787.</td></tr><tr><td>The shape-shifting Christ</td><td>Jesus appears in many forms to different disciples</td><td>Burned. Named by the council as the reason for the ban.</td></tr><tr><td>John's own death in a grave he ordered dug</td><td>John chooses the hour he leaves</td><td>Absorbed. Became the tomb tradition at Ephesus.</td></tr></tbody></table><p>Look at the pattern in that table. Stories that make John a protected saint were kept. Stories that hand ordinary believers power were cut.</p><h2>The Tomb at Ephesus</h2><p>The Acts of John ends with John at Ephesus. He tells his disciples to dig a trench, lies down in it, prays and gives up his spirit. The Church kept that ending too. A shrine grew over the spot, and in the sixth century the emperor Justinian built the great Basilica of St. John over it, on Ayasuluk Hill in what is now Selçuk, Turkey. Its ruins still stand there today, with John's tomb marked at the center.</p><p>Pilgrims came to that tomb for centuries. Medieval travelers wrote that a fine dust rose from the grave every year on his feast day, and that it healed the sick. The same Church that burned the book built a basilica over its final chapter and sent pilgrims to collect dust from the floor.</p><p>Three receipts, one direction. The council of 787 condemned the text. The chalice and serpent made its poison story the face of John. The basilica at Selçuk stands over the grave its last chapter describes. They took what they could use. Find the rest of what they cut in <a href="/forbidden-library/">the Forbidden Library</a>.</p>
 
     <p>Go back to the inn. A swarm of insects waited all night at a door because a man told them to. When it was over, John asked his disciples one question: why does a bedbug obey the voice of a man faster than believers obey the voice of God?</p><p>That question was in the book the bishops burned in 787. The cup stayed. The tomb stayed. The question went into the fire. So here it is again, after twelve hundred years: if bugs obeyed John, what were we supposed to be able to do, and who decided we should never find out?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -262,5 +266,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

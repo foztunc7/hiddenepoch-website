@@ -43,6 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -175,6 +176,48 @@
       </figure>
 
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Tablet Has a Catalog Number</h2><p>The artifact is called the Atrahasis Epic, Tablet I. The British Museum's primary copy is registered under the K series from the Kuyunjik collection, excavated from the ruins of Nineveh in the 1850s under Austen Henry Layard and Hormuzd Rassam.</p><p>The colophon on the tablet names its scribe, Ku-Aya, and dates the copy to the reign of Ammi-saduqa of Babylon, roughly 1646 to 1626 BCE. The composition itself is older, with scholars including Wilfred G. Lambert and Alan Millard dating the original text to around 1700 BCE in their 1969 Oxford edition titled Atra-hasis: The Babylonian Story of the Flood.</p><p>The Genesis creation account, by contrast, is dated by mainstream biblical scholars including Richard Elliott Friedman to the Priestly source composed during or after the Babylonian Exile, roughly 550 BCE. That gap is not disputed. It is arithmetic.</p><h2>The Recipe Is Explicit</h2><p>Tablet I of Atrahasis opens with the Igigi gods, the working caste, going on strike after being forced to dig the Tigris and Euphrates irrigation canals for forty years. They burn their tools. They surround the house of Enlil.</p><p>The solution is proposed by Enki, god of Eridu, and executed by the mother goddess Ninmah, also called Nintu or Mami. The text specifies the ingredients. Clay is mixed with the flesh and blood of a slaughtered god named We-ila in the Atrahasis, and named Kingu in the parallel account preserved in the Enuma Elish, Tablet VI, held in the same British Museum collection.</p><p>The purpose stated in lines 190 through 197 of Tablet I is unambiguous. Humans are manufactured to bear the toil of the gods. Not to worship. Not to inherit. To dig.</p><h2>The Eridu Genesis Uses the Same Template</h2><p>Before Atrahasis, there was the Eridu Genesis, reconstructed by Assyriologist Thorkild Jacobsen in his 1981 paper published in the Journal of Biblical Literature, Volume 100. The surviving tablet, cataloged as CBS 10673 at the University of Pennsylvania Museum of Archaeology and Anthropology in Philadelphia, dates to around 1600 BCE and preserves a composition that originates several centuries earlier.</p><p>The sequence in the Eridu Genesis is fixed. Creation of humans. Establishment of cities. Divine displeasure. A flood. A survivor warned by a friendly god who builds a boat. That survivor is named Ziusudra.</p><p>The identical sequence appears in Genesis 1 through 9. Creation. Cities descended from Cain. Divine displeasure. Flood. A survivor named Noah warned by his god who builds a boat. The template is not similar. It is the same document with different theological branding.</p><div class="pull-quote"><p>Humans were engineered from clay and the blood of an executed god to dig canals. That sentence is on a tablet in London. It has been there since 1872.</p></div><h2>George Smith Read It Out Loud in 1872</h2><p>On December 3, 1872, at a meeting of the Society of Biblical Archaeology in London, a self-taught Assyriologist named George Smith read a paper announcing that he had translated a Babylonian flood account from tablets held at the British Museum. The audience included Prime Minister William Gladstone.</p><p>Smith's discovery, published in 1876 in his book The Chaldean Account of Genesis, laid out the parallels between the Mesopotamian material and the Hebrew Bible. The Daily Telegraph funded his return expedition to Nineveh, where he recovered additional fragments of the Gilgamesh Epic, Tablet XI, containing the flood narrative that mirrors Genesis 6 through 9.</p><p>Smith died of dysentery in Aleppo in 1876 at age 36. The tablets stayed in London. The academic conversation moved into specialist journals, read by a few hundred people who already knew. The pulpit conversation was never allowed to start.</p><h2>What the Priestly Redactors Changed</h2><p>The edits from Atrahasis to Genesis 1 are structural. Multiple gods become one god. The workforce motive becomes a dominion motive. The divine blood component vanishes and is replaced by the breath of Yahweh in Genesis 2:7.</p><p>The clay remains. The Hebrew word adamah, meaning ground or red earth, is the material from which adam is formed in Genesis 2:7. The Sumerian word for the same substance in the Atrahasis creation scene is tit, clay from the Apsu. Same recipe. Sanitized ingredient list.</p><p>The slaughtered-god element is what disappears. The Atrahasis text names the sacrifice. The Enuma Elish names Kingu, consort of Tiamat, whose blood is drained by the Anunnaki council under Marduk's supervision. Genesis retains no divine casualty in its creation scene. The god who dies to make humans was edited out.</p><h2>Why You Were Never Told</h2><p>The 1902 Bible-Babel controversy, triggered by Friedrich Delitzsch's lectures to Kaiser Wilhelm II, forced a public debate about Mesopotamian parallels. The German Protestant establishment pushed back hard. Delitzsch was accused of undermining scriptural authority.</p><p>The compromise position that emerged in seminary curricula treats the parallels as background influence rather than direct source material. That phrase was built to do a job. Background influence does not reproduce a five-beat sequence in the same order, does not carry over the same clay, does not hand the same survivor the same boat and the same flood. Copying does. The framing is preserved in most contemporary study Bibles, including the Oxford Annotated and the HarperCollins Study Bible, which acknowledge the connection in footnotes without foregrounding the recipe. A footnote is where you file a fact you have already decided the reader will not follow.</p><p>The tablets remain accessible. The British Museum's online collection database lists Atrahasis fragments under registration numbers including K.3399 and K.8562. You can request to view them. You can read the translation in Stephanie Dalley's Myths from Mesopotamia, published by Oxford University Press in 1989, still in print.</p>
 
     <p>The tablet was catalogued in 1876. The parallels were published the same year. The academic community absorbed the finding. The devotional community was never told. Call that an accident if you want. Accidents do not hold their shape for 149 years across every seminary, every study Bible and every pulpit on the planet. Something has to keep choosing it, decade after decade, and something has.</p><p>The question is not whether the Atrahasis predates Genesis. The date is settled. The question is what else was in the original recipe that the redactors decided you did not need to know. Kingu's blood is one deletion. What are the others still sitting in Cabinet K at Great Russell Street, waiting for someone to ask the right question?</p>
@@ -210,50 +253,11 @@
 </section></div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF, the texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I</strong>, Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <div class="affiliate-block" style="margin-top: 3em; padding: 28px 32px; background: #0a0805; border-left: 3px solid #D4AF37;">
@@ -293,5 +297,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

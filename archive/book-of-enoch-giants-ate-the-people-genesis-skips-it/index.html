@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The Book of Enoch says the giants fathered by the fallen Watchers ate all of mankind's food. When people could no longer feed them, the giants turned on mankind and ate the people. First Enoch chapter 7 records the cannibalism, the blood-drinking and the slaughter of birds, beasts, reptiles and fish. Genesis 6:4 names the same giants, the Nephilim, and leaves out every word of it.</p><p>The whole story sits in that gap. One text tells you exactly why the world had to drown. The other gives you a single verse and moves on. Two thousand years ago scribes copied the longer account in Aramaic and hid it in the caves at Qumran. The Ethiopian Church has kept reading it ever since.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>What First Enoch Chapter 7 Actually Says</h2><p>The passage is short, and it is brutal. In R.H. Charles's 1912 English translation from the Ethiopic, the women bear great giants whose height is three thousand ells. Then the giants consume all the acquisitions of men. When men can no longer sustain them, the giants turn against them and devour mankind.</p><p>It gets worse from there. The giants sin against birds, beasts, reptiles and fish. They devour one another's flesh, and they drink the blood. The next line says the earth itself lays accusation against the lawless ones. The planet files the charge.</p><p>Chapter 9 picks up the sentence. Michael, Uriel, Raphael and Gabriel look down from heaven and see much blood being shed upon the earth. They carry the cry of the dead souls to the Most High. The Flood starts here, as a murder report delivered to God.</p><h2>Two Hundred Watchers on Mount Hermon</h2><p>Chapter 6 names the conspirators. Two hundred Watchers descend in the days of Jared onto the summit of Mount Hermon. Their leader is Semjaza, and he makes them swear an oath and bind themselves by mutual curses so none of them can back out. Enoch lists his lieutenants by name.</p><p>Enoch is the right man to record it. He is the son of Jared, the father of Methuselah and the great-grandfather of Noah. Genesis 5:24 says he walked with God and then was not, because God took him. The man who left the earth alive is the man who wrote down what the Watchers did to it.</p><p>Chapter 8 adds the technology transfer. Azazel teaches men to make swords, knives, shields and breastplates. Others teach sorcery, root-cuttings and the signs of the stars. The giants are the pressure on mankind, and the weapons spread the violence through it.</p><h2>Genesis 6:4 Is One Sentence With the Blood Cut Out</h2><p>Now open Genesis. Chapter 6, verse 4 in the King James reads: there were giants in the earth in those days, and also after that, when the sons of God came in unto the daughters of men, and they bare children to them, the same became mighty men which were of old, men of renown. That is everything Genesis says about the giants before the Flood.</p><p>Mighty men. Men of renown. Genesis remembers the giants as famous. Enoch remembers them as man-eaters. Same event, same fathers, same offspring, and the Genesis editor kept only the press release.</p><div class="pull-quote"><p>Genesis calls them men of renown. Enoch says they ate the people. One of those is a eulogy.</p></div><table><thead><tr><th>Detail</th><th>First Enoch (chapters 6 to 10)</th><th>Genesis (chapter 6)</th></tr></thead><tbody><tr><td>Who came down</td><td>200 Watchers, led by Semjaza, on Mount Hermon</td><td>"Sons of God", unnamed, no number, no place</td></tr><tr><td>The offspring</td><td>Giants three thousand ells tall</td><td>Nephilim, "mighty men, men of renown"</td></tr><tr><td>What the giants did</td><td>Ate all the food, then ate mankind, then ate each other and drank the blood</td><td>Nothing recorded</td></tr><tr><td>Who cried out</td><td>The earth itself, carried to heaven by four archangels</td><td>Nobody</td></tr><tr><td>Why the Flood came</td><td>To wipe out the giants and the Watchers' corruption</td><td>"The wickedness of man was great in the earth"</td></tr></tbody></table><p>Genesis 6:13 has God telling Noah that the earth is filled with violence through them. Read that next to Enoch 7 and the pronoun changes weight. The violence filling the earth has a source, and Enoch names it by height.</p><h2>The Qumran Caves Kept the Uncut Version</h2><p>The longer account is older than the objection to it. Aramaic fragments of First Enoch came out of Cave 4 at Qumran, among the Dead Sea Scrolls, catalogued as 4Q201 to 4Q212. J.T. Milik published them in 1976 in <em>The Books of Enoch: Aramaic Fragments of Qumran Cave 4</em>, and he dated the earliest copies to the second century BC.</p><p>The same caves held a second giant text. The Book of Giants fragments, catalogued among them as 4Q530 to 4Q532, give the giants names and nightmares. Two of them, Ohya and Hahya, dream of a coming destruction and send to Enoch for the meaning. You can read the full story in our breakdown of the <a href="/lost-books">lost books</a>.</p><p>The community that copied the Bible at Qumran copied Enoch beside it, in the language Jesus spoke. The Israel Antiquities Authority in Jerusalem holds those fragments today. The uncut version was on the shelf before the shorter one won.</p><h2>Ethiopia Never Let It Go</h2><p>The Ethiopian Orthodox Tewahedo Church keeps First Enoch in its canon, complete, in Ge'ez. The Scottish explorer James Bruce brought copies out of Ethiopia in 1773, and they ended up in the Bodleian Library in Oxford and the royal library in Paris. Richard Laurence published the first English translation in 1821.</p><p>The Western church let the book drop out of use. One branch of the faith set it aside, and the oldest unbroken Christian kingdom in Africa kept reading it aloud. One of those two traditions had a reason to stop reading.</p><p>The New Testament never stopped reading it either. Jude 1:14-15 quotes Enoch 1:9 word for word and names Enoch as the seventh from Adam. An apostolic letter cites the book that Western Bibles later dropped. We set the full text next to the canon in <a href="/canon/">The Canon</a>.</p><h2>The Flood Came for Them</h2><p>Genesis says the Flood came for the sin of men. Enoch 10 says something sharper. Gabriel is sent against the children of the Watchers to set them against one another, so they destroy each other in battle. Raphael binds Azazel hand and foot and casts him into the darkness. Michael binds Semjaza for seventy generations.</p><p>Every judgment in Enoch lands on the Watchers and their sons. Mankind in Enoch is the victim crying out from the ground. Genesis takes that victim and makes it the defendant.</p><p>The Bible kept a trace of the cover-up. In Numbers 13:32 the spies come back from Canaan calling it a land that eats up its inhabitants. One verse later they say they saw the Nephilim there, and next to them the spies felt like grasshoppers. The eating and the giants sit side by side again, in canon, for anyone who reads the two verses together.</p>
 
     <p>So there are two records of the same catastrophe. One names two hundred conspirators, a mountain, a leader, an oath, a body count and a menu. The other names nobody and calls the giants men of renown. Genesis kept the giants and threw out the reason God had to drown the world.</p><p>That leaves the question the Ethiopian Church never had to ask. If the Flood was sent to wipe out what the Watchers fathered, Genesis 6:4 still says they were on the earth "also after that." Somebody survived the water. Who did they eat next?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

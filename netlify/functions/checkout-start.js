@@ -21,6 +21,7 @@ const crypto = require("crypto");
 
 const FROM = "Hidden Epoch <noreply@hiddenepoch.com>";
 const REPLY_TO = "foztunc97@gmail.com";
+const AUDIENCE_ID = "3b01a591-ab63-4933-8603-58e80ad68b32";
 
 // Every reminder subject, exported so the webhook cancels only these.
 const STAGES = [
@@ -36,6 +37,7 @@ const LINKS = {
   "4gMdRa9FN2xIdPFe5qeZ207": "canon",
   "7sY5kE05d6NYcLBaTeeZ201": "case_files",
   "5kQdRa2dlc8i26XaTeeZ202": "maps",
+  fZu00kcRZ6NYaDt4uQeZ20a: "maps", // Maps $9 with the optional Hidden Canon $9 order bump (2026-12-16)
   dRm5kEbNVdcm5j94uQeZ204: "watchers",
 };
 
@@ -43,6 +45,25 @@ const LINKS = {
 // shared design in scripts/email_kit.py). Three per product, {{BUY_URL}} filled per recipient.
 const TEMPLATES = require("./email_templates.json");
 const PRODUCTS = TEMPLATES.cart;
+
+// Signed one-click unsubscribe, same derivation as subscribe.js and scripts/email_kit.py unsub_token.
+function unsubUrl(email, apiKey) {
+  const key = crypto.createHash("sha256").update(`unsub:${apiKey}`).digest();
+  const t = crypto.createHmac("sha256", key).update(email).digest("hex").slice(0, 32);
+  return `https://hiddenepoch.com/.netlify/functions/unsubscribe?e=${encodeURIComponent(email)}&t=${t}`;
+}
+
+// True when this address opted out (list contact with unsubscribed=true): schedule nothing.
+async function optedOut(apiKey, email) {
+  try {
+    const r = await fetch(`https://api.resend.com/audiences/${AUDIENCE_ID}/contacts/${encodeURIComponent(email)}`, {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    return r.ok && (await r.json()).unsubscribed === true;
+  } catch {
+    return false;
+  }
+}
 
 function buyUrl(code, email, stage) {
   const u = new URL(`https://buy.stripe.com/${code}`);
@@ -58,6 +79,7 @@ async function schedule(apiKey, email, productKey, code) {
   const family = productKey.replace(/_24$/, "");
   const idBase = crypto.createHash("sha256").update(`${email}|${family}|${day}`).digest("hex").slice(0, 32);
   const now = Date.now();
+  const unsub = unsubUrl(email, apiKey);
   const results = [];
   for (const { stage, delayH } of STAGES) {
     const e = product[stage - 1];
@@ -73,7 +95,8 @@ async function schedule(apiKey, email, productKey, code) {
         to: [email],
         reply_to: REPLY_TO,
         subject: e.subject,
-        html: e.html.split("{{BUY_URL}}").join(buyUrl(code, email, stage)),
+        html: e.html.split("{{BUY_URL}}").join(buyUrl(code, email, stage)).split("{{UNSUBSCRIBE_URL}}").join(unsub),
+        headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
         scheduled_at: new Date(now + delayH * 3600e3).toISOString(),
         tags: [{ name: "flow", value: "cart_reminder" }, { name: "product", value: productKey }],
       }),
@@ -102,6 +125,7 @@ exports.handler = async (event) => {
   if (!EMAIL_RE.test(email) || !productKey) return { statusCode: 400, body: "Bad request" };
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { statusCode: 500, body: "Server misconfigured" };
+  if (await optedOut(apiKey, email)) return { statusCode: 200, body: "ok" };
   const statuses = await schedule(apiKey, email, productKey, code);
   console.log(`checkout-start ${productKey} scheduled ${statuses.join(",")}`);
   return { statusCode: 200, body: "ok" };

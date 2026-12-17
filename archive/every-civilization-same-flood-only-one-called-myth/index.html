@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Every major civilization on Earth wrote down the same flood, and it follows the same outline every time. A god warns one man. He builds a sealed vessel. He saves his family, and water covers everything. Sumer called him Ziusudra. Babylon called him Utnapishtim. Israel called him Noah, India called him Manu, and Greece called him Deucalion. Only one thing got filed under myth, and it was the flood itself.</p><p>That filing system is the trick. Textbooks put Noah on the religion shelf and every other flood on the folklore shelf, so no single shelf ever holds all of them at once. Lay them on one table and they stop reading like stories. They read like witness statements from people who never met, all describing the same night.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Oldest Copy Sits in Philadelphia</h2><p>The earliest written flood is Sumerian, and it is older than Genesis by more than a thousand years. A clay tablet excavated at Nippur, catalogued as CBS 10673 at the Penn Museum in Philadelphia and dated to around 1600 BCE, tells how the god Enki speaks through a wall to Ziusudra, king of Shuruppak. Ziusudra builds a huge boat. The storm runs seven days and seven nights. When it clears, he opens a window and the sun comes in.</p><p>Modern scholars file Ziusudra as a character in a tale. The Sumerians filed him as a king. A copy of the Sumerian King List in the Ashmolean Museum in Oxford names him as the last ruler of Shuruppak before the line "then the flood swept over." The Babylonian priest Berossus repeated the same man as Xisuthros in the third century BCE. That makes three records across fourteen hundred years, and all three treat him as a man who ruled a real city.</p><h2>Tablet Eleven Made a Museum Assistant Tear Off His Clothes</h2><p>In 1872 George Smith, a self-taught assistant at the British Museum, was sorting tablets from the library of the Assyrian king Ashurbanipal at Nineveh. He read a fragment now catalogued as K.3375, the eleventh tablet of the Epic of Gilgamesh, and found a ship resting on a mountain and a bird sent out to look for dry land. Smith leapt up and began pulling off his clothes, a scene E. A. Wallis Budge later set down in the museum's own history. On 3 December 1872 Smith read the tablet to the Society of Biblical Archaeology, with Prime Minister William Gladstone in the audience.</p><p>The match with Genesis runs line for line. The god Ea warns Utnapishtim through a reed wall. Utnapishtim seals his boat with pitch, loads his family and the animals, and rides out the storm. The boat grounds on Mount Nimush, and he releases a dove, a swallow and a raven. Noah's ark grounds on the mountains of Ararat, and Noah releases a raven and a dove. Same warning, same pitch, same birds.</p><p>Assyriologists answered by declaring that Genesis borrowed from Babylon. That claim covers two neighbors on one river system and stops at the border. It cannot reach a fish in India, a chest in Greece, or a drowned race of wooden people in Guatemala. Babylon itself credited the story to an older Sumerian king. Every copy points further back, and the trail ends at an event.</p><h2>A Fish in India, a Chest in Greece</h2><p>India's version sits in the Shatapatha Brahmana, a Sanskrit ritual text from the first millennium BCE. Manu is washing his hands when a small fish swims into them and asks to be raised. In return it warns him that a flood is coming to carry away every living creature. Manu builds a ship, ties it to the fish's horn, and is towed to a northern mountain. The text names the slope where he came down Manu's Descent.</p><p>Greece's version is preserved in the Bibliotheca of Apollodorus and in Book One of Ovid's Metamorphoses. Zeus decides to drown the men of the Bronze Age. The Titan Prometheus warns his own son, Deucalion, who builds a chest, stocks it, and climbs in with his wife Pyrrha. They float nine days and nine nights and come to rest on Mount Parnassus. Afterward they throw stones over their shoulders, and the stones rise as a new people.</p><p>Five cultures. Five languages. One report.</p><table><thead><tr><th>Source</th><th>Survivor</th><th>Who Warned Him</th><th>Vessel</th><th>Where It Ended</th></tr></thead><tbody><tr><td>Eridu Genesis tablet, Penn Museum (c. 1600 BCE)</td><td>Ziusudra</td><td>Enki</td><td>Great boat</td><td>Sun returns after seven days</td></tr><tr><td>Gilgamesh Tablet XI, British Museum (7th century BCE copy)</td><td>Utnapishtim</td><td>Ea</td><td>Boat sealed with pitch</td><td>Mount Nimush</td></tr><tr><td>Genesis 6 to 9</td><td>Noah</td><td>Yahweh</td><td>Ark sealed with pitch</td><td>Mountains of Ararat</td></tr><tr><td>Shatapatha Brahmana 1.8.1</td><td>Manu</td><td>A fish</td><td>Ship towed by the fish</td><td>Northern mountain</td></tr><tr><td>Apollodorus, Bibliotheca 1.7.2</td><td>Deucalion</td><td>Prometheus</td><td>Sealed chest</td><td>Mount Parnassus</td></tr></tbody></table><h2>China Remembered the Cleanup</h2><p>China's flood has no single boat because China recorded what came after the water. The Book of Documents says the flood rose over the hills and swamped the heavens. The engineer Gun spent nine years trying to dam it and failed. His son Yu spent thirteen years cutting channels and draining the land, and he passed his own front gate three times without going inside. Yu went on to found the Xia, China's first dynasty.</p><p>The receipt is cast in bronze. The Bin Gong Xu, a Western Zhou ritual vessel dated to around 900 BCE and held at the Poly Art Museum in Beijing, opens its inscription with Heaven commanding Yu to spread the soil, cut through the mountains and dredge the rivers. It is the oldest written mention of Yu, and it treats the flood as history.</p><div class="pull-quote"><p>A river floods every spring. A river does not pick one man, warn him in advance, and tell him to seal a boat.</p></div><h2>The Americas and Australia Were Never in the Room</h2><p>The K'iche' Maya kept their flood in their own book of creation. The Popol Vuh, preserved in the Francisco Ximénez manuscript at the Newberry Library in Chicago, says the gods made a race of wooden people who forgot their makers. A great flood came down on them, with a black rain falling day and night, and that world ended.</p><p>In the Andes, the creator Viracocha drowned a race of giants in a flood the Inca called unu pachakuti, the world overturned by water, and the survivors emerged at Lake Titicaca. Juan de Betanzos wrote the account down in the 1550s from Inca nobles in Cusco, a lineage that carried it long before any Spanish ship reached the coast.</p><p>Australia is the hardest receipt to wave away. In 2016 the linguist Nicholas Reid and the geographer Patrick Nunn published a study in Australian Geographer matching Aboriginal stories from 21 places around the coast to the drowning of the continental shelf. The stories describe coastlines that sit underwater today, and the sea-floor maps confirm them. Some of those memories run back more than 7,000 years. Missionaries did not carry bathymetric charts.</p><h2>Rivers Do Not Send Warnings</h2><p>The last defense on the textbook shelf is that rivers flood everywhere, so everyone wrote about a flood. The Euphrates floods. The Ganges floods. The Yellow River floods. A river flood explains wet fields. It cannot explain a warning delivered to one man before the water came, a vessel sealed against it, and a new human line started afterward on a mountain. That exact structure repeats on the Euphrates, on the Ganges and in Greece.</p><p>The ground holds an event big enough to match. At the end of the last Ice Age the oceans rose roughly 120 meters. Meltwater Pulse 1A, about 14,500 years ago, lifted the seas some 16 to 20 meters in a few centuries, and the Younger Dryas struck around 12,900 years ago. Whole coastlines where people lived went under. Our <a href="/canon/">Canon</a> traces how the Genesis editors handled the oldest of these memories, and the <a href="/lost-books">Lost Books</a> collection covers what the Book of Enoch says about the Watchers and why the water was sent.</p>
 
     <p>Strip out the names and every version answers to the same outline. Someone knew before the water came. Someone chose who would survive. Someone told them to seal the vessel and bring the animals. Sumer said Enki. Babylon said Ea. India said a fish with a horn. Greece said a Titan who had already been punished once for helping humans.</p><p>Five warners, one warning, carried by cultures that shared no language. The textbooks gave each of them a different shelf so nobody would ask the obvious question. Who was doing the warning, and why did they save only one family every time? Tell us which version you think is the original.</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -262,5 +266,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

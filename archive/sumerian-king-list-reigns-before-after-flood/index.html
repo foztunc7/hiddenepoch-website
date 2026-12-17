@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The Sumerian King List records eight kings who ruled Sumer for a combined 241,200 years before the Flood, with single reigns of 28,800, 36,000 and 43,200 years. After the Flood the reigns collapse in stages: 1,200 years for Jushur of Kish, 126 for Gilgamesh of Uruk, and 56 for Sargon of Akkad. The best-preserved copy is the Weld-Blundell Prism in the Ashmolean Museum in Oxford. It marks the break with one line: "Then the Flood swept over."</p><p>The scribes put that line there on purpose. Copy after copy kept the same break in the same place, from Nippur to Larsa, for centuries. The kings' lifespans changed on the far side of the water, and the state wrote down the change.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Prism in Oxford</h2><p>The Weld-Blundell Prism, catalogued as WB 444, is a four-sided block of baked clay about twenty centimetres tall. Each face carries two columns of dense cuneiform. It is the most complete single copy of the king list known.</p><p>Herbert Weld Blundell acquired it in 1922 and gave it to the Ashmolean. Its provenance traces to Larsa in southern Iraq. Stephen Langdon of Oxford published the text in 1923.</p><p>A scribe wrote it around 1800 BC, during the dynasty of Isin. The list runs up to his own day, ending with King Sin-magir. This is a working state document, kept current to the reign it was written under.</p><p>Oxford holds one copy among many. Fragments of the same list dug out of Nippur sit in the Penn Museum in Philadelphia. Different cities, different hands, the same kings and the same break at the Flood.</p><h2>Eight Kings, 241,200 Years</h2><p>The prism opens with the moment kingship came down from heaven. "After the kingship descended from heaven, the kingship was in Eridu." Eridu is the oldest city in southern Mesopotamia, and the list puts the first throne there.</p><p>Alulim of Eridu reigned 28,800 years. Alalngar reigned 36,000. En-men-lu-ana of Bad-tibira reigned 43,200, the longest reign the list records.</p><p>The kingship then moves through five cities: Eridu, Bad-tibira, Larak, Sippar and Shuruppak. Dumuzi the shepherd gets 36,000 years. En-men-dur-ana of Sippar gets 21,000. Ubara-Tutu of Shuruppak, the last king before the water, gets 18,600.</p><p>Add the eight reigns and you get 241,200 years. Then the scribe writes the line that splits the history of the world in two.</p><table><thead><tr><th>Position on the list</th><th>King and city</th><th>Reign recorded</th></tr></thead><tbody><tr><td>Before the Flood</td><td>Alulim of Eridu</td><td>28,800 years</td></tr><tr><td>Before the Flood</td><td>En-men-lu-ana of Bad-tibira</td><td>43,200 years</td></tr><tr><td>Before the Flood</td><td>Ubara-Tutu of Shuruppak</td><td>18,600 years</td></tr><tr><td>First after the Flood</td><td>Jushur of Kish</td><td>1,200 years</td></tr><tr><td>Early Kish</td><td>Etana, "who ascended to heaven"</td><td>1,500 years</td></tr><tr><td>Uruk</td><td>Gilgamesh</td><td>126 years</td></tr><tr><td>Akkad</td><td>Sargon</td><td>56 years</td></tr><tr><td>Ur III</td><td>Shulgi</td><td>48 years</td></tr></tbody></table><h2>The Line Where It Breaks</h2><p>"Then the Flood swept over. After the Flood had swept over, and the kingship had descended from heaven, the kingship was in Kish." Kingship comes down from heaven a second time. The first king of this new world, Jushur, reigns 1,200 years.</p><p>The numbers keep falling down the column. Etana the shepherd, "the one who ascended to heaven," gets 1,500. En-me-barage-si of Kish gets 900, and archaeologists found a stone vessel fragment at Khafajah carrying the name "Mebaragesi, king of Kish." A king with a 900-year reign left his name on a real object.</p><p>Uruk takes the throne next. Enmerkar reigns 420 years, Lugalbanda 1,200, and Gilgamesh 126. The hero of the oldest epic on earth is a line on a government list, with a reign length attached.</p><p>By the time the list reaches Akkad, the reigns look like ours. Sargon gets 56 years. The Gutian rulers who overran Sumer get three years, six years, a handful each. Shulgi of Ur, one of the best-documented kings of the ancient world, gets 48.</p><div class="pull-quote"><p>The scribes recorded a curve. Tens of thousands of years, then hundreds, then a human lifetime. The Flood sits at the top of the drop.</p></div><h2>Why the Number Theory Breaks on the Flood Line</h2><p>Thorkild Jacobsen of the Oriental Institute in Chicago published the standard edition of the list in 1939. His school reads the early reigns as inflated units: 28,800 is eight sars of 3,600, and 36,000 is ten. In their reading the scribes stacked round sexagesimal numbers to make the ancestors look grand.</p><p>Round units explain the shape of a number. They say nothing about where the numbers drop. A scribe padding kings to look grand pads every dynasty, and these scribes stopped at exactly one event and recorded a steady decline after it.</p><p>The event also left mud behind. Leonard Woolley cut through roughly eight feet of clean water-laid silt at Ur in 1929. Erich Schmidt found a flood stratum at Shuruppak in 1931, dated to around 2900 BC. Shuruppak is the city of Ubara-Tutu, the last king before the Flood on the prism.</p><p>So the list names a city, the Flood falls on that city's king, and the excavators found the flood layer in that city's ground. The scribes were recording a place they knew.</p><h2>Three Records, One Collapse</h2><p>Genesis gives the same shape. Ten patriarchs before the Flood, Methuselah living 969 years. After it, Shem lives 600, Arpachshad 438, Abraham 175, Moses 120. Long lives before the water, a falling staircase after it.</p><p>Berossus, a priest of Bel at Babylon, wrote his history for the Seleucid court around 280 BC. He lists ten kings before the Flood ruling 120 sars, which is 432,000 years, and names the survivor Xisouthros. Three traditions written in three languages over two thousand years all record the same collapse.</p><p>The overlap goes down to individual names. En-men-dur-ana of Sippar, seventh king before the Flood, was taken into the assembly of the gods and taught their secrets. Enoch, seventh from Adam, "walked with God, and he was not, for God took him." The full Enoch tradition, the one the canon cut, is in our <a href="/lost-books">Lost Books</a> collection.</p><p>Then there is the survivor. A Nippur tablet in the Penn Museum, published by Arno Poebel in 1914, names him Ziusudra, king of Shuruppak. The gods grant him "life like a god" and settle him in Dilmun. The one man who crossed the Flood kept the old lifespan. Every king after him lost it.</p>
 
     <p>Read the prism again with that in mind. Kingship descends from heaven at Eridu. The Flood swept over. Kingship descends from heaven again at Kish. The same thing came down twice, and the second time each king got a fraction of the life the first ones had.</p><p>Ziusudra kept his. Etana went up to heaven and came back with 1,500 years. Gilgamesh spent his whole epic hunting the plant that would give the old life back, found it, and lost it to a snake. What exactly did the Flood take from the kings, and why did the one man who survived it get to keep it?</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -262,5 +266,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

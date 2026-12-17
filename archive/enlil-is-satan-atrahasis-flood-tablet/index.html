@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Enlil, the Sumerian lord of the air, is the figure the Bible calls Satan. The Babylonian epic of Atrahasis, copied in clay around 1640 BC and held today in the British Museum in London, records Enlil ordering a great Flood to wipe humanity off the earth. More than a thousand years after that tablet was signed, the New Testament named Satan the prince of the power of the air. That was the office Enlil had held in Mesopotamia since before Abraham was born.</p><p>The tablet is real. A scribe signed his name on it and a Babylonian king's reign dated it. The order to drown us is written in its lines. Lay it beside Genesis and the same story turns up a thousand years later with the boat, the warned man and the god who wanted us gone. The only thing missing is his name.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Tablet in London</h2><p>The oldest surviving copy of Atrahasis was cut in clay at Sippar, on the Euphrates, under King Ammi-saduqa of Babylon. He was the great-great-grandson of Hammurabi. The scribe closed his work with a colophon carrying his name, Ipiq-Aya, the date, and a running count of lines. The full epic ran to roughly 1,245 lines across three tablets. Those tablets came west in the excavation hauls of the late nineteenth century, and they sit in the British Museum collection today under museum numbers.</p><p>Wilfred Lambert and Alan Millard published the joined text in 1969 under the title <em>Atra-hasis: The Babylonian Story of the Flood</em>. A century earlier, on 3 December 1872, George Smith had stood before the Society of Biblical Archaeology in London and read out the Flood tablet from Nineveh, Gilgamesh Tablet XI. That night the room learned that Babylon had told the Flood first. Three receipts: a signed colophon, a dated reign, a museum number. This story did not come out of an ancient Hebrew camp. It was written in a Babylonian scriptorium, and London has kept the master copy for over a century.</p><h2>A God Who Could Not Sleep</h2><p>Atrahasis opens before humans exist, with the lesser gods digging the rivers and canals by hand. They revolt and burn their tools. Enki, the god of wisdom and the deep waters, solves the strike by making mankind out of clay mixed with the blood of a slain god, so that humans can carry the labor instead.</p><p>Then the humans multiply. The land grows loud, and the noise keeps one god awake. That god is Enlil. He does not reason with the problem. He tries to kill it in stages. First he sends plague. When it fails, he orders the storm god Adad to hold back the rain, and drought and famine follow. When the people survive that too, he takes the decision to the divine assembly and passes the final sentence. The Flood will erase them all. The gods are made to swear an oath to keep the plan secret.</p><p>The pattern matters more than any one disaster. Plague, famine, then water. It is a campaign of extermination run in escalating waves by one god against the creatures another god made.</p><h2>The Oath Enki Broke</h2><p>Enki is bound by the oath, so he does not speak to the man directly. He speaks to the reed wall of the man's house, and the man listens through it. The message is to tear down the house, build a boat, refuse the possessions and save life. Atrahasis, whose name means Exceedingly Wise, loads his family and the animals, seals the hatch with pitch, and the storm runs seven days and seven nights.</p><div class="pull-quote"><p>One god built mankind. Another god sat in council and voted to drown it. Genesis kept the vote and erased the voter.</p></div><p>When the waters drop, Enlil sees the boat and is furious that anyone lived. This is the hinge of the whole tablet. The god of the air is enraged to find a single human alive. In every Mesopotamian version, Enlil gives the order and Enki saves the line.</p><h2>Genesis Kept the Job and Dropped the Name</h2><p>Genesis 6 through 9 runs the same sequence. A divine decision to blot out mankind, one righteous man warned, a vessel sealed with pitch, animals loaded by kind, birds sent out to test the land, a sacrifice whose smell draws the divine presence. The structure carries over intact. The cast list was cut down.</p><table><thead><tr><th>Element</th><th>Atrahasis (Sippar, c. 1640 BC)</th><th>Genesis 6 to 9</th><th>New Testament</th></tr></thead><tbody><tr><td>Who wants mankind gone</td><td>Enlil, lord of the air</td><td>The god of the text, unnamed as a separate actor</td><td>Satan, prince of the power of the air (Ephesians 2:2)</td></tr><tr><td>Who warns the survivor</td><td>Enki, through a reed wall</td><td>The same single god</td><td>Christ, the rescuer from the destroyer</td></tr><tr><td>Weapon of choice</td><td>Plague, drought, famine, flood</td><td>Flood</td><td>Wind and fire (Job 1), a flood from the serpent's mouth (Revelation 12:15)</td></tr><tr><td>Reaction to survivors</td><td>Fury that anyone lived</td><td>Covenant, no fury</td><td>Pursuit of the survivors to make war on them (Revelation 12:17)</td></tr></tbody></table><p>Genesis folded two gods into one, and the destroyer had to go somewhere. Follow the weapons and you find where he went.</p><h2>Prince of the Power of the Air</h2><p>The name tells you the job. In Sumerian, <em>en</em> means lord and <em>lil</em> means wind, air or breath. Enlil is Lord Wind. His temple was the Ekur, the Mountain House, at Nippur. Nippur was never an imperial capital, yet kings went to it for the right to rule. Ur-Nammu and Shulgi of Ur built for him there. The kings of Isin claimed his favor in their titles. Hammurabi opens his law code with Enlil handing out the power to rule over the land. Three dynasties went to the same god for their crowns.</p><p>Now read Ephesians 2:2. Paul calls the power working in the disobedient the prince of the power of the air. In 2 Corinthians 4:4 he goes further and calls that figure the god of this world. Paul was a trained Pharisee in a Roman province. He was describing an office every Mesopotamian scribe would have recognized on sight: a ruler of the air who stands over the kings of the earth.</p><h2>The Accuser Uses Enlil's Weapons</h2><p>The strongest objection says the satan of the Hebrew Bible is a courtroom prosecutor on heaven's staff and has nothing to do with a Babylonian storm god. Open the Book of Job and watch what that prosecutor does once he gets permission. Fire falls from the sky and burns the flocks (Job 1:16). Raiders sweep in from the desert (Job 1:17). Then a great wind comes across the wilderness, strikes the four corners of the house, and kills every one of Job's children (Job 1:19).</p><p>That is Enlil's arsenal: the sky, the raiders and the wind. The accuser fights with weather because weather was always his department. Revelation finishes the case. The ancient serpent, called the devil and Satan, spews water from his mouth like a flood to sweep away the woman (Revelation 12:9 and 12:15). The Flood god is still sending floods at the end of the Bible. You can trace the full lineage through the suppressed texts in our <a href="/lost-books">Lost Books collection</a> and the Mesopotamian file in the <a href="/forbidden-library/">Forbidden Library</a>.</p>
 
     <p>The Flood was never Enlil's final move. Read the end of the third Atrahasis tablet. Once the waters go down, the gods settle a new order. Some women will be unable to bear children. A demon called Pashittu will snatch infants from their mothers' laps. Whole classes of priestesses will be barred from motherhood. When the god of the air failed to drown us all at once, he wrote population control into the law of the world.</p><p>So ask the question Genesis never wanted you to ask. If the lord of the air lost the vote on the Flood but kept his seat in the council, what has he been ordering since? Tell us in the comments which modern plague, famine or drought you think carries his signature.</p>
@@ -191,50 +234,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -261,5 +265,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

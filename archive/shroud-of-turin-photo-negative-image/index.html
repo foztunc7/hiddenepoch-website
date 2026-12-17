@@ -43,6 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -144,6 +145,48 @@
       </figure>
 
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>May 28, 1898: The Night the Cloth Became a Photograph</h2><p>On the evening of May 28, 1898, an amateur photographer named Secondo Pia was granted permission to take the first official photograph of the Shroud of Turin during a public exhibition inside Turin Cathedral.</p><p>He worked with a heavy glass-plate camera. When he returned to his darkroom and lowered the plate into the developing bath, he nearly dropped it. The negative was not a negative. It showed a clear, luminous, lifelike positive face of a bearded man.</p><p>That meant the image on the linen was itself a photographic negative. In 1898. On a cloth documented since 1354. Centuries before the invention of photography by Nicéphore Niépce in 1826.</p><h2>The Wounds Match Roman Crucifixion, Not Medieval Art</h2><p>Medieval European painters depicted Christ with nails driven through the palms of the hands. Every crucifix in every parish church across 14th-century France showed the same thing.</p><p>The man on the Shroud has nail wounds through the wrists. Modern forensic pathology, including studies by French surgeon Pierre Barbet at Saint-Joseph Hospital in Paris in the 1930s, confirms that a body nailed through the palms would tear free under its own weight. The wrist is the anatomically correct entry point. A medieval forger would not have known this.</p><p>The body also carries roughly 120 scourge marks consistent with a Roman flagrum, a lance wound to the right side between the fifth and sixth ribs, and puncture wounds across the scalp consistent with a cap of thorns rather than the ring-shaped crown of Western iconography.</p><h2>The Image Sits on the Top of the Fibers. Only the Top.</h2><p>In 1978, a team of 33 American scientists known as the Shroud of Turin Research Project, or STURP, was granted 120 continuous hours of access to the cloth inside the Royal Palace of Turin.</p><p>They ran X-ray fluorescence, infrared spectrometry, ultraviolet photography, and microchemical analysis. Their conclusion, published in the journal Applied Optics in 1980 and later in Accounts of Chemical Research in 1981, was that the image contained no pigment, no dye, no stain, no brush strokes, and no directionality.</p><p>The color exists only on the topmost microfibrils of each linen thread, at a depth of roughly 200 nanometers. Two ten-thousandths of a millimeter. It is not painted. It is not scorched. It is a discoloration of the linen itself.</p><div class="pull-quote"><p>The image lives on the top 200 nanometers of thread. No paint. No dye. No lab on Earth has reproduced it.</p></div><h2>The Blood Is Real. And It Is Type AB.</h2><p>The dark stains along the wrists, feet, side, and scalp were tested by Dr. Alan Adler of Western Connecticut State University and Dr. John Heller of the New England Institute in the early 1980s.</p><p>Their analysis identified hemoglobin, bilirubin, albumin, and human immunoglobulins. The blood group typing returned AB. The stains fluoresce in ultraviolet in a way consistent with blood serum halos around clotted wound sites, a detail invisible to the naked eye and unknown to medieval science.</p><p>The blood also sits under the image. The wounds were on the cloth first. The mysterious body image formed around them afterward.</p><h2>The 1988 Carbon Date and the Rewoven Corner</h2><p>In 1988, three laboratories at Oxford, Zurich, and the University of Arizona in Tucson independently carbon-dated a single postage-stamp-sized sample cut from one corner of the Shroud. Their result, published in Nature on February 16, 1989, dated the cloth to between 1260 and 1390.</p><p>The verdict seemed final. Then in 2005, chemist Raymond Rogers, a former STURP team member and Los Alamos National Laboratory researcher, published a paper in the journal Thermochimica Acta showing that the sample tested in 1988 contained cotton fibers and a spliced dye consistent with a medieval invisible repair.</p><p>The main body of the Shroud contains no cotton. Rogers concluded the 1988 sample came from a rewoven patch, likely stitched in after the 1532 fire that damaged the cloth inside the Sainte-Chapelle of Chambéry. In 2019, statistician Tristan Casabianca published raw data from the 1988 test in the journal Archaeometry showing internal inconsistencies the labs had never released.</p><h2>Everyone Has Tried to Reproduce It. No One Has.</h2><p>Italian chemist Luigi Garlaschelli of the University of Pavia announced a reproduction in 2009 using ochre pigment rubbed through a cloth over a volunteer. Under microscopy, his image sat on multiple fiber layers, contained pigment, and lacked the 3D distance-encoded information that NASA's VP-8 Image Analyzer detected in the real Shroud in 1976.</p><p>The VP-8 finding, made by Air Force scientists John Jackson and Eric Jumper, is the strangest detail of all. The Shroud image contains encoded depth information. Brightness on the cloth corresponds to distance from an underlying body. Ordinary photographs do not do this. Paintings do not do this.</p><p>Nothing else does this.</p>
 
     <p>So we have a 14-foot linen with an anatomically accurate crucifixion, real human blood typed AB, a nanometer-thin image with encoded 3D data, a photographic negative predating photography, and a carbon date drawn from a patch that may not belong to the original cloth.</p><p>The Catholic Church has never officially declared the Shroud authentic. It has also never called it a forgery. It sits in a sealed reliquary behind bulletproof glass in Turin Cathedral, climate-controlled, argon-filled, waiting.</p><p>If a medieval forger made this in the 1300s, they used a technique no chemist in 2025 can duplicate, encoded depth data 600 years before computers, understood Roman crucifixion anatomy the entire art world got wrong, and painted with real human AB blood under an image that was not yet there. What do you think the Shroud actually is?</p>
@@ -179,50 +222,11 @@
 <div class="faq-item" style="margin-bottom:1.4em;"><h3 class="faq-q" style="font-family:'Cinzel',serif;color:#D4AF37;font-size:18px;margin:0 0 6px;">Has anyone reproduced the Shroud image?</h3><p class="faq-a" style="margin:0;">Luigi Garlaschelli of the University of Pavia announced a reproduction in 2009 using ochre pigment rubbed over a volunteer. Under the microscope his image sat on multiple fiber layers, contained pigment, and lacked the encoded depth information the VP-8 Image Analyzer detected in the real Shroud in 1976. No lab has matched all the properties at once.</p></div>
 </section>
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF, the texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I</strong>, Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <div class="affiliate-block" style="margin-top: 3em; padding: 28px 32px; background: #0a0805; border-left: 3px solid #D4AF37;">
@@ -262,5 +266,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

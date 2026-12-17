@@ -59,7 +59,24 @@ const PAYMENT_LINKS = {
   plink_1UAWWZISxUGM0xgZX7P1jK3t: "vault",
   plink_1UZQXAISxUGM0xgZAoUuwZt5: "forbidden_library",
   plink_1UZQXuISxUGM0xgZdmzlh2bU: "forbidden_library",
+  // 2026-12-16 email audit. Maps $9 with the optional Canon $9 order bump (the only Maps link the site uses now),
+  // and Canon at $9 (50/50 thank-you page test). Canon bump / Canon $9 both fulfil as "canon".
+  plink_1UnTlWISxUGM0xgZTRoC9Po2: "maps",
+  plink_1UnTknISxUGM0xgZrTsRKFI1: "canon",
 };
+
+// The Maps link that carries the optional Canon bump. Its pre-tax subtotal is $9 (Maps) or $18 (Maps + Canon),
+// so the subtotal identifies the bump without a Stripe API key (tax never touches amount_subtotal).
+const MAPS_BUMP_LINK = "plink_1UnTlWISxUGM0xgZTRoC9Po2";
+const MAPS_BUMP_SUBTOTAL = 1800;
+
+// New-reader bonus: a $9 order (Maps or Canon) within 48h of joining the list gets the Watchers Chart free.
+const BONUS_PRODUCTS = new Set(["maps", "canon"]);
+const BONUS_WINDOW_MS = 48 * 3600e3;
+// Map-series deadline (weekly_broadcast.py SERIES_DEADLINE): any Maps or Canon order paid before Fri 1/1/2027 00:00 ET
+// (Thu 12/31 11:59 PM ET) gets the Watchers Chart free, joined recently or not. Change both together.
+const BONUS_DEADLINE_MS = Date.parse("2027-01-01T05:00:00Z");
+const AUDIENCE_ID = "3b01a591-ab63-4933-8603-58e80ad68b32";
 
 /**
  * Stripe sends the signature as a header:
@@ -100,6 +117,32 @@ function verifyStripeSignature(rawBody, header, secret) {
       return false;
     }
   });
+}
+
+/**
+ * True when the buyer joined the list no more than 48h before they paid. Resend takes the email
+ * as the contact id. Not on the list (404) or any lookup failure = no bonus; fulfillment of the
+ * paid product is never affected.
+ */
+async function joinedWithin48h(email, paidAtMs) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey || !email) return false;
+  try {
+    const r = await fetch(
+      `https://api.resend.com/audiences/${AUDIENCE_ID}/contacts/${encodeURIComponent(email.trim().toLowerCase())}`,
+      { headers: { Authorization: `Bearer ${apiKey}` } }
+    );
+    if (!r.ok) return false;
+    const c = await r.json();
+    // Resend sends "2026-12-16 23:12:47.407533+00"; Date.parse needs "T" and "+00:00".
+    const joined = Date.parse(String(c.created_at || "").replace(" ", "T").replace(/([+-]\d\d)$/, "$1:00"));
+    if (!Number.isFinite(joined)) return false;
+    const age = paidAtMs - joined;
+    return age >= 0 && age <= BONUS_WINDOW_MS;
+  } catch (err) {
+    console.error("bonus lookup failed:", err.message);
+    return false;
+  }
 }
 
 async function sendFulfillmentEmail(email, productKey, idempotencyKey) {
@@ -316,9 +359,20 @@ exports.handler = async (event) => {
     return { statusCode: 500, body: `Unknown product on event ${evt.id}, manual followup required` };
   }
 
+  // Everything this order owes the buyer. The primary product keeps the original idempotency key; the
+  // bump and the bonus get their own, so a retried event never double-sends any of them.
+  const owed = [[productKey, `stripe-${evt.id}`]];
+  if (session.payment_link === MAPS_BUMP_LINK && (session.amount_subtotal || 0) >= MAPS_BUMP_SUBTOTAL) {
+    owed.push(["canon", `stripe-${evt.id}-canon`]);
+  }
+  const paidAtMs = (session.created || Math.floor(Date.now() / 1000)) * 1000;
+  if (BONUS_PRODUCTS.has(productKey) && (paidAtMs < BONUS_DEADLINE_MS || (await joinedWithin48h(email, paidAtMs)))) {
+    owed.push(["bonus_watchers", `stripe-${evt.id}-bonus`]);
+  }
+
   try {
-    await sendFulfillmentEmail(email, productKey, `stripe-${evt.id}`);
-    console.log(`Fulfillment email sent to ${email} for session ${session.id}`);
+    for (const [key, idem] of owed) await sendFulfillmentEmail(email, key, idem);
+    console.log(`Fulfillment email(s) sent to ${email} for session ${session.id}: ${owed.map((o) => o[0]).join(", ")}`);
     // Best-effort analytics and reminder cleanup after fulfillment is secured; never throw.
     await reportGa4Purchase(session, productKey, product);
     await cancelCartReminders(email);

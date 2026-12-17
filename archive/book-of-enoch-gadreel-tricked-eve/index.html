@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The Book of Enoch names the being who tricked Eve in the Garden of Eden, and his name is Gadreel. First Enoch 69:6 says Gadreel is a fallen Watcher and the third chief on the book's list of fallen angels. It says he “led astray Eve” and later taught humanity to make the shield, the coat of mail and the sword. Genesis calls the tempter “the serpent” and gives no name. Enoch gives him a name, a rank and a second crime.</p><p>So the being who deceived the first mother also armed her descendants. One church on earth has kept that name in its Bible for more than fifteen hundred years. The rest of Christianity reads a snake.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Verse That Names Him</h2><p>First Enoch 69:6 is the receipt. R.H. Charles translated it from the Ethiopic in 1912, and his English reads: “And the third was named Gadreel: he it is who showed the children of men all the blows of death, and he led astray Eve.”</p><p>The list is built in order. Chapter 69 counts the chiefs of the fallen Watchers one by one. Jeqon is first, and he is the one who led the sons of God down to the daughters of men. Asbeel is second. Gadreel is third.</p><p>The chapter sits in the Parables of Enoch, chapters 37 through 71, the middle section of the book. The same section brings in the Son of Man on a throne of glory. The scribes who wrote down the book's highest vision also wrote down the name of Eve's deceiver.</p><h2>Genesis Gave Him One Word</h2><p>Genesis 3:1 calls the tempter <em>nachash</em>. English Bibles translate it as “serpent” and move on. Genesis names the tree, the fruit, the garden and the woman. The one who speaks to her gets a single noun.</p><p>That noun means more than a reptile. The same Hebrew root, n-ch-sh, gives the word for divination and the word <em>nechoshet</em>, bronze. The late Hebrew Bible scholar Michael Heiser read <em>nachash</em> as “the shining one,” a radiant divine being standing in the garden. In Enoch, a shining being who speaks, reasons and deceives is a Watcher, and Enoch names this one.</p><p>Put the two texts side by side and you can see exactly what Genesis leaves out.</p><table><thead><tr><th>Detail</th><th>Genesis 3</th><th>1 Enoch 69:6</th></tr></thead><tbody><tr><td>Who deceived Eve</td><td>“The serpent” (<em>nachash</em>)</td><td>Gadreel, by name</td></tr><tr><td>Rank</td><td>“More subtle than any beast of the field”</td><td>Third chief of the fallen Watchers</td></tr><tr><td>Origin</td><td>A creature of the field</td><td>A heavenly being who came down to earth</td></tr><tr><td>Second act</td><td>Cursed to crawl on its belly</td><td>Taught the shield, the coat of mail and the sword</td></tr><tr><td>Who keeps the text</td><td>Every Bible on earth</td><td>The Ethiopian Orthodox Tewahedo Church</td></tr></tbody></table><h2>The Deceiver Who Armed the World</h2><p>Verse 69:6 keeps going after Eve. The same sentence says Gadreel showed “the weapons of death to the sons of men, the shield and the coat of mail, and the sword for battle, and all the weapons of death.”</p><p>Look at the order of that sentence. The deception in the garden comes first, and metal and war come straight after it. The being who opened the first door to disobedience walked humanity into the forge.</p><p>Gadreel shares that charge with another Watcher. First Enoch 8:1 credits Azazel with teaching men to make swords, knives, shields and breastplates. That is two Watchers in two chapters teaching the same technology. The book is saying that weapons came down from above, and that one of the teachers had already met Eve.</p><div class="pull-quote"><p>The being who fooled Eve also armed her grandchildren. Genesis recorded the fall. Enoch recorded who profited from it.</p></div><h2>The Rebuttal That Collapses</h2><p>The usual rebuttal comes from the last book of the Christian Bible. Revelation 12:9 calls the dragon “that old serpent, called the Devil, and Satan,” and readers treat that line as the answer to Genesis.</p><p>Look at what Revelation actually gives. Satan is a Hebrew title meaning “the adversary.” Devil comes from the Greek <em>diabolos</em>, “the slanderer.” Both are job descriptions. Revelation, written around 95 AD, gives the serpent two titles. Enoch's Parables were already circulating in the same century, and they give him a personal name and a place on a numbered list of chiefs.</p><p>A title fits anyone who fills the role. A name belongs to one being. Enoch is the oldest surviving text to give Eve's deceiver a name of his own, and the church that canonized Revelation threw that text out.</p><h2>Ethiopia Kept the Name</h2><p>The only complete copies of First Enoch survive in Ge'ez, the ancient liturgical language of Ethiopia. The Ethiopian Orthodox Tewahedo Church still counts the book as scripture, alongside Jubilees. We track every exiled text like it in <a href="/lost-books">the Lost Books</a>.</p><p>Western Europe had lost the full text for more than a thousand years. In 1773 the Scottish explorer James Bruce came back from Ethiopia with Ge'ez copies. One went to the Bodleian Library in Oxford, and Richard Laurence translated that copy into English in 1821. Every English reader who has seen the name Gadreel owes it to a manuscript carried out of the Ethiopian highlands.</p><p>Fragments in other languages prove the book is old. Aramaic pieces of Enoch were found in Qumran Cave 4 among the Dead Sea Scrolls, and J.T. Milik published them in 1976. A Greek codex with the opening chapters came out of a grave at Akhmim, Egypt, in the 1886 to 1887 excavation season. People read this book from the Judean desert to the Nile.</p><h2>Why Rome Dropped Him</h2><p>The New Testament quotes Enoch directly. Jude 14 names “Enoch also, the seventh from Adam” and quotes First Enoch 1:9 almost word for word. A letter in the New Testament treated the book as prophecy.</p><p>The early church split over it anyway. Tertullian of Carthage defended Enoch as scripture around 200 AD. Two centuries later Augustine of Hippo ruled it out of the canon in book 15 of <em>City of God</em>, and Western Bibles followed Rome. Ethiopia became Christian under King Ezana of Aksum in the fourth century and kept the book in its canon. The full text, with every Watcher named, is in <a href="/canon/">our Canon</a>.</p><p>So the name survived in one branch of Christianity and disappeared from the rest. The West kept the snake. Ethiopia kept Gadreel.</p>
 
     <p>Genesis gave the world a snake to blame. A snake is an animal you can step on. Gadreel is a chief with a rank and a set of teachings, and his record runs from the garden to the battlefield.</p><p>Somebody chose which of those two versions the West would read, and every Bible on your shelf was built on that choice. So who gains when the being who deceived Eve and gave humanity the sword stays nameless? Tell us below. We have already found the next name on that list.</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

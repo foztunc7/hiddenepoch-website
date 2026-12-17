@@ -43,6 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -144,6 +145,48 @@
       </figure>
 
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>Genesis 2:10-14 Reads Like a Survey Map, Not a Myth</h2><p>The passage names four rivers flowing out of Eden. The Pishon, which winds through the land of Havilah where there is gold. The Gihon, which flows around the land of Cush. The Hiddekel, identified in the text as running east of Assyria. The Euphrates, named without qualification because the audience already knew it.</p><p>Two of those four rivers appear on every modern map of Iraq. The Hiddekel is the Tigris. The Euphrates still runs from the Taurus Mountains of Turkey through Baghdad and down to the Shatt al-Arab waterway near Basra. The other two vanished from history, and for centuries scholars treated the entire list as poetic geography.</p><h2>The Pishon Was Found in 1993 by a Boston University Geologist</h2><p>Farouk El-Baz, director of the Center for Remote Sensing at Boston University and a former NASA advisor on the Apollo landing sites, spotted something in Landsat imagery of northern Arabia. A fossil riverbed, roughly 850 kilometers long, running from the Hijaz Mountains in western Saudi Arabia northeast toward Kuwait.</p><p>James Sauer, an archaeologist who had worked with the American Schools of Oriental Research and later curated at the Harvard Semitic Museum, published the identification in BAR magazine in July 1996 under the title "The River Runs Dry." Sauer argued the dry channel, now called the Wadi al-Batin and the Wadi al-Rummah system, was the Pishon of Genesis.</p><p>The riverbed passes directly through the Mahd adh-Dhahab region. Mahd adh-Dhahab translates as "Cradle of Gold." It has been mined since the reign of King Solomon and is still producing gold today under the Saudi state mining company Ma'aden. Genesis said the Pishon wrapped around a land of gold. The dry channel wraps around an active gold field.</p><h2>The Persian Gulf Was Dry Land During the Last Ice Age</h2><p>Marine geologist Kurt Lambeck at the Australian National University published sea level reconstructions in Earth and Planetary Science Letters in 1996 showing the Persian Gulf basin was exposed land as recently as 12,000 years ago. Sea levels were roughly 120 meters, about 400 feet, below current levels.</p><p>The floor of the Gulf is unusually shallow and flat. Average depth is only 35 meters. It was a broad river valley, not a sea, during the glacial maximum. The Tigris and Euphrates ran through it and emptied into the Gulf of Oman near the Strait of Hormuz.</p><p>Jeffrey Rose, an archaeologist at the University of Birmingham, published "New Light on Human Prehistory in the Arabo-Persian Gulf Oasis" in Current Anthropology in December 2010. Rose identified more than sixty archaeological sites ringing the Gulf that appear suddenly around 7,500 years ago, populated by people who seem to have moved uphill from something. He called the exposed basin the Gulf Oasis and proposed it as a refuge for Ice Age populations.</p><div class="pull-quote"><p>Four rivers converge on one basin. That basin was green, watered, and inhabited. Then the sea rose 400 feet and swallowed it whole.</p></div><h2>The Gihon and the Land of Cush</h2><p>The fourth river is the harder one. Genesis says the Gihon flows around Cush. Cush in later biblical usage refers to Nubia in Africa, which is why some translations point at the Nile. But the earliest usage of Cush points to the Kashshu, the Kassite people who lived in the Zagros Mountains east of Mesopotamia.</p><p>The Karun River flows out of the Zagros in modern Iran, joins the Shatt al-Arab north of the Persian Gulf, and once carried enough sediment to build the entire delta plain around Basra. David Rohl, in his 1998 book "Legend: The Genesis of Civilisation," identified the Karun as the Gihon on exactly these grounds.</p><p>Line them up. Tigris from the north. Euphrates from the northwest. Pishon from the southwest out of Arabia. Karun from the east out of Iran. All four converge on the head of the Persian Gulf near Basra.</p><h2>The Sumerians Remembered a Flooded Paradise</h2><p>The Sumerian text known as Enki and Ninhursag, first translated by Samuel Noah Kramer at the University of Pennsylvania Museum in Philadelphia in the 1940s, describes a place called Dilmun. Dilmun is pure, clean, and bright. It has no sickness. The waters come up from the earth to water it. The tablet is cataloged as CBS 8383 in the Penn Museum's tablet collection.</p><p>Dilmun was later identified with Bahrain and the eastern Arabian coast, exactly the region that would have been the last high ground as the Gulf flooded. The Epic of Gilgamesh, whose most complete version sits in tablet form at the British Museum as part of the Kuyunjik collection excavated by Austen Henry Layard in 1849, sends its hero to Dilmun to find the survivor of the flood.</p><p>Two independent traditions, Hebrew and Sumerian, place a lost paradise at the head of the Persian Gulf. Both describe it as watered by rivers. Both describe it as lost to water.</p><h2>Why No One Has Excavated It</h2><p>The head of the Gulf sits in some of the most politically hostile water on the planet. Iranian territorial claims to the north. Iraqi claims to the west. Kuwaiti and Saudi claims to the south. American and British naval traffic through the middle. No archaeological expedition has ever received permission to conduct systematic underwater survey of the Gulf floor between Kuwait and Bahrain.</p><p>Robert Ballard, the oceanographer who found the Titanic, told National Geographic in 2012 that he believed the Gulf was one of the most promising unexplored archaeological zones on Earth. He has not been granted access.</p>
 
     <p>The Genesis writer named four rivers. Two still flow past Baghdad. One was traced by satellite through a live gold field. One drains the Zagros into the same delta. All four point to a basin that was dry land when humans were painting caves at Lascaux.</p><p>The map to Eden was printed in chapter two of the first book of the Bible, and the coordinates lead to sixty meters of saltwater off the coast of Basra. Nobody with the equipment to look has been allowed near it. Tell me in the comments which government you think is most afraid of what is down there.</p>
@@ -180,50 +223,11 @@
 </section>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF, the texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I</strong>, Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <div class="affiliate-block" style="margin-top: 3em; padding: 28px 32px; background: #0a0805; border-left: 3px solid #D4AF37;">
@@ -263,5 +267,6 @@
   </script>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
 </body>
 </html>

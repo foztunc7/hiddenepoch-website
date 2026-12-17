@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The Book of Jubilees names the being who tried to kill Moses on the road to Egypt: Prince Mastema, chief of the evil spirits. Exodus 4:24 tells the same story and blames God. It says “the LORD met him, and sought to kill him” at a lodging place in the night. Jubilees chapter 48 tells that night again, and in its version Mastema “with all his power” tried to slay Moses. Copies of Jubilees turned up in the Dead Sea Scrolls at Qumran, and the Ethiopian Orthodox Tewahedo Church still reads the whole book as scripture.</p><p>So two scriptures describe one ambush and blame two different beings. One version went into your Bible. The other was pushed out of the canon, and the people who pushed it left fingerprints behind.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Night Exodus Refuses to Explain</h2><p>Exodus 4:24 to 26 is three verses long, and it is one of the most violent turns in the Torah. Moses has just stood at the burning bush. God has just sent him to Pharaoh with a staff and a mission. A few lines later, on the road back to Egypt, the same God comes for his life.</p><p>The text gives no warning and no motive. Moses is travelling with his wife Zipporah and their son. Zipporah is a Midianite, the daughter of Jethro, “the priest of Midian” (Exodus 3:1). In the dark she takes a flint, cuts her son’s foreskin, touches it to Moses’ feet and says, “Surely a bloody husband art thou to me.” In Hebrew that is <em>chatan damim</em>, a bridegroom of blood.</p><p>The attack stops, and verse 27 cuts straight to Aaron meeting Moses at the mountain of God. Nobody explains the attack or names who was in the room. A Midianite priest’s daughter performs a blood rite in the dark, and that rite is what drives the attacker back.</p><h2>Jubilees Says It Was Dictated on Sinai</h2><p>The Book of Jubilees opens on Mount Sinai. Chapter 1 puts Moses on the mountain for forty days. There the Angel of the Presence dictates the history of the world to him from the heavenly tablets, from creation to the Exodus, counted in jubilees of forty-nine years. By its own account, Jubilees is the angel’s record of what Exodus only summarizes.</p><p>In chapter 48 the angel reminds Moses of the night on the road. In R. H. Charles’s 1902 translation from the Ethiopic, Jubilees 48:2 to 3 says Moses knows “what prince Mastêmâ desired to do with thee when thou wast returning into Egypt on the way when thou didst meet him at the lodging-place.”</p><div class="pull-quote"><p>“Did he not with all his power seek to slay thee and deliver the Egyptians out of thy hand when he saw that thou wast sent to execute judgment and vengeance on the Egyptians?” Jubilees 48:3</p></div><p>Verse 4 settles who was on which side: “And I delivered thee out of his hand.” In the Exodus account the deity attacks and a priest’s daughter saves Moses. In the Jubilees account a named enemy attacks and an angel of God saves him. The motive also changes. Mastema wanted the prophet dead before he could reach Pharaoh, so that the Egyptians would escape what was coming.</p><h2>Three Witnesses, Three Attackers</h2><p>The blame shifts every time the night is copied out. The receipts come in three.</p><table><thead><tr><th>Source</th><th>Where and when</th><th>Who attacks Moses</th><th>Who stops it</th></tr></thead><tbody><tr><td>Exodus 4:24, Hebrew text</td><td>Preserved in the Leningrad Codex, 1008 CE, National Library of Russia, St. Petersburg</td><td>“The LORD”</td><td>Zipporah, with a flint</td></tr><tr><td>Septuagint Exodus 4:24</td><td>Greek translation, Alexandria, 3rd century BCE</td><td>“An angel of the Lord”</td><td>Zipporah</td></tr><tr><td>Book of Jubilees 48:2 to 4</td><td>Hebrew, 2nd century BCE, copies found at Qumran</td><td>Prince Mastema</td><td>The Angel of the Presence</td></tr></tbody></table><p>Look at the order. The Jewish scholars in Alexandria who translated the Torah into Greek could not leave “the LORD” as the attacker, so they wrote in an angel. The Aramaic Targum Onkelos made the same edit. Jubilees went the furthest and gave the attacker a title and a name. Three separate ancient communities read Exodus 4:24 and each decided the attacker in that verse was someone other than God.</p><p>The standard defense of Exodus is that Jubilees is the later book, so Jubilees must be the rewrite. The Bible itself undercuts that. In 2 Samuel 24:1, “the anger of the LORD” moves David to take a census and seventy thousand men die in the plague that follows. When 1 Chronicles 21:1 retells the same event, the one who moves David is Satan. The canon already contains a scribe who took an act blamed on God and gave it to the adversary. Jubilees did the same thing in the open and named the adversary.</p><h2>Who Mastema Is</h2><p>Mastema comes from the Hebrew root <em>s-t-m</em>, “hostility,” the same family of words that gives us <em>satan</em>. Hosea 9:7 to 8 uses <em>mastemah</em> for the hatred aimed at a prophet. The Qumran War Scroll (1QM, column 13) calls Belial “the angel of mastemah.” In the scrolls the word already refers to a being, a prince of hostility.</p><p>In Jubilees he works under license. In chapter 10, after the Flood, Mastema asks God to leave him a tenth of the evil spirits so he can rule over humankind, and God agrees. The adversary in Jubilees is an officer who answers to God and is allowed to act.</p><p>He keeps turning up wherever Genesis and Exodus have God do something terrible:</p><ul><li><strong>Jubilees 17:16:</strong> Mastema pushes God to test Abraham, and that test is the binding of Isaac.</li><li><strong>Jubilees 48:9:</strong> Mastema stands behind Pharaoh’s magicians and helps them match Moses’ signs.</li><li><strong>Jubilees 49:2:</strong> “all the powers of Mastema” are sent out to kill the firstborn of Egypt.</li></ul><p>Taken together, the pattern is clear. Wherever Exodus shows God with blood on his hands, Jubilees puts a specific officer at the scene. The ambush at the lodging place is one item in a larger file that Jubilees keeps, and Exodus leaves blank.</p><h2>Found in the Caves, Kept in Ethiopia, Banned in Rome</h2><p>Bedouin found the first Qumran cave in 1947. Scholars later identified around fourteen copies of Jubilees across Caves 1, 2, 3, 4 and 11, which is more than most books that went on to become the Hebrew Bible. The Damascus Document (CD 16:3 to 4) cites Jubilees by name as the authority for the calendar. The community that hid the scrolls treated this book as law. Its fragments are held today by the Israel Antiquities Authority, and the scroll collection is shown at the Shrine of the Book in the Israel Museum, Jerusalem.</p><p>The complete text survived in one place. Ethiopian monks copied it in Ge’ez for centuries, and the Ethiopian Orthodox Tewahedo Church still keeps it in its canon. August Dillmann published the Ge’ez text in 1859. Two years later Antonio Ceriani found a Latin palimpsest of the book in the Ambrosian Library in Milan, with Jubilees scraped off and written over.</p><p>The West had already ruled on it. The Decretum Gelasianum, a 6th-century list of approved and rejected books, places “Leptogenesis,” the Little Genesis, among the books not received. The church that inherited Exodus 4:24 formally rejected the one book that named the attacker, and someone in Milan scraped that book off its parchment to reuse the page.</p><p>You can follow what else Jubilees records about Mastema, the Watchers and the forty days on Sinai in our <a href="/lost-books">Lost Books</a> archive, and read the excluded texts side by side in <a href="/canon/">The Hidden Canon</a>.</p>
 
     <p>A copy of Jubilees in a cave says Prince Mastema waited for Moses on the road. A Greek scroll from Alexandria says it was an angel. The Hebrew text that became your Bible says it was the LORD. All three describe the same night, the same flint and the same blood on the same feet. The only thing that differs is the name of the attacker.</p><p>That name was in the record once. Between the caves at Qumran and the codex in St. Petersburg it was taken out, the book that kept it was banned, and a monk in Milan scraped that book off the page. If an editor was willing to move the blame for this one night, what else in Exodus did they move? Open your Bible to Exodus 4:24 tonight and tell me who you think was waiting at that lodging place.</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

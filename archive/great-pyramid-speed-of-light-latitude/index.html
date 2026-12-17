@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>The Great Pyramid of Giza sits on the speed of light. Light travels 299,792,458 metres per second, and the line of latitude at 29.9792458 degrees north runs directly through the pyramid's own footprint on the Giza plateau outside Cairo. The nine digits are the same and they come in the same order. The monument stood on that line thousands of years before anyone on record timed light or defined the metre.</p><p>That match alone would stop most people. The Great Pyramid keeps going. Its proportions carry pi, its height carries the radius of the Earth, and its four sides face true north more precisely than most modern buildings. One structure holds the size of the planet and the speed of light, and the textbook says it went up with copper chisels and rope.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>The Line Runs Through the Stone</h2><p>Pull up the pyramid on any satellite map and read the coordinates at its centre: 29.9792 degrees north. Carry that out to seven decimal places and you land on 29.9792458, the exact speed of light in metres per second. The line falls inside the monument, between the north face and the south face.</p><p>The footprint makes this a hard target to hit. Sir William Matthew Flinders Petrie measured each side of the base at roughly 230.3 metres during his 1880 to 1882 survey, so the whole pyramid covers about two thousandths of a degree of latitude. The light line threads that narrow band and crosses the masonry itself.</p><p>Here are three receipts. The speed of light is 299,792,458. The latitude is 29.9792458. The base spans the line. Anyone can check all three in under a minute, which is why this one spreads.</p><h2>Rømer Timed Light in 1676. The Metre Was Locked to It in 1983.</h2><p>The first person to time light was Ole Rømer, a Danish astronomer working at the Paris Observatory. In 1676 he noticed that the eclipses of Io, the innermost large moon of Jupiter, came early when Earth was close to Jupiter and late when it was far away. He presented the delay to the Royal Academy of Sciences in Paris and estimated that light needed about 22 minutes to cross the Earth's orbit.</p><p>The exact number arrived three centuries later. In 1983 the 17th General Conference on Weights and Measures, meeting at Sèvres outside Paris, redefined the metre as the distance light travels in 1/299,792,458 of a second. From that day on, the speed of light became a fixed number, exact to the last digit, by international agreement.</p><p>The standard objection says the metre is a French unit invented in the 1790s, so any match with an ancient monument is an accident of arithmetic. The metre's own history destroys that objection. In 1791 the French Academy of Sciences defined the original metre as one ten-millionth of the distance from the North Pole to the equator. The metre is a slice of the Earth. So is the degree of latitude.</p><p>That puts the pyramid where two measures of this planet meet the fastest thing in the universe. Whoever chose that ground worked from the same Earth the French surveyors measured, and they got there first.</p><div class="pull-quote"><p>Rømer needed a telescope and the moons of Jupiter to find the speed of light. The builders of Giza put it under their foundation stones.</p></div><h2>Two Pi and the Size of the Planet</h2><p>Divide the perimeter of the base by the height and you get two pi. Petrie's figures give a perimeter near 921 metres and an original height near 146.6 metres. The ratio comes out at 6.285, and two pi is 6.283. The London publisher John Taylor printed this ratio in 1859 in his book The Great Pyramid: Why Was It Built and Who Built It?</p><p>Multiply the height by 43,200 and you get the radius of the Earth. The result is about 6,333 kilometres, against a polar radius of 6,357 kilometres. Multiply the base perimeter by the same 43,200 and you get roughly 39,800 kilometres, which is the circumference of the planet at the equator.</p><p>The number 43,200 is a fingerprint. It is the number of seconds in half a day. It is also 600 times 72, and 72 years is how long the sky takes to drift one degree through the precession of the equinoxes. Scale, time and sky fold into one multiplier, and the pyramid answers to it twice.</p><p>The first recorded measurement of the Earth belongs to Eratosthenes, the librarian at Alexandria, around 240 BC. He compared noon shadows at Alexandria and Syene and worked out the circumference. Egyptologists date the pyramid more than two thousand years before his shadow stick. The planet was already built into the stone before he started counting.</p><table><thead><tr><th>Measurement</th><th>Encoded at Giza</th><th>First on record elsewhere</th></tr></thead><tbody><tr><td>Speed of light</td><td>Latitude 29.9792458 N crosses the footprint</td><td>Ole Rømer, Paris, 1676; fixed exactly in 1983</td></tr><tr><td>Pi</td><td>Perimeter divided by height equals 6.285</td><td>Archimedes bounds pi, Syracuse, c. 250 BC</td></tr><tr><td>Radius of the Earth</td><td>Height times 43,200 equals about 6,333 km</td><td>Eratosthenes measures circumference, Alexandria, c. 240 BC</td></tr><tr><td>True north</td><td>Sides aligned within about 3 to 4 arcminutes</td><td>Magnetic compass reaches Europe, 12th century AD</td></tr><tr><td>Height record</td><td>Tallest structure on Earth at about 146.6 m</td><td>Lincoln Cathedral spire passes it, England, 1311</td></tr></tbody></table><h2>Four Faces Locked to True North</h2><p>The four sides of the Great Pyramid face the cardinal directions. Petrie measured the error at about three to four arcminutes, roughly one-twentieth of a degree. True north is the axis the Earth spins on. Finding it means reading the sky, because a magnetic needle points somewhere else entirely.</p><p>That precision holds across a 230-metre base and roughly six million tonnes of stone. It held long enough to keep the pyramid the tallest structure on Earth until the spire of Lincoln Cathedral rose in 1311. No other building in history has held that record for so long.</p><h2>The Boatman's Diary Knows the River</h2><p>Egyptologists point to the Diary of Merer as their strongest receipt for how the pyramid was built. Pierre Tallet's French team found the papyri in 2013 at Wadi al-Jarf on the Red Sea coast, and sections went on display at the Egyptian Museum in Cairo in 2016. Merer logs his crew hauling limestone from the Tura quarries to Giza.</p><p>A delivery log proves a delivery. Merer writes about boats, canals and block counts, and every line stays on the river. The mathematics of the site lives somewhere his papyrus never reaches. He moved stone to a site whose geometry was already tied to the size of the Earth.</p><p>The pyramid holds an older receipt of its own. In 1872 the engineer Waynman Dixon opened the narrow shafts of the Queen's Chamber and pulled out a granite ball, a bronze hook and a strip of cedar. The ball and the hook sit in the British Museum in London. The cedar turned up in a cigar tin at the University of Aberdeen in 2020, and radiocarbon dating put it between 3341 and 3094 BC, centuries before the reign the textbooks give to Khufu. We keep the rest of the Giza numbers in the <a href="/case-files/">Case Files</a>.</p>
 
     <p>Lay the receipts side by side. Light, pi, the radius of the planet and its true axis all sit in one building. Each of them was measured by someone else much later, in a library or an observatory, with instruments the builders of Giza never needed.</p><p>The question from the reel still stands, and it gets bigger the longer you look. Someone measured the Earth before anyone measured the Earth. Who handed them the numbers, and what else did they write into that limestone that we still have not learned to read? Put the number you think comes next in the comments.</p>
@@ -191,50 +234,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -249,6 +253,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');

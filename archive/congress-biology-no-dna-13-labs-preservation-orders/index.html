@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../blog.css" />
+  <link rel="stylesheet" href="/assets/css/book-popup.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
   <script>
@@ -155,6 +156,48 @@
 
     <p>Congress is chasing biology that has no DNA. On December 2, 2026, Representative Eric Burlison of Missouri sent preservation requests to thirteen federal labs and contractors, including DARPA, the Army lab at Fort Detrick, Walter Reed, Dugway Proving Ground and NASA. The letters order each one to keep fifteen years of records on two substances. The first is a set of small egg-shaped specimens whose biology matches no known life. The second is an experimental compound tested beside them in animal and human research.</p><p>The letters do not ask anyone to confirm a thing. They freeze evidence. Thirteen offices at the center of America's biological defense machine now have thirty days to answer, and that clock runs out in the first days of January 2027.</p>
 
+        <div id="he-lead-block">
+      <div style="margin: 1.6em 0; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
+        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Free field guide</p>
+        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 600+ Inner Circle members.</p>
+        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
+          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
+          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
+        </form>
+        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
+      </div>
+      <script>
+        (function () {
+          var f = document.querySelector('.he-blog-lm');
+          if (!f) return;
+          f.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var inp = f.querySelector('input[type=email]');
+            var note = document.querySelector('.he-blog-lm-note');
+            var btn = f.querySelector('button');
+            btn.disabled = true;
+            try {
+              var res = await fetch('/.netlify/functions/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
+              });
+              if (res.ok) {
+                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
+                inp.value = '';
+                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
+              } else {
+                note.textContent = 'Something broke. Try again in a minute.';
+              }
+            } catch (err) {
+              note.textContent = 'Something broke. Try again in a minute.';
+            }
+            btn.disabled = false;
+          });
+        })();
+      </script>
+    </div>
+
     <h2>Thirteen Letters, One Date</h2><p>Eric Burlison is the Missouri Republican on the House Oversight Committee who has pushed UAP disclosure harder than almost anyone in the Capitol. On December 2 he signed thirteen preservation requests. Every one went to a federal lab or to a contractor working beside one. Every one carried the same demand.</p><p>Hold every record that touches two named substances, going back fifteen years. That window opens in 2011. It runs through Obama, Trump, Biden and Trump again. It covers every UAP office the Pentagon has stood up and torn down in that time, from the tail end of AATIP to the task force in 2020 to AARO in 2022.</p><p>Three receipts sit in every letter. The substances are named. The window is fixed at fifteen years. The deadline is thirty days. A congressman who writes all three into a letter is building a paper trail with a timer on it.</p><h2>Read the List as a Route</h2><p>The thirteen recipients reach from DARPA to the Army lab at Fort Detrick, from Walter Reed to Dugway Proving Ground, and they end at NASA. Line those five up and they trace the exact path a biological sample would take if someone found it, contained it, studied it and tested it.</p><table><thead><tr><th>Facility</th><th>Location</th><th>What it is built to do</th><th>Why it belongs on this list</th></tr></thead><tbody><tr><td>DARPA</td><td>Arlington, Virginia</td><td>Funds the Pentagon's most advanced research, with a dedicated Biological Technologies Office</td><td>The money. Exotic biology needs a sponsor who can fund it quietly.</td></tr><tr><td>Army lab at Fort Detrick</td><td>Frederick, Maryland</td><td>High-containment work on the most dangerous pathogens the Army studies</td><td>The vault. An unknown organism goes behind the thickest doors the military owns.</td></tr><tr><td>Walter Reed</td><td>Maryland</td><td>Military medicine and human research</td><td>The bodies. Human research on a compound runs through military medicine.</td></tr><tr><td>Dugway Proving Ground</td><td>Tooele County, Utah</td><td>Chemical and biological defense testing on a remote desert range</td><td>The range. Anything too risky for a city lab gets tested in the desert.</td></tr><tr><td>NASA</td><td>Washington, D.C., and field centers</td><td>Astrobiology and planetary protection</td><td>The question. NASA is the agency built to recognize life that did not start on Earth.</td></tr></tbody></table><p>That is funding, containment, human medicine, field testing and the life-beyond-Earth agency, all in one batch of mail. Eight more recipients sit behind those five. Burlison chose all thirteen on purpose.</p><h2>Material One: Eggs That Match No Known Life</h2><p>The first substance is the one that stops people cold. Jake Barber, Burlison's senior adviser, describes Material One as small egg-shaped specimens. He says their biology matches no known life on this planet.</p><p>Barber speaks from inside the story. He says he recovered an egg-shaped object himself in 2025. A man who claims he held one of these objects now advises the congressman who just told thirteen labs to keep every page about them.</p><p>Biology that matches no known life is the phrase that matters. Every organism ever sequenced sits somewhere on the tree of life. A specimen that lands nowhere on that tree forces one conclusion. It came from somewhere else. We track the older recovery claims in our <a href="/case-files/">case files</a>, and the egg shape keeps coming back.</p><h2>Material Two: The Compound Tested on Animals and Humans</h2><p>The second substance is the one that should keep you awake. The requests describe Material Two as an experimental compound studied beside the specimens, in animal research and in human research.</p><p>A lab studies a compound beside a specimen for one reason. It wants to know what that specimen does to living tissue, or what living tissue can be made to do with it. Somebody moved this work from the petri dish to animals. Then somebody moved it to people.</p><p>Human research leaves the heaviest paper trail in government. Consent forms. Dosing logs. Medical outcomes. Those are the files a preservation letter locks in place, and those are the files that answer the only question anyone cares about: who was given this compound, and what happened to them.</p><div class="pull-quote"><p>Nobody has to prove the biology is real to open those files. They only have to keep them.</p></div><h2>A Preservation Order Is a Warning Shot</h2><p>A preservation order is the letter you send when you fear that someone might shred the proof. It creates a legal duty to keep records. Destroy them after that letter lands and you have destroyed evidence Congress asked for by name.</p><p>Defenders of the labs will call this routine congressional housekeeping. Routine housekeeping goes to one office about one incident. This went to thirteen offices across the Pentagon, the Army, military medicine and NASA, on the same day, about two named substances, across fifteen years. That is a coordinated freeze, and the people who wrote it knew which doors to knock on.</p><p>The timing matters too. A congressman who expects full cooperation sends a request for documents. A congressman who expects files to vanish sends a preservation order first. Burlison sent the preservation order.</p><h2>Fifteen Years, Thirty Days</h2><p>The thirty-day deadline turns every recipient into a witness. Each one either answers with records, answers with a claim that nothing exists, or stays silent. All three answers become part of the record.</p><p>A lab that answers with records confirms the program. A lab that claims nothing exists has now said so in writing to Congress, on a date, with a signature. A lab that stays silent hands Burlison the next step on a plate. Our <a href="/forbidden-library/">library</a> holds the earlier paper trails that went quiet the same way.</p><p>Fifteen years of files across thirteen sites is a mountain of paper. Mountains of paper do not get built around nothing.</p>
 
     <p>So ask the question the letters force. Why would a member of Congress tell thirteen federal offices to hold every page on a specimen with no known biology and a compound tested on human beings? If there is nothing in those labs, why lock the files?</p><p>The deadline lands in early January. Thirteen answers are coming, or thirteen silences. Which lab do you think answers last, and what do you think Material Two was really built to do? Tell us in the comments before the clock runs out.</p>
@@ -192,50 +235,11 @@
   </div>
 
 <div id="he-funnel-block">
-      <div style="margin-top: 3em; padding: 32px 32px 28px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35);">
-        <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Before you go</p>
-        <p style="font-family: 'EB Garamond', serif; font-size: 18px; color: #c8c2b4; line-height: 1.6; margin: 0 0 6px;"><strong style="color:#e8e2d4;">7 books the Vatican doesn't want you reading.</strong> Free PDF. The texts they cut, with sources. Joined by 300+ Inner Circle members.</p>
-        <form class="he-blog-lm" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0;">
-          <input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="your@email.com" required style="flex: 1 1 220px; padding: 12px 14px; background: #000; border: 1px solid rgba(212,175,55,0.4); color: #e8e2d4; font-family: 'EB Garamond', serif; font-size: 15px;" />
-          <button type="submit" style="background: #D4AF37; color: #000; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 22px; border: none; cursor: pointer; font-weight: 700; flex: 1 1 160px;">Send it to me</button>
-        </form>
-        <p class="he-blog-lm-note" style="font-family: 'EB Garamond', serif; font-size: 13px; color: rgba(200,194,180,0.55); margin: 10px 0 0; font-style: italic;">No spam. Unsubscribe anytime.</p>
-      </div>
       <div style="margin-top: 2em; padding: 24px 28px; background: #0a0805; border-left: 3px solid #D4AF37;">
         <p style="font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #D4AF37; margin: 0 0 12px;">Go deeper</p>
         <p style="font-family: 'EB Garamond', serif; font-size: 15px; color: #c8c2b4; line-height: 1.6; margin: 0 0 16px;"><strong style="color:#e8e2d4;">The Hidden Canon, Vol. I:</strong> Enoch. Jubilees. Thomas. Mary. Judas. 90 pages, 14 chapters, every receipt cited. The books your Bible quietly removed.</p>
         <a href="/canon/" style="display: inline-block; background: transparent; color: #D4AF37; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; padding: 11px 22px; text-decoration: none; font-weight: 700; border: 1px solid #D4AF37;" onclick="if(window.gtag)gtag('event','canon_click',{source:'blog_archive'})">Read the Canon →</a>
       </div>
-      <script>
-        (function () {
-          var f = document.querySelector('.he-blog-lm');
-          if (!f) return;
-          f.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            var inp = f.querySelector('input[type=email]');
-            var note = document.querySelector('.he-blog-lm-note');
-            var btn = f.querySelector('button');
-            btn.disabled = true;
-            try {
-              var res = await fetch('/.netlify/functions/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: inp.value, source: 'blog_archive' })
-              });
-              if (res.ok) {
-                note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
-                inp.value = '';
-                if (window.gtag) gtag('event', 'lead_magnet_signup', { source: 'blog_archive' });
-              } else {
-                note.textContent = 'Something broke. Try again in a minute.';
-              }
-            } catch (err) {
-              note.textContent = 'Something broke. Try again in a minute.';
-            }
-            btn.disabled = false;
-          });
-        })();
-      </script>
     </div>
 
     <!-- External affiliate blocks (Amazon books + NordVPN) removed 2026-10-21 per Fatih:
@@ -250,6 +254,7 @@
   </footer>
 
   <script src="/assets/js/toc.js" defer></script>
+  <script src="/assets/js/book-popup.js" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('nav-toggle');
