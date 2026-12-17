@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Books the Vatican Doesn't Want You Reading, Free Download · Hidden Epoch</title>
+  <meta name="description" content="A free Hidden Epoch field guide. Seven books removed from your Bible, plus one bonus. Real translations. Documented removal dates. Why each one threatened the church." />
+  <link rel="canonical" href="https://hiddenepoch.com/lost-books" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-mark.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo-mark.jpg" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hidden Epoch" />
+  <meta property="og:url" content="https://hiddenepoch.com/lost-books" />
+  <meta property="og:title" content="7 Books the Vatican Doesn't Want You Reading, Free Download" />
+  <meta property="og:description" content="A free Hidden Epoch field guide. Seven books removed from your Bible, plus one bonus." />
+  <meta property="og:image" content="https://hiddenepoch.com/assets/banner.jpeg" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "7 Books the Vatican Doesn't Want You Reading",
+    "url": "https://hiddenepoch.com/lost-books",
+    "description": "A free Hidden Epoch field guide. Seven books removed from your Bible, plus one bonus. Real translations and documented removal dates.",
+    "isPartOf": { "@type": "WebSite", "name": "Hidden Epoch", "url": "https://hiddenepoch.com/" },
+    "primaryImageOfPage": "https://hiddenepoch.com/assets/banner.jpeg"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GEBZWHLQSK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GEBZWHLQSK');
+  </script>
+  <script src="/assets/js/attribution.js"></script>
+
+  <style>
+    /* Lost-books-specific styling layered on top of site style.css */
+    .lm-hero {
+      position: relative;
+      padding: 7rem 1.5rem 3.5rem;
+      text-align: center;
+      background: linear-gradient(180deg, #0a0805 0%, #000 100%);
+      overflow: hidden;
+    }
+    .lm-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center top, rgba(212,175,55,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .lm-hero-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .lm-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #D4AF37;
+      margin-bottom: 1.5rem;
+    }
+    .lm-hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 700;
+      color: #f0ead8;
+      line-height: 1.05;
+      margin: 0 0 1rem;
+    }
+    .lm-hero h1 .gold { color: #D4AF37; }
+    .lm-hero h1 .bonus {
+      display: block;
+      font-size: 0.45em;
+      letter-spacing: 0.18em;
+      color: #D4AF37;
+      margin-top: 0.6rem;
+    }
+    .lm-hero-sub {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: #c8c2b4;
+      max-width: 560px;
+      margin: 1.2rem 0 0;
+    }
+
+    /* Single-column hero: headline, wide banner, form. Banner stays short on phones. */
+    .lm-hero-copy { min-width: 0; }
+    .lm-hero-sub { margin-left: auto; margin-right: auto; }
+
+    .lm-banner-img {
+      display: block;
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+      margin: 1.6rem auto 0;
+      border: 1px solid rgba(212,175,55,0.3);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(212,175,55,0.1);
+    }
+
+    @media (max-width: 820px) {
+      .lm-hero { padding: 2.75rem 1.5rem 3rem; }
+      .lm-banner-img { margin-top: 1.2rem; }
+      .lm-hero-sub { font-size: 1.02rem; }
+    }
+
+    /* Inline hero form block */
+    .lm-hero-form { margin-top: 1.8rem; }
+    .lm-hero-form .lm-cta-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #D4AF37;
+      margin: 0 0 0.7rem;
+    }
+
+    /* Cross-links to the paid products */
+    .lm-products { padding: 4rem 1.5rem; background: #000; }
+    .lm-products-inner { max-width: 1080px; margin: 0 auto; }
+    .lm-products h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      color: #f0ead8;
+      text-align: center;
+      margin: 0 0 0.6rem;
+    }
+    .lm-products h2 .gold { color: #D4AF37; }
+    .lm-products-sub {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      color: rgba(200,194,180,0.7);
+      text-align: center;
+      margin: 0 0 2.4rem;
+    }
+    .lm-prodgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+    }
+    .lm-prod {
+      display: flex;
+      flex-direction: column;
+      background: #0a0805;
+      border: 1px solid rgba(212,175,55,0.18);
+      padding: 1.4rem;
+      text-decoration: none;
+      transition: border-color 0.2s ease;
+    }
+    .lm-prod:hover { border-color: rgba(212,175,55,0.45); }
+    .lm-prod .lm-book-tag { margin: 0 0 0.5rem; }
+    .lm-prod h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.2rem;
+      color: #f0ead8;
+      margin: 0 0 0.5rem;
+      line-height: 1.25;
+    }
+    .lm-prod p {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.88rem;
+      color: rgba(200,194,180,0.75);
+      line-height: 1.5;
+      margin: 0 0 1rem;
+    }
+    .lm-prod-foot {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .lm-prod-price {
+      font-family: 'Cinzel', serif;
+      color: #f0ead8;
+      font-size: 1.25rem;
+      white-space: nowrap;
+    }
+    .lm-prod-cta {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #D4AF37;
+      white-space: nowrap;
+    }
+
+    .lm-form-section {
+      padding: 3.5rem 1.5rem 5rem;
+      text-align: center;
+      background: #000;
+    }
+    .lm-form-inner {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .lm-form-inner h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      color: #f0ead8;
+      margin: 0 0 0.8rem;
+    }
+    .lm-form-inner > p {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      color: #c8c2b4;
+      line-height: 1.55;
+      margin: 0 0 1.6rem;
+    }
+    .lm-form {
+      display: flex;
+      gap: 0.6rem;
+      max-width: 460px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .lm-form input[type="email"] {
+      flex: 1;
+      min-width: 200px;
+      background: #0a0805;
+      border: 1px solid rgba(212,175,55,0.3);
+      color: #f0ead8;
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      padding: 0.9rem 1.1rem;
+      outline: none;
+    }
+    .lm-form input[type="email"]:focus {
+      border-color: #D4AF37;
+    }
+    .lm-form button {
+      background: #D4AF37;
+      color: #000;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.6rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .lm-form button:hover { background: #c4a02e; }
+    .lm-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .lm-note {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.88rem;
+      color: rgba(200,194,180,0.6);
+      margin-top: 1rem;
+    }
+    .lm-proof {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: #c9a84c;
+      margin-top: 1rem;
+    }
+
+    .lm-bookgrid {
+      padding: 4rem 1.5rem;
+      background: #050402;
+    }
+    .lm-bookgrid-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .lm-bookgrid h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      color: #f0ead8;
+      text-align: center;
+      margin: 0 0 2.5rem;
+    }
+    .lm-bookgrid h2 .gold { color: #D4AF37; }
+    .lm-books {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .lm-book {
+      background: #0a0805;
+      border: 1px solid rgba(212,175,55,0.18);
+      padding: 1.4rem;
+      transition: border-color 0.2s ease;
+    }
+    .lm-book:hover { border-color: rgba(212,175,55,0.4); }
+    .lm-book-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #D4AF37;
+      margin: 0 0 0.6rem;
+    }
+    .lm-book h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.25rem;
+      color: #f0ead8;
+      margin: 0 0 0.6rem;
+      line-height: 1.25;
+    }
+    .lm-book p {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.9rem;
+      color: rgba(200,194,180,0.75);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .lm-timeline {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-top: 2.5rem;
+      background: #0a0805;
+      border: 1px solid rgba(212,175,55,0.4);
+      padding: 1.6rem;
+    }
+    .lm-timeline img {
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(212,175,55,0.3);
+    }
+    .lm-timeline h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.45rem;
+      color: #f0ead8;
+      margin: 0 0 0.7rem;
+      line-height: 1.25;
+    }
+    .lm-timeline p {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      color: rgba(200,194,180,0.85);
+      line-height: 1.55;
+      margin: 0 0 0.8rem;
+    }
+    @media (max-width: 640px) {
+      .lm-timeline { grid-template-columns: 1fr; }
+      .lm-timeline img { max-width: 320px; margin: 0 auto; display: block; }
+    }
+    .lm-bonus { border-color: rgba(212,175,55,0.4); }
+    .lm-bonus .lm-book-tag { color: #f0ead8; }
+
+    .lm-trust {
+      padding: 3rem 1.5rem 4rem;
+      text-align: center;
+      background: #000;
+    }
+    .lm-trust p {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(200,194,180,0.6);
+      line-height: 1.6;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+  .lm-sticky { display: none; }
+  @media (max-width: 820px) {
+    .lm-sticky { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; padding: .65rem 1rem calc(.65rem + env(safe-area-inset-bottom)); background: rgba(10,10,10,.96); border-top: 1px solid #c9a227; transform: translateY(110%); transition: transform .25s ease; }
+    .lm-sticky.show { transform: none; }
+    .lm-sticky a { display: block; text-align: center; background: #c9a227; color: #0a0a0a; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .9rem; padding: .85rem 1rem; text-decoration: none; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- NAV (matches index.html) -->
+<nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <img src="/assets/logo-mark.jpg" alt="Hidden Epoch" />
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="/archive/">Investigations</a>
+        <a href="/blueprint/">The Blueprint</a>
+        <a href="/books/">Books</a>
+        <a href="/contact/">Contact</a>
+        <div class="nav-shop">
+          <button type="button" class="nav-shop-label" aria-haspopup="true">Shop</button>
+          <div class="nav-shop-menu">
+          <a href="/maps/" class="nav-shop-item is-feature"><span class="nav-shop-name">Mystery Maps</span><span class="nav-shop-blurb">Best seller, 13 maps for $9</span></a>
+          <a href="/forbidden-library/" class="nav-shop-item"><span class="nav-shop-name">The Forbidden Library</span><span class="nav-shop-blurb">All five, best value</span></a>
+          <a href="/canon/" class="nav-shop-item"><span class="nav-shop-name">The Hidden Canon</span><span class="nav-shop-blurb">The forbidden texts</span></a>
+          <a href="/case-files/" class="nav-shop-item"><span class="nav-shop-name">Case Files</span><span class="nav-shop-blurb">Classified dossiers</span></a>
+          <a href="/shop/" class="nav-shop-item"><span class="nav-shop-name">The Whole Shop</span><span class="nav-shop-blurb">Every product, one page</span></a>
+          </div>
+        </div>
+        <a href="/#join" class="nav-cta">Join</a>
+        <div class="nav-socials">
+          <a href="https://www.tiktok.com/@HiddenEpochH" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.73a8.18 8.18 0 004.78 1.53V6.79a4.85 4.85 0 01-1.01-.1z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/hiddenepochh" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@hiddenepochh" target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+<div class="lm-sticky" id="lm-sticky"><a href="#get-it">Send Me the PDF →</a></div>
+<!-- HERO -->
+<section class="lm-hero">
+  <div class="lm-hero-inner lm-hero-copy">
+    <div class="lm-eyebrow">Free Download · Hidden Epoch Field Guide · Vol. I</div>
+    <h1>
+      <span class="gold">7 Books</span><br>
+      the Vatican doesn't<br>
+      want you reading
+      <span class="bonus">+ 1 Bonus Book + The Timeline</span>
+    </h1>
+    <p class="lm-hero-sub">
+      Real translations. Specific councils. Documented removal dates. The seven books your church removed, the year it did it, and exactly what was too dangerous for the canon. Plus one bonus book that is the source of every image of hell you have ever been shown.
+    </p>
+    <img class="lm-banner-img" src="/assets/lead-magnet-banner.jpg" alt="Ancient forbidden books and scrolls by candlelight, Hidden Epoch Field Guide" />
+    <div class="lm-hero-form" id="lm-hf">
+      <p class="lm-cta-label">Enter your email. The PDF is yours.</p>
+      <form class="lm-form">
+        <input type="email" class="lm-email" placeholder="your@email.com" required />
+        <button type="submit" class="lm-btn">Send Me the PDF →</button>
+      </form>
+      <p class="lm-proof">630 readers already have the file.</p>
+      <p class="lm-note">The download link arrives in your inbox within seconds. No spam, unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK GRID -->
+<section class="lm-bookgrid">
+  <div class="lm-bookgrid-inner">
+    <h2>What you're <span class="gold">getting</span></h2>
+    <div class="lm-books">
+      <div class="lm-book">
+        <p class="lm-book-tag">Book One</p>
+        <h3>The Book of Enoch</h3>
+        <p>200 angels named. Mount Hermon dated. The Nephilim explained. Removed at Laodicea 364 AD. Quoted in Jude.</p>
+      </div>
+      <div class="lm-book">
+        <p class="lm-book-tag">Book Two</p>
+        <h3>The Book of Jubilees</h3>
+        <p>Genesis rewritten with explicit dates and a 364-day calendar. Two calendars in scripture meant one had to go.</p>
+      </div>
+      <div class="lm-book">
+        <p class="lm-book-tag">Book Three</p>
+        <h3>The Book of Jasher</h3>
+        <p>The Bible cites it as a source twice. Then refuses to include it. The footnote deleted from the published edition.</p>
+      </div>
+      <div class="lm-book">
+        <p class="lm-book-tag">Book Four</p>
+        <h3>The Gospel of Thomas</h3>
+        <p>114 sayings of Jesus. No crucifixion. No priest required. Buried in a clay jar at Nag Hammadi in 367 AD. Recovered 1945.</p>
+      </div>
+      <div class="lm-book">
+        <p class="lm-book-tag">Book Five</p>
+        <h3>The Gospel of Mary Magdalene</h3>
+        <p>Mary received teachings the male disciples did not. Peter argued. Levi defended her. The text didn't survive the canon.</p>
+      </div>
+      <div class="lm-book">
+        <p class="lm-book-tag">Book Six</p>
+        <h3>The Gospel of Philip</h3>
+        <p>Mary Magdalene named as Jesus's "companion" in Coptic. The passage Dan Brown made famous was buried for sixteen centuries.</p>
+      </div>
+      <div class="lm-book">
+        <p class="lm-book-tag">Book Seven</p>
+        <h3>The First Book of Adam and Eve</h3>
+        <p>The post-Eden narrative Genesis cuts. "Our bodies were not as they are now, but lighter and brighter, like stars."</p>
+      </div>
+      <div class="lm-book lm-bonus">
+        <p class="lm-book-tag">+ Bonus Book</p>
+        <h3>The Apocalypse of Peter</h3>
+        <p>The source of every image of hell you've ever been shown. Dante read it. Bosch read it. Your Bible doesn't include it.</p>
+      </div>
+    </div>
+
+    <div class="lm-timeline">
+      <img src="/assets/cut-books-timeline-preview.jpg" alt="Books Cut From Your Bible, a one-page timeline from 144 AD to 1826" loading="lazy" width="850" height="1100" />
+      <div>
+        <p class="lm-book-tag">+ Free With It</p>
+        <h3>Books Cut From Your Bible: the one-page timeline</h3>
+        <p>Twelve cuts. Marcion in 144 AD. Athanasius in 367. Nicaea ordering the Acts of John into the fire in 787. Trent sealing the canon in 1546. The council, the year, and the words they used to bury each book, on a single printable page.</p>
+        <p>Both downloads arrive in the same email.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL CAPTURE (second ask, for readers who scrolled the grid) -->
+<section class="lm-form-section" id="get-it">
+  <div class="lm-form-inner">
+    <h2>Seen enough. Send the guide.</h2>
+    <p>Inner Circle members get the field guide plus every new investigation as it drops. No spam. Unsubscribe anytime.</p>
+    <form class="lm-form">
+      <input type="email" class="lm-email" placeholder="your@email.com" required />
+      <button type="submit" class="lm-btn">Send Me the PDF →</button>
+    </form>
+    <p class="lm-note">The download link arrives in your inbox within seconds.</p>
+  </div>
+</section>
+
+<!-- CROSS-LINKS TO PAID PRODUCTS -->
+<section class="lm-products">
+  <div class="lm-products-inner">
+    <h2>When you want the <span class="gold">full dossier</span></h2>
+    <p class="lm-products-sub">The free guide is the door. These are the rooms behind it.</p>
+    <div class="lm-prodgrid">
+      <a class="lm-prod" href="/maps/">
+        <p class="lm-book-tag">Best Seller</p>
+        <h3>The Mystery Map Collection</h3>
+        <p>13 museum maps restored, print-ready to 24 inches. With the briefing on each one.</p>
+        <div class="lm-prod-foot"><span class="lm-prod-price">$9</span><span class="lm-prod-cta">Get all 13 →</span></div>
+      </a>
+      <a class="lm-prod" href="/canon/">
+        <p class="lm-book-tag">The Texts</p>
+        <h3>The Hidden Canon</h3>
+        <p>14 books the church cut from your Bible. 90 pages, manuscript receipts on every claim.</p>
+        <div class="lm-prod-foot"><span class="lm-prod-price">$13.99</span><span class="lm-prod-cta">Get the Canon →</span></div>
+      </a>
+      <a class="lm-prod" href="/case-files/">
+        <p class="lm-book-tag">Investigations</p>
+        <h3>The Classified Case Files</h3>
+        <p>Three full dossiers. The Great Pyramid, Gobekli Tepe, the Antikythera Mechanism.</p>
+        <div class="lm-prod-foot"><span class="lm-prod-price">$19</span><span class="lm-prod-cta">Open the files →</span></div>
+      </a>
+      <a class="lm-prod" href="/books/">
+        <p class="lm-book-tag">Reading List</p>
+        <h3>The Source Books</h3>
+        <p>The hand-picked books behind every investigation. Mesopotamia, the Bible, lost civilizations.</p>
+        <div class="lm-prod-foot"><span class="lm-prod-price">Free</span><span class="lm-prod-cta">See the list →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="lm-trust">
+  <p>"The Vatican didn't remove these books because they were lies. They removed them because they were too specific."</p>
+</section>
+
+<!-- FOOTER (matches site pattern) -->
+<footer>
+    <div class="footer-inner">
+      <img src="/assets/logo-mark.jpg" alt="Hidden Epoch" class="footer-logo" />
+      <p class="footer-tagline">History they buried. We dig it up.</p>
+      <div class="footer-links footer-shop">
+        <a href="/lost-books">Free Lost Books</a>
+        <a href="/canon/">The Hidden Canon</a>
+        <a href="/case-files/">Case Files</a>
+        <a href="/maps/">Mystery Maps</a>
+        <a href="/books/">Books</a>
+              <a href="/forbidden-library/">Forbidden Library</a><a href="/whose-bible/">Free Canon Chart</a><a href="/shop/">All Products</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.tiktok.com/@HiddenEpochH" target="_blank">TikTok</a>
+        <a href="https://www.instagram.com/hiddenepochh" target="_blank">Instagram</a>
+        <a href="https://www.youtube.com/@hiddenepochh" target="_blank">YouTube</a>
+      </div>
+      <p class="footer-legal" style="font-family:'EB Garamond',serif;font-size:13px;color:var(--text-dim);margin:0 0 10px;">
+        <a href="/privacy/" style="color:var(--gold-dim);margin:0 8px;">Privacy</a> ·
+        <a href="/terms/" style="color:var(--gold-dim);margin:0 8px;">Terms</a> ·
+        <a href="/refund/" style="color:var(--gold-dim);margin:0 8px;">Refund</a> ·
+        <a href="/contact/" style="color:var(--gold-dim);margin:0 8px;">Contact</a> ·
+        <a href="/affiliate-disclosure/" style="color:var(--gold-dim);margin:0 8px;">Affiliate Disclosure</a>
+      </p>
+      <p class="footer-copy">© 2026 Hidden Epoch. All rights reserved.</p>
+    </div>
+  </footer>
+
+<script>
+  // Mobile nav
+  (function () {
+    var btn = document.getElementById('nav-toggle');
+    var menu = document.getElementById('nav-links');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+
+  // Subscribe forms (hero + second ask share this handler)
+  document.querySelectorAll('.lm-form').forEach(function (form) {
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var email = form.querySelector('.lm-email').value;
+      var btn = form.querySelector('.lm-btn');
+      var note = form.parentElement.querySelector('.lm-note');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      try {
+        var res = await fetch('/.netlify/functions/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, source: 'lead_magnet' })
+        });
+        var data = await res.json();
+        if (data.success) {
+          btn.textContent = 'Check your inbox ✓';
+          if (note) note.textContent = 'PDF sent. Taking you to your download page...';
+          // Fire the lead conversion HERE on the real form, tagged with the persisted source so the
+          // DM funnel and reels get credit (this used to only fire a step later on /welcome, and
+          // utm_medium was lost). beacon transport so it survives the redirect below.
+          var a = (window.HEAttr && HEAttr.get()) || {};
+          try {
+            gtag('event', 'generate_lead', {
+              method: 'lost_books',
+              form_position: form === document.querySelector('.lm-form') ? 'hero' : 'second_ask',
+              lead_magnet: '7_hidden_books',
+              source: a.utm_source || 'direct',
+              medium: a.utm_medium || 'none',
+              campaign: a.utm_campaign || 'none',
+              transport_type: 'beacon'
+            });
+          } catch (ev) {}
+          // Redirect to the thank-you page, carrying any UTM params through for attribution.
+          var qs = window.location.search || '';
+          window.location.href = '/welcome/' + qs;
+        } else {
+          btn.textContent = 'Send Me the PDF →';
+          btn.disabled = false;
+          if (note) note.textContent = data.error || 'Something went wrong. Try again.';
+        }
+      } catch {
+        btn.textContent = 'Send Me the PDF →';
+        btn.disabled = false;
+        if (note) note.textContent = 'Network error. Try again.';
+      }
+    });
+  });
+</script>
+
+<script>
+(function(){var bar=document.getElementById('lm-sticky'),hero=document.querySelector('.lm-hero-form'),end=document.getElementById('get-it');if(!bar||!hero||!end||!('IntersectionObserver' in window))return;var a=false,b=false;function u(){bar.classList.toggle('show',!a&&!b);}
+new IntersectionObserver(function(e){a=e[0].isIntersecting;u();}).observe(hero);
+new IntersectionObserver(function(e){b=e[0].isIntersecting;u();}).observe(end);})();
+</script>
+</body>
+</html>
