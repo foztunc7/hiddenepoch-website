@@ -2,7 +2,7 @@
    Posts to the same /.netlify/functions/subscribe endpoint as every other form (Resend audience "Hidden Epoch Inner Circle"). */
 (function () {
   var KEY = 'he_book_popup_v1';
-  var DELAY_MS = 3000;
+  var DELAY_MS = 8000; // funnel 2026-12-19: 3s fired before archive readers read a line (2 form starts / 22 views 12/17-18); Drip test 8s beat 2s by 34.6%
   var store;
   try { store = window.localStorage; store.getItem(KEY); } catch (e) { return; }
   if (store.getItem(KEY)) return;
