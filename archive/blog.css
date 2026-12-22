@@ -812,3 +812,19 @@ footer {
 .post-toc li { margin: 0.35em 0; font-size: 1.02rem; line-height: 1.45; color: var(--text); }
 .post-toc a { color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(212,175,55,0.3); }
 .post-toc a:hover { color: var(--gold); }
+
+/* Archive index: free-book rail. Sticky right column on desktop, compact card above the list otherwise. */
+.archive-rail { display: flex; gap: 18px; align-items: center; max-width: 920px; margin: 32px 40px 0; padding: 20px; background: #0a0805; border: 1px solid rgba(212,175,55,0.35); }
+.archive-rail img { width: 92px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 65%; flex: none; }
+.rail-label { display: block; font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.archive-rail .rail-title { font-family: 'Cinzel', serif; font-size: 1.1rem; line-height: 1.35; color: var(--white); margin: 0 0 8px; }
+.archive-rail .rail-text { font-size: 1rem; line-height: 1.55; color: var(--text-dim); margin: 0 0 14px; }
+.rail-btn { display: inline-block; background: var(--gold); color: #000; font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; padding: 13px 20px; }
+.rail-alt { display: block; margin-top: 12px; font-size: 0.95rem; color: var(--gold); }
+@media (max-width: 760px) { .archive-rail { margin: 24px 16px 0; padding: 16px; gap: 14px; } .archive-rail img { width: 76px; } .archive-rail .rail-text { display: none; } }
+@media (min-width: 1100px) {
+  .archive-layout { display: grid; grid-template-columns: minmax(0, 960px) 280px; justify-content: center; align-items: start; }
+  .archive-layout .posts-grid { grid-column: 1; grid-row: 1; width: 100%; box-sizing: border-box; }
+  .archive-rail { grid-column: 2; grid-row: 1; position: sticky; top: 96px; display: block; margin: 40px 0 40px; text-align: center; }
+  .archive-rail img { width: 190px; margin: 0 auto 16px; display: block; }
+}
