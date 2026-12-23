@@ -19,6 +19,35 @@ function unsubUrl(email, apiKey) {
   return `https://hiddenepoch.com/.netlify/functions/unsubscribe?e=${encodeURIComponent(e)}&t=${t}`;
 }
 
+// Where a signup came from, saved on the Resend contact (first touch: an existing contact returns
+// 422 and keeps its original values). Sources, best first: the he_attr cookie that attribution.js
+// writes from the landing UTMs, then UTMs on the page URL in the Referer (same-origin fetch sends it
+// in full), then the Referer host. Read back with scripts/signup_sources.py.
+function signupAttribution(event, form) {
+  const h = event.headers || {};
+  const clip = (v) => String(v || "").replace(/[^\w.\-/:]/g, "_").slice(0, 80);
+  let utm = {};
+  const m = String(h.cookie || "").match(/(?:^|;\s*)he_attr=([^;]+)/);
+  if (m) {
+    try { utm = JSON.parse(decodeURIComponent(m[1])); } catch {}
+  }
+  let page = "";
+  try {
+    const ref = new URL(h.referer || h.referrer || "");
+    page = ref.pathname;
+    if (!utm.utm_source && ref.searchParams.get("utm_source")) {
+      utm = Object.fromEntries(["utm_source", "utm_medium", "utm_campaign"].map((k) => [k, ref.searchParams.get(k) || ""]));
+    }
+  } catch {}
+  return {
+    signup_source: clip(utm.utm_source || "none"),
+    signup_medium: clip(utm.utm_medium),
+    signup_campaign: clip(utm.utm_campaign),
+    signup_form: clip(form),
+    signup_page: clip(page),
+  };
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod === "OPTIONS") {
     return {
@@ -58,7 +87,7 @@ exports.handler = async (event) => {
     const contactRes = await fetch(`https://api.resend.com/audiences/${AUDIENCE_ID}/contacts`, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ email, unsubscribed: false }),
+      body: JSON.stringify({ email, unsubscribed: false, properties: signupAttribution(event, source) }),
     });
     if (!contactRes.ok && contactRes.status !== 422) {
       const err = await contactRes.json().catch(() => ({}));

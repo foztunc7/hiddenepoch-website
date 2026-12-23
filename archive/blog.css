@@ -292,7 +292,9 @@ img { display: block; max-width: 100%; height: auto; }
   margin-top: 14px;
 }
 @media (max-width: 640px) {
-  .hero-frame { aspect-ratio: 4 / 5; }
+  /* phones: the frame takes the cover's own shape, so 16:9 covers get no empty bars */
+  .hero-frame { aspect-ratio: auto; }
+  .hero-frame .hero-main { height: auto; max-height: 125vw; }
 }
 
 /* ── IN-BODY FIGURE ── */
