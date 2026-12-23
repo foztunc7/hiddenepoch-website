@@ -29,8 +29,8 @@
           '<span class="bp-spark"></span><span class="bp-spark"></span><span class="bp-spark"></span><span class="bp-spark"></span><span class="bp-spark"></span>' +
         '</div>' +
         '<p class="bp-eyebrow">Free Field Guide &middot; 11 Pages</p>' +
-        '<h3 id="bp-title">Open the book they closed.</h3>' +
-        '<p class="bp-desc">7 books erased from your Bible, plus one bonus. Real translations, dated removals, yours free.</p>' +
+        '<h3 id="bp-title">7 books they cut from your Bible.</h3>' + // funnel 12/23: was abstract "Open the book they closed."; 64 views -> ~5 form starts/7d. Specific + named beats generic (gauravtiwari.org lead-magnet data)
+        '<p class="bp-desc">Enoch, Jubilees, Jasher, Thomas, Mary Magdalene and two more, plus one bonus. Real translations, the date each was cut. Yours free.</p>' +
         '<form class="bp-form" novalidate>' +
           '<input type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Email address" required />' +
           '<button type="submit" class="btn-gold">Send me the field guide</button>' +
