@@ -117,6 +117,11 @@ img { display: block; max-width: 100%; height: auto; }
     margin: 0 0 22px 0;
   }
 }
+/* Desktop: keep the whole text column beside the thumbnail (the Read link used to drop under it) */
+@media (min-width: 761px) {
+  .post-card:has(.card-thumb) { position: relative; padding-left: 300px; min-height: 244px; }
+  .post-card:has(.card-thumb) .card-thumb { float: none; position: absolute; left: 32px; top: 32px; margin: 0; }
+}
 .post-card:hover { border-color: rgba(212,175,55,0.4); opacity: 1; }
 .post-card .tag {
   font-family: 'Cinzel', serif;
@@ -769,28 +774,22 @@ footer {
   }
 }
 
-/* Unpublished Blueprint parts: sealed-file placeholder in the thumb slot */
-.post-card .card-thumb-sealed {
-  float: left;
-  width: 240px;
-  aspect-ratio: 4 / 3;
-  margin: 4px 28px 0 0;
-  border: 1px dashed rgba(212,175,55,0.3);
-  background: radial-gradient(ellipse at center, rgba(212,175,55,0.08), rgba(0,0,0,0) 70%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-family: 'Cinzel', serif;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: rgba(212,175,55,0.7);
-  font-size: 0.7rem;
-}
-.post-card .card-thumb-sealed b { font-size: 2rem; letter-spacing: 0.06em; color: rgba(241,215,122,0.85); font-weight: 600; }
+/* Blueprint hub: unpublished parts as a compact grid, then the free PDF */
+.sealed-block { max-width: 1000px; margin: -88px auto 0; padding: 0 40px; }
+.sealed-block h2 { font-size: 1.1rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 18px; }
+.sealed-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.sealed-grid li { border: 1px dashed rgba(212,175,55,0.3); padding: 18px 12px; text-align: center; font-family: 'Cinzel', serif; }
+.sealed-grid span { display: block; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.sealed-grid b { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+.hub-free { max-width: 640px; margin: 48px auto 0; padding: 28px 24px; text-align: center; background: var(--charcoal); border: 1px solid rgba(212,175,55,0.35); }
+.hub-free span { font: 600 0.68rem 'Cinzel', serif; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); }
+.hub-free h2 { font-size: 1.35rem; color: var(--white); margin: 10px 0; line-height: 1.3; }
+.hub-free p { color: var(--text-dim); margin: 0 0 18px; }
+.hub-free a { display: inline-block; background: var(--gold); color: #000; font: 700 0.75rem 'Cinzel', serif; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; padding: 14px 22px; }
 @media (max-width: 760px) {
-  .post-card .card-thumb-sealed { float: none; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 22px 0; }
+  .sealed-block { margin-top: -48px; padding: 0 20px; }
+  .sealed-grid { grid-template-columns: repeat(2, 1fr); }
+  .hub-free { margin: 40px 20px 0; }
 }
 
 /* Jump list built by /assets/js/toc.js from each post's h2s */
