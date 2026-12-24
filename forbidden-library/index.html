@@ -235,6 +235,17 @@
       margin: 0;
     }
     .faq-item p a { color: var(--gold); }
+    @media (max-width: 640px) {
+      .vault-hero { display: flex; flex-direction: column; padding: 88px 18px 32px; }
+      .vault-hero h1 { font-size: 30px; margin-bottom: 26px; }
+      .vault-hero .vault-offer { order: 1; width: 100%; box-sizing: border-box; margin-top: 0; }
+      .vault-hero .lede { order: 2; margin-top: 28px; }
+    }
+    @media (min-width: 1000px) {
+      .vault-contents { grid-template-columns: repeat(6, 1fr); }
+      .vault-item { grid-column: span 2; }
+      .vault-item:nth-child(4) { grid-column: 2 / span 2; }
+    }
   </style>
 </head>
 <body>
