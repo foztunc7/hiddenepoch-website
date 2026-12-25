@@ -877,3 +877,10 @@ footer {
 .bp-band h2 { font-family:'Cinzel',serif; font-size:clamp(26px,4vw,38px); color:var(--white); margin:0 0 10px; line-height:1.2; }
 .bp-band p { font-family:'EB Garamond',serif; color:var(--text); font-size:17px; line-height:1.5; margin:0; max-width:640px; }
 @media (max-width: 640px) { .bp-band-link { padding:24px 20px; } .bp-band-link .btn-gold { width:100%; text-align:center; box-sizing:border-box; } }
+
+/* Below 1025px the nav scrolls with the page (nav.css), so heroes need no
+   allowance for a pinned one. `body` outranks the per-page inline rules. */
+@media (max-width: 1024px) {
+  body .hero--home, body .hero--split, body .books-hero, body .vault-hero,
+  body .wl-hero, body .shop-hero, body .doc { padding-top: 36px; }
+}

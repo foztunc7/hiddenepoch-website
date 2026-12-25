@@ -197,11 +197,10 @@ img { display: block; max-width: 100%; height: auto; }
 .breadcrumb .current {
   color: var(--gold);
   opacity: 0.95;
-  flex: 1 1 100%;
+  flex: 0 1 auto;
   min-width: 0;
   white-space: normal;
   word-wrap: break-word;
-  margin-top: 4px;
 }
 
 /* ── ARTICLE HEADER ── */
@@ -828,4 +827,11 @@ footer {
   .archive-layout .posts-grid { grid-column: 1; grid-row: 1; width: 100%; box-sizing: border-box; }
   .archive-rail { grid-column: 2; grid-row: 1; position: sticky; top: 96px; display: block; margin: 40px 0 40px; text-align: center; }
   .archive-rail img { width: 190px; margin: 0 auto 16px; display: block; }
+}
+
+/* Below 1025px the nav scrolls with the page (nav.css), so no allowance for a
+   pinned one. */
+@media (max-width: 1024px) {
+  body .breadcrumb { padding-top: 28px; }
+  body .archive-hero { padding-top: 40px; }
 }
