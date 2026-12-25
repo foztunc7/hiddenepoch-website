@@ -253,38 +253,21 @@ img { display: block; max-width: 100%; height: auto; }
   margin: 0 auto;
   padding: 0 24px;
 }
-/* portrait reel thumbs and native 16:9 covers share one frame: the image is
-   never cropped, the letterbox is filled by a blurred copy of itself */
+/* the cover keeps its own shape (most are portrait), framed and centered, never
+   cropped and never padded out to 16:9 */
 .hero-frame {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #070709;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   border: 1px solid rgba(212, 175, 55, 0.22);
 }
-.hero-frame .hero-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(26px) brightness(0.38) saturate(0.6);
-  transform: scale(1.15);
-}
 .hero-frame .hero-main {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
   display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(560px, 125vw);
   filter: saturate(0.92) contrast(1.05);
-}
-.hero-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.5) 100%);
 }
 .article-hero .caption {
   font-family: 'Cinzel', serif;
@@ -294,11 +277,6 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--text-dim);
   text-align: center;
   margin-top: 14px;
-}
-@media (max-width: 640px) {
-  /* phones: the frame takes the cover's own shape, so 16:9 covers get no empty bars */
-  .hero-frame { aspect-ratio: auto; }
-  .hero-frame .hero-main { height: auto; max-height: 125vw; }
 }
 
 /* ── IN-BODY FIGURE ── */
