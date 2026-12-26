@@ -749,6 +749,19 @@ footer {
     background: #15120a;
     box-shadow: inset -2px 0 0 rgba(212, 175, 55, 0.55), -3px 0 0 #000;
   }
+  /* Four or more columns run off a phone: say so */
+  .article-body table:has(tr > :nth-child(4))::before {
+    content: "Swipe for more \2192";
+    display: block;
+    position: sticky;
+    left: 0;
+    padding-bottom: 8px;
+    text-align: right;
+    font: 600 0.7rem 'Cinzel', serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
 }
 
 /* Blueprint hub: unpublished parts as a compact grid, then the free PDF */
