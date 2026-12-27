@@ -826,3 +826,20 @@ footer {
   body .breadcrumb { padding-top: 28px; }
   body .archive-hero { padding-top: 40px; }
 }
+
+/* Pinned copy of the jump list, only where the margin beside the 720px column can hold it */
+.post-toc-rail { display: none; }
+@media (min-width: 1200px) {
+  .post-toc-rail {
+    display: block; position: fixed; z-index: 5; top: 104px; right: calc(50% + 368px);
+    width: min(230px, calc(50% - 388px)); max-height: calc(100vh - 140px); overflow-y: auto;
+    box-sizing: border-box; margin: 0; padding: 4px 0 4px 16px; background: none;
+    border-left: 1px solid rgba(212,175,55,0.25);
+    opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s;
+  }
+  .post-toc-rail.is-on { opacity: 1; visibility: visible; }
+  .post-toc-rail ol { list-style: none; padding: 0; }
+  .post-toc-rail li { font-size: 0.95rem; margin: 0.7em 0; }
+  .post-toc-rail a { color: var(--text-dim); border: 0; }
+  .post-toc-rail a:hover, .post-toc-rail a[aria-current] { color: var(--gold); }
+}
