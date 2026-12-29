@@ -77,12 +77,12 @@ a[data-buy-cta]::before, .btn-buy::before {
 /* Centered final-CTA blocks get a brass frame too */
 div:has(> #buy-cta) {
   max-width: 640px; margin-left: auto !important; margin-right: auto !important;
-  padding: 36px 24px 30px !important;
+  padding: 56px 24px 30px !important; /* room for the drop arrow */
   border: 2px solid var(--gold); border-radius: 6px;
   background: linear-gradient(160deg, #15110a 0%, #0a0805 100%);
   box-shadow: 0 0 36px rgba(212,175,55,0.25), inset 0 0 40px rgba(212,175,55,0.06);
 }
-@media (max-width: 760px) { div:has(> #buy-cta) { padding-top: 56px !important; } }
+
 
 /* Vault: strongest treatment */
 .offer-card.vault-offer {

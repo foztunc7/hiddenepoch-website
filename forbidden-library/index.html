@@ -415,6 +415,18 @@
     </div>
   </section>
 
+  <!-- BUY -->
+  <section class="vault-section">
+    <h2>Open the Library</h2>
+    <div class="vault-divider"></div>
+    <div style="text-align:center; margin: 40px 0 8px;">
+      <a href="https://buy.stripe.com/dRm14o8BJ7S2eTJ0eAeZ205" class="btn-gold" id="buy-cta" data-buy-cta style="font-size:1.05rem; padding: 20px 56px;">Open the Library &middot; $27</a>
+    </div>
+    <p style="text-align:center; color: var(--text-dim); font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 18px;">
+      Five volumes &middot; One payment &middot; Instant delivery to your inbox
+    </p>
+  </section>
+
   <!-- EMAIL CAPTURE -->
   <section class="join" id="join">
     <div class="join-inner">
@@ -501,9 +513,8 @@
           currency: 'USD'
         });
       }
-      var buy = document.getElementById('lib-buy');
-      if (buy) {
-        buy.addEventListener('click', function (e) {
+      document.querySelectorAll('[data-buy-cta]').forEach(function (buy) {
+        buy.addEventListener('click', function () {
           if (typeof gtag === 'function') {
             gtag('event', 'begin_checkout', {
               currency: 'USD',
@@ -513,11 +524,12 @@
             });
           }
         });
-      }
+      });
     })();
   </script>
 
   <script src="/assets/js/attribution.js"></script>
   <script src="/assets/js/checkout-capture.js" defer></script>
+  <script src="/assets/js/sticky-buy.js" defer></script>
 </body>
 </html>

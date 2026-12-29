@@ -859,6 +859,7 @@ footer {
     transform: translateY(110%); transition: transform .25s ease;
   }
   .sticky-buy.on { transform: translateY(0); }
+  body:has(.sticky-buy) footer { padding-bottom: 96px; } /* bar never covers the legal line */
   .sticky-buy .btn-gold { display: block; text-align: center; width: 100%; box-sizing: border-box; padding: 14px 12px; font-size: 0.95rem; }
 }
 
