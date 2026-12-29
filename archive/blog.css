@@ -820,6 +820,17 @@ footer {
   .archive-rail img { width: 190px; margin: 0 auto 16px; display: block; }
 }
 
+/* Phones: the article has to start on the first screen. The breadcrumb's last
+   item repeats the h1, and a portrait cover at full height buries the text. */
+@media (max-width: 640px) {
+  .breadcrumb .current, .breadcrumb .sep:has(+ .current) { display: none; }
+  .article-header { padding: 22px 20px 24px; }
+  .article-header .tag { margin-bottom: 14px; }
+  .article-header h1 { margin-bottom: 14px; }
+  .hero-frame .hero-main { max-height: 82vw; }
+  .article-rule { margin: 24px auto 28px; }
+}
+
 /* Below 1025px the nav scrolls with the page (nav.css), so no allowance for a
    pinned one. */
 @media (max-width: 1024px) {
