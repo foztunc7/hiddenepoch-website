@@ -2,7 +2,7 @@
    Posts to the same /.netlify/functions/subscribe endpoint as every other form (Resend audience "Hidden Epoch Inner Circle"). */
 (function () {
   var KEY = 'he_book_popup_v1';
-  var DELAY_MS = 8000; // funnel 2026-12-19: 3s fired before archive readers read a line (2 form starts / 22 views 12/17-18); Drip test 8s beat 2s by 34.6%
+  var DELAY_MS = 45000; // fallback only; scroll depth is the main trigger (funnel 2026-12-29, see arm())
   var store;
   try { store = window.localStorage; store.getItem(KEY); } catch (e) { return; }
   if (store.getItem(KEY)) return;
@@ -113,7 +113,24 @@
     }
   }
 
-  function arm() { timer = setTimeout(open, DELAY_MS); }
+  // funnel 2026-12-29: the 8s timer drew 73 views -> 2 off-page form starts in 7d (12/22-12/28), 30 of 110 views on the
+  // homepage before a scroll. Open on engagement instead: 50% scroll depth, or DELAY_MS if the reader is still on the page.
+  // Ref: Gatilab 2026 popup data (topic-matched, engaged-reader popups 1.5-4% vs homepage 0.4-1.2%), OptiMonk trigger tests.
+  var SCROLL_DEPTH = 0.5;
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    if (max > 0 && window.scrollY / max >= SCROLL_DEPTH) fire();
+  }
+  function fire() {
+    window.removeEventListener('scroll', onScroll);
+    clearTimeout(timer);
+    open();
+  }
+  function arm() {
+    timer = setTimeout(fire, DELAY_MS);
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm); else arm();
 
   window.HEBookPopup = { show: function () { store.removeItem(KEY); open(); } };
