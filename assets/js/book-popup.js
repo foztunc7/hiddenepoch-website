@@ -28,12 +28,12 @@
           '</div></div>' +
           '<span class="bp-spark"></span><span class="bp-spark"></span><span class="bp-spark"></span><span class="bp-spark"></span><span class="bp-spark"></span>' +
         '</div>' +
-        '<p class="bp-eyebrow">Free Field Guide &middot; 11 Pages</p>' +
+        '<p class="bp-eyebrow">Free PDF &middot; 11 Pages</p>' + // funnel 12/30: copy matched to /lost-books, which turns 34 sessions into 17 leads/7d; popup turned 67 views into 1 form start (12/23-12/29)
         '<h3 id="bp-title">7 books they cut from your Bible.</h3>' + // funnel 12/23: was abstract "Open the book they closed."; 64 views -> ~5 form starts/7d. Specific + named beats generic (gauravtiwari.org lead-magnet data)
         '<p class="bp-desc">Enoch, Jubilees, Jasher, Thomas, Mary Magdalene and two more, plus one bonus. Real translations, the date each was cut. Yours free.</p>' +
         '<form class="bp-form" novalidate>' +
           '<input type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Email address" required />' +
-          '<button type="submit" class="btn-gold">Send me the field guide</button>' +
+          '<button type="submit" class="btn-gold">Send Me the PDF &rarr;</button>' +
         '</form>' +
         '<p class="bp-note" role="status" aria-live="polite">Instant delivery to your inbox. No spam.</p>' +
         '<button type="button" class="bp-skip">No thanks</button>' +
