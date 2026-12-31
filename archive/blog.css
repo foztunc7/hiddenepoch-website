@@ -93,35 +93,31 @@ img { display: block; max-width: 100%; height: auto; }
   color: inherit;
   text-decoration: none;
 }
-.post-card::after { content: ""; display: table; clear: both; }
 .post-card .card-thumb {
-  float: left;
-  width: 240px;
+  width: 100%;
   height: auto;
+  /* 4:3 is the shape thumb.jpg is saved at; 16:9 cut faces off portrait covers */
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center 35%;
-  margin: 4px 28px 0 0;
+  margin: 0 0 20px;
   border: 1px solid rgba(212,175,55,0.15);
   filter: saturate(0.85) contrast(1.05) brightness(0.9);
   transition: filter 0.2s;
 }
 .post-card:hover .card-thumb { filter: saturate(1) contrast(1.05) brightness(1); }
-@media (max-width: 760px) {
-  .post-card { padding: 28px 24px; }
-  .post-card .card-thumb {
-    float: none;
-    width: 100%;
-    height: auto;
-    /* 4:3 is the shape thumb.jpg is saved at; 16:9 cut faces off portrait covers */
-    margin: 0 0 22px 0;
-  }
-}
-/* Desktop: keep the whole text column beside the thumbnail (the Read link used to drop under it) */
+@media (max-width: 760px) { .post-card { padding: 28px 24px; } }
+/* Tablet and desktop: card grid, image on top, Read link pinned to the card floor */
 @media (min-width: 761px) {
-  .post-card:has(.card-thumb) { position: relative; padding-left: 300px; min-height: 244px; }
-  .post-card:has(.card-thumb) .card-thumb { float: none; position: absolute; left: 32px; top: 32px; margin: 0; }
+  .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .posts-grid .post-card { display: flex; flex-direction: column; padding: 18px 18px 22px; }
+  .posts-grid .post-card h2 { font-size: 1.2rem; margin-bottom: 12px; }
+  .posts-grid .post-card .tag { margin-bottom: 10px; }
+  .posts-grid .post-card .post-meta { gap: 8px; margin: auto 0 10px; }
+  .posts-grid .post-card .read-more { align-self: flex-start; }
+  .posts-grid .post-meta .author, .posts-grid .post-meta .author + .meta-dot { display: none; }
 }
+@media (min-width: 1100px) { .posts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .post-card:hover { border-color: rgba(212,175,55,0.4); opacity: 1; }
 .post-card .tag {
   font-family: 'Cinzel', serif;
@@ -815,8 +811,8 @@ footer {
 .rail-alt { display: block; margin-top: 12px; font-size: 0.95rem; color: var(--gold); }
 @media (max-width: 760px) { .archive-rail { margin: 24px 16px 0; padding: 16px; gap: 14px; } .archive-rail img { width: 76px; } .archive-rail .rail-text { display: none; } }
 @media (min-width: 1100px) {
-  .archive-layout { display: grid; grid-template-columns: minmax(0, 960px) 280px; justify-content: center; align-items: start; }
-  .archive-layout .posts-grid { grid-column: 1; grid-row: 1; width: 100%; box-sizing: border-box; }
+  .archive-layout { display: grid; grid-template-columns: minmax(0, 1100px) 250px; justify-content: center; align-items: start; padding-right: 32px; }
+  .archive-layout .posts-grid { grid-column: 1; grid-row: 1; width: 100%; max-width: none; box-sizing: border-box; }
   .archive-rail { grid-column: 2; grid-row: 1; position: sticky; top: 96px; display: block; margin: 40px 0 40px; text-align: center; }
   .archive-rail img { width: 190px; margin: 0 auto 16px; display: block; }
 }
