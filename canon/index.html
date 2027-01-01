@@ -82,7 +82,14 @@
       transition: transform 0.4s;
     }
     .canon-cover:hover { transform: perspective(800px) rotateY(0); }
-    @media (max-width: 800px) { .canon-cover { max-width: 230px; } }
+    /* phones: price + buy button on the first screen, the long description follows */
+    @media (max-width: 800px) {
+      .canon-cover { max-width: 160px; }
+      .canon-hero { gap: 20px; padding-top: 20px; }
+      .canon-hero > div:last-child { display: flex; flex-direction: column; }
+      .canon-hero .canon-sub { order: 1; margin: 22px 0 0; }
+      .canon-hero .canon-meta, .canon-hero .canon-trust { order: 2; }
+    }
     .canon-tag {
       font-family: 'Cinzel', serif;
       font-size: 11px;

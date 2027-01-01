@@ -85,7 +85,19 @@
     .cf-fan img:nth-child(1) { left: 0; top: 40px; transform: rotate(-7deg); z-index: 1; }
     .cf-fan img:nth-child(2) { left: 19%; top: 8px; transform: rotate(-1deg); z-index: 2; }
     .cf-fan img:nth-child(3) { left: 38%; top: 44px; transform: rotate(6deg); z-index: 3; }
-    @media (max-width: 800px) { .cf-fan { height: 340px; max-width: 400px; } }
+    /* phones: price + buy button on the first screen, the long description follows */
+    @media (max-width: 800px) {
+      .cf-fan { height: 230px; max-width: 350px; width: 100%; }
+      .cf-fan img { width: 43%; }
+      .cf-fan img:nth-child(1) { left: 5%; top: 20px; }
+      .cf-fan img:nth-child(2) { left: 28.5%; top: 6px; }
+      .cf-fan img:nth-child(3) { left: 52%; top: 22px; }
+      .cf-hero { padding-top: 24px; }
+      .cf-hero > div:last-child { display: flex; flex-direction: column; }
+      .cf-hero .cf-sub { order: 1; margin: 22px 0 0; }
+      .cf-hero .cf-meta, .cf-hero .pp-trust { order: 2; }
+      .cf-hero .cf-meta { margin-top: 18px; }
+    }
     .cf-tag {
       font-family: 'Cinzel', serif;
       font-size: 11px;

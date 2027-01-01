@@ -54,11 +54,11 @@ a[data-buy-cta]::before, .btn-buy::before {
 @media (max-width: 760px) {
   .canon-buy, .maps-buy, .cf-buy, .offer-card { padding: 22px 18px; }
   a[data-buy-cta]::before, .btn-buy::before {
-    left: 50%; top: -38px; margin: 0 0 0 -15px;
+    left: 50%; top: -28px; margin: -11px 0 0 -11px; width: 22px; height: 22px;
     animation: arrow-drop 1.1s ease-in-out infinite;
   }
   .canon-buy, .maps-buy, .cf-buy { gap: 0; }
-  .canon-buy a[data-buy-cta], .maps-buy a[data-buy-cta], .cf-buy a[data-buy-cta] { margin-top: 38px; width: 100%; box-sizing: border-box; text-align: center; padding-left: 14px; padding-right: 14px; }
+  .canon-buy a[data-buy-cta], .maps-buy a[data-buy-cta], .cf-buy a[data-buy-cta] { margin-top: 30px; width: 100%; box-sizing: border-box; text-align: center; padding-left: 14px; padding-right: 14px; }
   .canon-price small, .maps-price small, .cf-price small { font-size: 12.5px; letter-spacing: 0.22em; }
 }
 /* Desktop: full-width CTA under the price, arrow drops in from above (same as mobile) so the offer card has no dead right half */
