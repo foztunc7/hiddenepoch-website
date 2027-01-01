@@ -629,13 +629,13 @@
       <div class="join-logo">
         <img src="assets/logo-mark.jpg" alt="Hidden Epoch" width="192" height="192" />
       </div>
-      <div class="section-label">Inner Circle</div>
-      <h2>Get the Full Story<br>Before It Disappears</h2>
-      <p>New investigations. Suppressed discoveries. Sent directly to you.<br>No algorithm. No censorship. Just the truth.</p>
+      <div class="section-label">Free PDF, 11 Pages</div>
+      <h2>7 Books Cut<br>From Your Bible</h2>
+      <p>The texts they removed, with sources. Sent to your inbox in one minute.<br>Joined by 300+ Inner Circle members.</p>
       <form class="email-form" id="subscribe-form">
         <label for="subscribe-email" class="sr-only">Email address</label>
         <input type="email" id="subscribe-email" name="email" placeholder="your@email.com" autocomplete="email" inputmode="email" required />
-        <button type="submit" class="btn-gold" id="subscribe-btn">Join Free →</button>
+        <button type="submit" class="btn-gold" id="subscribe-btn">Send Me the PDF →</button>
       </form>
       <p class="form-note" id="form-note">No spam. Unsubscribe anytime. Your information stays hidden.</p>
       <script>
@@ -644,26 +644,27 @@
           const email = document.getElementById('subscribe-email').value;
           const btn = document.getElementById('subscribe-btn');
           const note = document.getElementById('form-note');
-          btn.textContent = 'Joining…';
+          btn.textContent = 'Sending…';
           btn.disabled = true;
           try {
             const res = await fetch('/.netlify/functions/subscribe', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email })
+              body: JSON.stringify({ email, source: 'home_join' })
             });
             const data = await res.json();
             if (data.success) {
-              btn.textContent = 'You\'re in ✓';
-              note.textContent = 'Welcome to the Inner Circle. First investigation incoming.';
+              btn.textContent = 'Check your inbox ✓';
+              note.textContent = 'PDF sent. Look for an email from Hidden Epoch.';
               document.getElementById('subscribe-email').value = '';
+              try { if (window.gtag) gtag('event', 'generate_lead', { method: 'home_join', lead_magnet: '7_hidden_books' }); } catch (ev) {}
             } else {
-              btn.textContent = 'Join Free →';
+              btn.textContent = 'Send Me the PDF →';
               btn.disabled = false;
               note.textContent = data.error || 'Something went wrong. Try again.';
             }
           } catch {
-            btn.textContent = 'Join Free →';
+            btn.textContent = 'Send Me the PDF →';
             btn.disabled = false;
             note.textContent = 'Network error. Try again.';
           }
